@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-11-30T06:55:30.055841+00:00",
+  "generated_at": "2026-11-30T11:04:09.791783+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 81,
-    "swiss-fr-internet": 81,
+    "swiss-fr": 83,
+    "swiss-fr-internet": 83,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 15
   },
   "exclusions": {
-    "rights_pending": 935,
+    "rights_pending": 937,
     "check_expired": 46,
-    "no_swiss_playback": 3,
     "unconfirmed_french_audio": 1,
+    "no_swiss_playback": 2,
     "account_required": 2,
     "identity_unresolved": 1
   },
@@ -1410,6 +1410,28 @@
       }
     },
     {
+      "id": "CTVAfrique.cm",
+      "name": "CTV Afrique",
+      "source_id": "258bbd016ac8f2f2b5ac1f89",
+      "url": "https://stream.it-innov.com/ctv/index.m3u8",
+      "checked_at": "2026-11-30T11:00:19.969575+00:00",
+      "width": 854,
+      "height": 480,
+      "fps": 29.97,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 150,
+      "language_evidence": null,
+      "decoded_seconds": 5.005,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 760000,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "DigitalChannel.bj",
       "name": "Digital Channel",
       "source_id": "a1a3b941244a71d7426bb2da",
@@ -1494,6 +1516,28 @@
         "mode": "best",
         "variant_rank": 0,
         "bandwidth": 4650800,
+        "failed_higher_variants": []
+      }
+    },
+    {
+      "id": "GuineeTV1.gn",
+      "name": "Guinee TV1",
+      "source_id": "02ef372db726d31c4e55e892",
+      "url": "https://playtv4k.live/live/gtv1/index.m3u8",
+      "checked_at": "2026-11-30T11:03:44.324650+00:00",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 125,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 3195749,
         "failed_higher_variants": []
       }
     },
@@ -1829,10 +1873,11 @@
     }
   ],
   "changes": {
-    "added": [],
-    "removed": [
-      "CTVAfrique.cm"
+    "added": [
+      "CTVAfrique.cm",
+      "GuineeTV1.gn"
     ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1847,6 +1892,7 @@
       "BFMTechCo.fr",
       "BenieTV.ci",
       "CPACFrench.ca",
+      "CTVAfrique.cm",
       "CanalLocalGrosblie.fr",
       "CaviTV.gn",
       "ChosenTVFrench.ng",
@@ -1854,6 +1900,7 @@
       "FilinfoTV.bf",
       "Gong.fr",
       "GongMax.fr",
+      "GuineeTV1.gn",
       "HANDICAPTV.fr",
       "ITV.sn",
       "LeNouveauManagerTV.bj",
