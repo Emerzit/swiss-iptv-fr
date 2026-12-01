@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T07:17:18.263784+00:00",
+  "generated_at": "2026-12-01T11:03:52.800101+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 84,
@@ -9,7 +9,7 @@
     "swiss-fr-news": 16
   },
   "exclusions": {
-    "rights_pending": 937,
+    "rights_pending": 940,
     "check_expired": 46,
     "unconfirmed_french_audio": 1,
     "no_swiss_playback": 2,
@@ -1895,9 +1895,7 @@
     }
   ],
   "changes": {
-    "added": [
-      "ISN24TV.bj"
-    ],
+    "added": [],
     "removed": [],
     "source_changed": []
   },
