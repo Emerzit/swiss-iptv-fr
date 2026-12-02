@@ -1,5 +1,5 @@
 #EXTM3U url-tvg="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz" x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"
-# Generated 2026-12-01T11:03:52.654816+00:00; audience=public; sample playback only
+# Generated 2026-12-02T07:23:50.369608+00:00; audience=public; sample playback only
 #EXTINF:-1 tvg-id="RTS.1.ch" tvg-name="RTS 1" tvg-logo="https://i.imgur.com/OP5lHv9.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="1",RTS 1
 https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8
 #EXTINF:-1 tvg-id="RTS.2.ch" tvg-name="RTS 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/RTS_2_logo_2019.svg/960px-RTS_2_logo_2019.svg.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="2",RTS 2
@@ -110,8 +110,6 @@ https://viamotionhsi.netplus.ch/live/eds/bluezoomfr/browser-HLS8/bluezoomfr.m3u8
 https://viamotionhsi.netplus.ch/live/eds/lequipe21/browser-HLS8/lequipe21.m3u8
 #EXTINF:-1 tvg-id="Gulli.ch" tvg-name="Gulli" tvg-logo="https://i.imgur.com/kqYssbW.png" group-title="kids" tvg-language="fra" tvg-country="FR" tvg-chno="20",Gulli
 https://viamotionhsi.netplus.ch/live/eds/gulli/browser-HLS8/gulli.m3u8
-#EXTINF:-1 tvg-id="AfrikInfoTV.gn@SD" tvg-name="Afrik Info TV" tvg-logo="https://i.imgur.com/hz2LOD8.jpeg" group-title="news" tvg-language="fra" tvg-country="GN",Afrik Info TV
-https://kali.vdopanel.com:3119/hybrid/play.m3u8
 #EXTINF:-1 tvg-id="BenieTV.ci@SD" tvg-name="Benie TV" tvg-logo="https://i.imgur.com/7FXi05e.jpeg" group-title="religious" tvg-language="fra" tvg-country="CI",Benie TV
 https://tv.voozmedia.fun/benietv/index.m3u8
 #EXTINF:-1 tvg-id="BFMTechCo.fr" tvg-name="BFM Tech & Co" tvg-logo="https://i.imgur.com/FQ0FpXV.png" group-title="science,news" tvg-language="fra" tvg-country="FR",BFM Tech & Co
@@ -122,6 +120,8 @@ https://live.creacast.com/canallocalgrosblie-ch1/smil:canallocalgrosblie-ch1.smi
 https://broadlio.com/hls/tv/cavi-tv.m3u8
 #EXTINF:-1 tvg-id="ChosenTVFrench.ng" tvg-name="Chosen TV French" tvg-logo="" group-title="religious" tvg-language="fra" tvg-country="NG",Chosen TV French
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_024/Stream/playlist.m3u8
+#EXTINF:-1 tvg-id="ConseilNational.ch" tvg-name="Conseil national (français)" tvg-logo="" group-title="general" tvg-language="fra" tvg-country="CH",Conseil national (français)
+https://sc-par-lb-01.akamaized.net/par-dvr/_definst_/fc1e32d3ac05bc2ad3552b4afbf084a8/manifest.m3u8
 #EXTINF:-1 tvg-id="CPACFrench.ca" tvg-name="CPAC (français / anglais)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/2016_CPAC_logo.svg/960px-2016_CPAC_logo.svg.png" group-title="legislative" tvg-language="fra,eng" tvg-country="CA",CPAC (français / anglais)
 https://cpac-ca-live.cdn.vustreams.com/groupa/live/f9809cea-1e07-47cd-a94d-2ddd3e1351db/live.isml/.m3u8
 #EXTINF:-1 tvg-id="CTVAfrique.cm" tvg-name="CTV Afrique" tvg-logo="https://i.ibb.co/k0mws9B/Ctv-Afrique.jpg" group-title="general" tvg-language="fra" tvg-country="CM",CTV Afrique
@@ -138,8 +138,6 @@ https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8
 https://playtv4k.live/live/gtv1/index.m3u8
 #EXTINF:-1 tvg-id="HANDICAPTV.fr" tvg-name="HANDICAP TV" tvg-logo="https://i.imgur.com/vXbAeD0.png" group-title="lifestyle" tvg-language="fra" tvg-country="FR",HANDICAP TV
 https://srv.webtvmanager.fr:3697/stream/play.m3u8
-#EXTINF:-1 tvg-id="ISN24TV.bj" tvg-name="ISN24 TV" tvg-logo="https://i.imgur.com/k2TtDBT.png" group-title="news" tvg-language="fra" tvg-country="BJ",ISN24 TV
-https://live.isn24.bj/live/stream.m3u8
 #EXTINF:-1 tvg-id="I-TV.ch" tvg-name="ITV" tvg-logo="https://i.imgur.com/ciHDxv6.png" group-title="general" tvg-language="fra" tvg-country="SN",ITV
 https://rezopro.playerlive.nl/itv_senegal/itv_senegal/playlist.m3u8
 #EXTINF:-1 tvg-id="LintelligentTV.fr" tvg-name="L'intelligent TV" tvg-logo="https://i.imgur.com/BPStxYQ.png" group-title="general" tvg-language="fra" tvg-country="FR",L'intelligent TV
