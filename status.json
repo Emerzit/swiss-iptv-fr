@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-03T07:29:38.502631+00:00",
+  "generated_at": "2026-12-03T11:04:12.538134+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 81,
-    "swiss-fr-internet": 81,
+    "swiss-fr": 82,
+    "swiss-fr-internet": 82,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 15
   },
   "exclusions": {
-    "rights_pending": 960,
-    "no_swiss_playback": 6,
+    "rights_pending": 963,
+    "no_swiss_playback": 5,
     "check_expired": 46,
     "unconfirmed_french_audio": 1,
     "account_required": 2,
@@ -1432,6 +1432,28 @@
       }
     },
     {
+      "id": "CTVAfrique.cm",
+      "name": "CTV Afrique",
+      "source_id": "258bbd016ac8f2f2b5ac1f89",
+      "url": "https://stream.it-innov.com/ctv/index.m3u8",
+      "checked_at": "2026-12-03T11:00:30.702818+00:00",
+      "width": 854,
+      "height": 480,
+      "fps": 29.97,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 150,
+      "language_evidence": null,
+      "decoded_seconds": 5.005,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 770000,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "FilinfoTV.bf",
       "name": "Filinfo TV",
       "source_id": "58fe22ee7dac9f96c8676c0d",
@@ -1829,12 +1851,10 @@
     }
   ],
   "changes": {
-    "added": [],
-    "removed": [
-      "CTVAfrique.cm",
-      "DigitalChannel.bj",
-      "RefletTV.ci"
+    "added": [
+      "CTVAfrique.cm"
     ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1849,6 +1869,7 @@
       "BFMTechCo.fr",
       "BenieTV.ci",
       "CPACFrench.ca",
+      "CTVAfrique.cm",
       "CanalLocalGrosblie.fr",
       "CaviTV.gn",
       "ChosenTVFrench.ng",
