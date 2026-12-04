@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-04T07:19:26.341086+00:00",
+  "generated_at": "2026-12-04T11:04:06.153381+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 82,
-    "swiss-fr-internet": 82,
+    "swiss-fr": 83,
+    "swiss-fr-internet": 83,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 15
   },
   "exclusions": {
-    "rights_pending": 964,
+    "rights_pending": 963,
     "no_swiss_playback": 5,
     "check_expired": 46,
     "unconfirmed_french_audio": 1,
@@ -1476,6 +1476,28 @@
       }
     },
     {
+      "id": "GMDTV.gn",
+      "name": "GMD TV",
+      "source_id": "2a5f362fb25dc5a00fccd66b",
+      "url": "https://srv1964792.hstgr.cloud/tv/index.m3u8",
+      "checked_at": "2026-12-04T11:03:40.328010+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 123,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 5460,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "Gong.fr",
       "name": "Gong",
       "source_id": "d0a85785339f3a5fbec65a80",
@@ -1852,11 +1874,9 @@
   ],
   "changes": {
     "added": [
-      "DigitalChannel.bj"
+      "GMDTV.gn"
     ],
-    "removed": [
-      "ConseilNational.ch"
-    ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1877,6 +1897,7 @@
       "ChosenTVFrench.ng",
       "DigitalChannel.bj",
       "FilinfoTV.bf",
+      "GMDTV.gn",
       "Gong.fr",
       "GongMax.fr",
       "GuineeTV1.gn",
@@ -2792,7 +2813,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-04T07:15:51.891040+00:00"
+            "checked_at": "2026-12-04T11:00:30.151509+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
