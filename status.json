@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-05T08:02:29.733187+00:00",
+  "generated_at": "2026-12-05T11:05:00.324807+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 82,
-    "swiss-fr-internet": 82,
+    "swiss-fr": 84,
+    "swiss-fr-internet": 84,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 15
   },
   "exclusions": {
     "rights_pending": 963,
-    "no_swiss_playback": 6,
+    "no_swiss_playback": 5,
     "check_expired": 46,
     "unconfirmed_french_audio": 1,
     "account_required": 2,
@@ -1542,6 +1542,28 @@
       }
     },
     {
+      "id": "GuineeTV1.gn",
+      "name": "Guinee TV1",
+      "source_id": "02ef372db726d31c4e55e892",
+      "url": "https://playtv4k.live/live/gtv1/index.m3u8",
+      "checked_at": "2026-12-05T11:00:22.456643+00:00",
+      "width": 1920,
+      "height": 1080,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 125,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 3195974,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "HANDICAPTV.fr",
       "name": "HANDICAP TV",
       "source_id": "774ea5d319fd5d10212bf4ab",
@@ -1762,6 +1784,28 @@
       }
     },
     {
+      "id": "RUMBATV.cd",
+      "name": "RUMBA TV",
+      "source_id": "709756ecedd4857d1da93646",
+      "url": "https://fms.beandfirst.com/bazikk/a3b34c0871dc2fd51eec5559b68f709d.sdp/playlist.m3u8",
+      "checked_at": "2026-12-05T11:04:25.656553+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 60.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 299,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 1428493,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "TebeoTV.fr",
       "name": "Tebeo TV",
       "source_id": "bce1dca0b5cee2acdb90123b",
@@ -1851,10 +1895,11 @@
     }
   ],
   "changes": {
-    "added": [],
-    "removed": [
-      "GuineeTV1.gn"
+    "added": [
+      "GuineeTV1.gn",
+      "RUMBATV.cd"
     ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1878,6 +1923,7 @@
       "GMDTV.gn",
       "Gong.fr",
       "GongMax.fr",
+      "GuineeTV1.gn",
       "HANDICAPTV.fr",
       "ITV.sn",
       "LeNouveauManagerTV.bj",
@@ -1889,6 +1935,7 @@
       "NOVO19.fr",
       "Novocomedy.fr",
       "RTSInfo.ch",
+      "RUMBATV.cd",
       "RadioTeleEvangileSansLimite.ca",
       "TV5MondeInfo.fr",
       "TVDecouverte.ch",
@@ -2790,7 +2837,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-05T07:55:16.909160+00:00"
+            "checked_at": "2026-12-05T11:00:39.496719+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",

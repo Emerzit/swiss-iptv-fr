@@ -1,5 +1,5 @@
 #EXTM3U url-tvg="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz" x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"
-# Generated 2026-12-05T08:02:29.699865+00:00; audience=public; sample playback only
+# Generated 2026-12-05T11:05:00.289854+00:00; audience=public; sample playback only
 #EXTINF:-1 tvg-id="RTS.1.ch" tvg-name="RTS 1" tvg-logo="https://i.imgur.com/OP5lHv9.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="1",RTS 1
 https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8
 #EXTINF:-1 tvg-id="RTS.2.ch" tvg-name="RTS 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/RTS_2_logo_2019.svg/960px-RTS_2_logo_2019.svg.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="2",RTS 2
@@ -136,6 +136,8 @@ https://srv1964792.hstgr.cloud/tv/index.m3u8
 https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="GongMax.fr" tvg-name="Gong Max" tvg-logo="https://i.imgur.com/I9DVdqE.png" group-title="animation" tvg-language="fra" tvg-country="FR",Gong Max
 https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8
+#EXTINF:-1 tvg-id="GuineeTV1.gn@SD" tvg-name="Guinee TV1" tvg-logo="https://i.imgur.com/X1AUjHr.png" group-title="entertainment" tvg-language="fra" tvg-country="GN",Guinee TV1
+https://playtv4k.live/live/gtv1/index.m3u8
 #EXTINF:-1 tvg-id="HANDICAPTV.fr" tvg-name="HANDICAP TV" tvg-logo="https://i.imgur.com/vXbAeD0.png" group-title="lifestyle" tvg-language="fra" tvg-country="FR",HANDICAP TV
 https://srv.webtvmanager.fr:3697/stream/play.m3u8
 #EXTINF:-1 tvg-id="I-TV.ch" tvg-name="ITV" tvg-logo="https://i.imgur.com/ciHDxv6.png" group-title="general" tvg-language="fra" tvg-country="SN",ITV
@@ -156,6 +158,8 @@ https://webtv.monacoinfo.com/live/master.m3u8
 https://livecdn.premiumfree.tv/afxpstr/NovoPranks/index.m3u8
 #EXTINF:-1 tvg-id="RadioTeleEvangileSansLimite.ca@SD" tvg-name="Radio Tele Evangile Sans Limite" tvg-logo="https://i.imgur.com/CL32kFA.png" group-title="religious" tvg-language="fra" tvg-country="CA",Radio Tele Evangile Sans Limite
 https://5790d294af2dc.streamlock.net/8124/8124/chunklist.m3u8
+#EXTINF:-1 tvg-id="RUMBATV.cd" tvg-name="RUMBA TV" tvg-logo="https://i.imgur.com/SiBDqi3.png" group-title="music" tvg-language="fra" tvg-country="CD",RUMBA TV
+https://fms.beandfirst.com/bazikk/a3b34c0871dc2fd51eec5559b68f709d.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="TebeoTV.fr@SD" tvg-name="Tebeo TV" tvg-logo="https://i.imgur.com/WdZWBEd.png" group-title="general" tvg-language="fra" tvg-country="FR",Tebeo TV
 https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8
 #EXTINF:-1 tvg-id="TeleZoukla.mq" tvg-name="Tele Zoukla" tvg-logo="https://i.imgur.com/lWYKgPC.png" group-title="music" tvg-language="fra" tvg-country="MQ",Tele Zoukla
