@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T07:04:52.091728+00:00",
+  "generated_at": "2026-12-07T11:03:30.373688+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 84,
@@ -9,7 +9,7 @@
     "swiss-fr-news": 15
   },
   "exclusions": {
-    "rights_pending": 969,
+    "rights_pending": 970,
     "no_swiss_playback": 5,
     "check_expired": 46,
     "unconfirmed_french_audio": 1,
@@ -1895,9 +1895,7 @@
     }
   ],
   "changes": {
-    "added": [
-      "Novocomedy.fr"
-    ],
+    "added": [],
     "removed": [],
     "source_changed": []
   },
@@ -2836,7 +2834,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-07T07:01:16.178725+00:00"
+            "checked_at": "2026-12-07T11:00:12.657169+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
