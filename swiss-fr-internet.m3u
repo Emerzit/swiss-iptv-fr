@@ -1,5 +1,5 @@
 #EXTM3U url-tvg="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz" x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"
-# Generated 2026-12-06T11:03:50.205206+00:00; audience=public; sample playback only
+# Generated 2026-12-07T07:04:52.039491+00:00; audience=public; sample playback only
 #EXTINF:-1 tvg-id="RTS.1.ch" tvg-name="RTS 1" tvg-logo="https://i.imgur.com/OP5lHv9.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="1",RTS 1
 https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8
 #EXTINF:-1 tvg-id="RTS.2.ch" tvg-name="RTS 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/RTS_2_logo_2019.svg/960px-RTS_2_logo_2019.svg.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="2",RTS 2
@@ -154,6 +154,8 @@ https://w2.manasat.com:443/eglise-online/smil:eglise-online.smil/playlist.m3u8
 https://live.matele.be/hls/live.m3u8
 #EXTINF:-1 tvg-id="MonacoInfo.mc" tvg-name="Monaco Info" tvg-logo="https://i.imgur.com/dIrKYH7.png" group-title="news" tvg-language="fra" tvg-country="MC",Monaco Info
 https://webtv.monacoinfo.com/live/master.m3u8
+#EXTINF:-1 tvg-id="Novocomedy.fr" tvg-name="Novocomedy" tvg-logo="https://novocomedy.com/wp-content/uploads/LogoNovocomedy.png" group-title="comedy" tvg-language="fra" tvg-country="FR",Novocomedy
+https://livecdn.premiumfree.tv/afxpstr/NovoPranks/index.m3u8
 #EXTINF:-1 tvg-id="RadioTeleEvangileSansLimite.ca@SD" tvg-name="Radio Tele Evangile Sans Limite" tvg-logo="https://i.imgur.com/CL32kFA.png" group-title="religious" tvg-language="fra" tvg-country="CA",Radio Tele Evangile Sans Limite
 https://5790d294af2dc.streamlock.net/8124/8124/chunklist.m3u8
 #EXTINF:-1 tvg-id="RUMBATV.cd" tvg-name="RUMBA TV" tvg-logo="https://i.imgur.com/SiBDqi3.png" group-title="music" tvg-language="fra" tvg-country="CD",RUMBA TV
