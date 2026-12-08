@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T06:58:02.989672+00:00",
+  "generated_at": "2026-12-08T11:07:54.094308+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 84,
@@ -9,7 +9,7 @@
     "swiss-fr-news": 14
   },
   "exclusions": {
-    "rights_pending": 971,
+    "rights_pending": 973,
     "no_swiss_playback": 5,
     "check_expired": 46,
     "unconfirmed_french_audio": 1,
@@ -1895,12 +1895,8 @@
     }
   ],
   "changes": {
-    "added": [
-      "ConseilNational.ch"
-    ],
-    "removed": [
-      "FilinfoTV.bf"
-    ],
+    "added": [],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -2390,7 +2386,7 @@
           {
             "id": "be1c2c58b4bf99662bbcfacd",
             "status": "http_forbidden",
-            "checked_at": "2026-12-05T07:59:50.392224+00:00"
+            "checked_at": "2026-12-08T11:05:46.182014+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -2858,8 +2854,8 @@
         "internet_checks": [
           {
             "id": "69ece6c0d170a857e9c28aba",
-            "status": "unavailable",
-            "checked_at": "2026-12-05T08:01:31.586409+00:00"
+            "status": "playable",
+            "checked_at": "2026-12-08T11:07:07.798273+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
