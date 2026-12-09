@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-09T07:30:15.411258+00:00",
+  "generated_at": "2026-12-09T11:04:28.211324+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 83,
-    "swiss-fr-internet": 83,
+    "swiss-fr": 84,
+    "swiss-fr-internet": 84,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
-    "swiss-fr-news": 14
+    "swiss-fr-news": 15
   },
   "exclusions": {
     "rights_pending": 973,
-    "no_swiss_playback": 6,
+    "no_swiss_playback": 5,
     "unconfirmed_french_audio": 1,
-    "check_expired": 42,
+    "check_expired": 41,
     "account_required": 2,
     "identity_unresolved": 1
   },
@@ -906,16 +906,16 @@
     {
       "id": "LaTele.ch",
       "name": "La T\u00e9l\u00e9",
-      "source_id": "d7c5f990686f0bade7c0c73e",
-      "url": "https://latele2.vedge.infomaniak.com/livecast/ik:latele2/manifest.m3u8?DVR",
-      "checked_at": "2026-12-09T07:16:05.738636+00:00",
+      "source_id": "84fdc4997144941634086458",
+      "url": "https://edge18.vedge.infomaniak.com/livecast/ik:latele2/manifest.m3u8?DVR",
+      "checked_at": "2026-12-09T11:03:44.137777+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 248,
+      "frames": 250,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1252,6 +1252,28 @@
         "mode": "best",
         "variant_rank": 0,
         "bandwidth": 4581280,
+        "failed_higher_variants": []
+      }
+    },
+    {
+      "id": "AfrikInfoTV.gn",
+      "name": "Afrik Info TV",
+      "source_id": "8d9a0f6a716ec1efb1f1eae9",
+      "url": "https://kali.vdopanel.com:3119/hybrid/play.m3u8",
+      "checked_at": "2026-12-09T11:00:06.095744+00:00",
+      "width": 854,
+      "height": 480,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 123,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 0,
         "failed_higher_variants": []
       }
     },
@@ -1874,17 +1896,11 @@
   ],
   "changes": {
     "added": [
-      "FilinfoTV.bf"
+      "AfrikInfoTV.gn"
     ],
-    "removed": [
-      "AfrikInfoTV.gn",
-      "GuineeTV1.gn"
-    ],
+    "removed": [],
     "source_changed": [
-      "Carac1.ch",
-      "Carac3.ch",
-      "Carac5.ch",
-      "Carac2.ch"
+      "LaTele.ch"
     ]
   },
   "reference": {
@@ -1894,6 +1910,7 @@
     "covered_entries": 51,
     "missing_entries": 6,
     "additional_channels": [
+      "AfrikInfoTV.gn",
       "BFMBusiness.fr",
       "BFMTechCo.fr",
       "BenieTV.ci",
@@ -2982,10 +2999,15 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-09T07:16:05.738636+00:00",
+        "published_checked_at": "2026-12-09T11:03:44.137777+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
+          {
+            "id": "84fdc4997144941634086458",
+            "status": "playable",
+            "checked_at": "2026-12-09T11:03:44.137777+00:00"
+          },
           {
             "id": "83c542eaf4251d7c654acbd0",
             "status": "playable",
