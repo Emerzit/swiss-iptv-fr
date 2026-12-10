@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T09:24:44.099687+00:00",
+  "generated_at": "2026-12-10T11:04:07.028109+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 83,
@@ -9,7 +9,7 @@
     "swiss-fr-news": 15
   },
   "exclusions": {
-    "rights_pending": 976,
+    "rights_pending": 977,
     "no_swiss_playback": 6,
     "unconfirmed_french_audio": 1,
     "check_expired": 41,
@@ -1874,9 +1874,7 @@
   ],
   "changes": {
     "added": [],
-    "removed": [
-      "ITV.sn"
-    ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
