@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T09:18:47.036989+00:00",
+  "generated_at": "2026-12-11T11:05:43.776753+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 82,
@@ -9,9 +9,9 @@
     "swiss-fr-news": 15
   },
   "exclusions": {
-    "rights_pending": 977,
+    "rights_pending": 982,
     "no_swiss_playback": 7,
-    "check_expired": 46,
+    "check_expired": 47,
     "unconfirmed_french_audio": 1,
     "account_required": 2,
     "identity_unresolved": 1
@@ -1852,15 +1852,8 @@
   ],
   "changes": {
     "added": [],
-    "removed": [
-      "ConseilNational.ch"
-    ],
-    "source_changed": [
-      "Carac3.ch",
-      "Carac5.ch",
-      "Carac1.ch",
-      "Carac2.ch"
-    ]
+    "removed": [],
+    "source_changed": []
   },
   "reference": {
     "url": "https://github.com/iptv-ch/iptv-ch.github.io/blob/master/tvopenchfr.m3u",
@@ -2795,7 +2788,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-11T09:13:32.948783+00:00"
+            "checked_at": "2026-12-11T11:00:31.952056+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
