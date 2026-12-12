@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T09:44:06.936469+00:00",
+  "generated_at": "2026-12-12T11:04:44.241232+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 81,
@@ -1830,9 +1830,7 @@
   ],
   "changes": {
     "added": [],
-    "removed": [
-      "CTVAfrique.cm"
-    ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -2767,7 +2765,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-12T09:36:17.263350+00:00"
+            "checked_at": "2026-12-12T11:00:27.096047+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
