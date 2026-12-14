@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14T07:07:53.014433+00:00",
+  "generated_at": "2026-12-14T11:04:39.047813+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 81,
-    "swiss-fr-internet": 81,
+    "swiss-fr": 82,
+    "swiss-fr-internet": 82,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 15
@@ -1278,6 +1278,28 @@
       }
     },
     {
+      "id": "AmaniTV.sn",
+      "name": "Amani TV",
+      "source_id": "4bb8ca206a06f8c00aa22eff",
+      "url": "https://play.video.primcast.com/aoblive/amanitv/playlist.m3u8",
+      "checked_at": "2026-12-14T11:04:04.234004+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 125,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 1710925,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "BenieTV.ci",
       "name": "Benie TV",
       "source_id": "86fc50f6484d264685ca7654",
@@ -1829,10 +1851,10 @@
     }
   ],
   "changes": {
-    "added": [],
-    "removed": [
-      "LeNouveauManagerTV.bj"
+    "added": [
+      "AmaniTV.sn"
     ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1843,6 +1865,7 @@
     "missing_entries": 7,
     "additional_channels": [
       "AfrikInfoTV.gn",
+      "AmaniTV.sn",
       "BFMBusiness.fr",
       "BFMTechCo.fr",
       "BenieTV.ci",
@@ -2767,7 +2790,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-14T07:03:45.234508+00:00"
+            "checked_at": "2026-12-14T11:00:42.194566+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
