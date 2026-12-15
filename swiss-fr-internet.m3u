@@ -1,5 +1,5 @@
 #EXTM3U url-tvg="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz" x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"
-# Generated 2026-12-15T07:18:59.099825+00:00; audience=public; sample playback only
+# Generated 2026-12-15T11:07:32.275043+00:00; audience=public; sample playback only
 #EXTINF:-1 tvg-id="RTS.1.ch" tvg-name="RTS 1" tvg-logo="https://i.imgur.com/OP5lHv9.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="1",RTS 1
 https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8
 #EXTINF:-1 tvg-id="RTS.2.ch" tvg-name="RTS 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/RTS_2_logo_2019.svg/960px-RTS_2_logo_2019.svg.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="2",RTS 2
@@ -122,6 +122,10 @@ https://live-cdn-technco-euw1.bfmb.bct.nextradiotv.com/master.m3u8
 https://live.creacast.com/canallocalgrosblie-ch1/smil:canallocalgrosblie-ch1.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="CaviTV.gn@SD" tvg-name="Cavi TV" tvg-logo="https://i.imgur.com/kwXzUwd.png" group-title="general" tvg-language="fra" tvg-country="GN",Cavi TV
 https://broadlio.com/hls/tv/cavi-tv.m3u8
+#EXTINF:-1 tvg-id="ChampionTV.ci" tvg-name="Champion TV" tvg-logo="https://i.imgur.com/WjHSrHN.png" group-title="business" tvg-language="fra" tvg-country="CI",Champion TV
+https://www.playtv4kos.site/live/championtv/index.m3u8
+#EXTINF:-1 tvg-id="ChandelTV.tg@SD" tvg-name="Chandel TV" tvg-logo="https://i.imgur.com/jQO7dVE.png" group-title="entertainment" tvg-language="fra" tvg-country="TG",Chandel TV
+https://kali.vdopanel.com:3660/live/vj6jlam1rlive.m3u8
 #EXTINF:-1 tvg-id="ChosenTVFrench.ng" tvg-name="Chosen TV French" tvg-logo="" group-title="religious" tvg-language="fra" tvg-country="NG",Chosen TV French
 https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_024/Stream/playlist.m3u8
 #EXTINF:-1 tvg-id="ConseilNational.ch" tvg-name="Conseil national (français)" tvg-logo="" group-title="general" tvg-language="fra" tvg-country="CH",Conseil national (français)
@@ -146,6 +150,8 @@ https://srv.webtvmanager.fr:3697/stream/play.m3u8
 https://video1.getstreamhosting.com:1936/8074/8074/playlist.m3u8
 #EXTINF:-1 tvg-id="LeNouveauManagerTV.bj@SD" tvg-name="Le Nouveau Manager TV" tvg-logo="https://i.imgur.com/pEoOtEf.jpeg" group-title="business" tvg-language="fra" tvg-country="BJ",Le Nouveau Manager TV
 https://lnmlive.com/live/lnmtv.m3u8
+#EXTINF:-1 tvg-id="LougaTV.sn@SD" tvg-name="Louga TV" tvg-logo="https://i.ibb.co/xXZ5kFy/unnamed.jpg" group-title="general" tvg-language="fra" tvg-country="SN",Louga TV
+https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8
 #EXTINF:-1 tvg-id="ManaEgliseOnline.pt" tvg-name="Mana Eglise Online" tvg-logo="https://i.imgur.com/xQYly8O.png" group-title="religious" tvg-language="fra" tvg-country="PT",Mana Eglise Online
 https://w2.manasat.com:443/eglise-online/smil:eglise-online.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="Matele.be@SD" tvg-name="Matele" tvg-logo="https://i.imgur.com/rw72POr.png" group-title="general" tvg-language="fra" tvg-country="BE",Matele

@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-15T07:18:59.140368+00:00",
+  "generated_at": "2026-12-15T11:07:32.309682+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 83,
-    "swiss-fr-internet": 83,
+    "swiss-fr": 86,
+    "swiss-fr-internet": 86,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 15
   },
   "exclusions": {
-    "rights_pending": 992,
-    "no_swiss_playback": 7,
+    "rights_pending": 991,
+    "no_swiss_playback": 6,
     "check_expired": 47,
     "unconfirmed_french_audio": 1,
     "account_required": 2,
@@ -1388,6 +1388,50 @@
       }
     },
     {
+      "id": "ChampionTV.ci",
+      "name": "Champion TV",
+      "source_id": "8c4d092c4ae7a994f48d51e2",
+      "url": "https://www.playtv4kos.site/live/championtv/index.m3u8",
+      "checked_at": "2026-12-15T11:04:39.662723+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": "und",
+      "frames": 125,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 0,
+        "failed_higher_variants": []
+      }
+    },
+    {
+      "id": "ChandelTV.tg",
+      "name": "Chandel TV",
+      "source_id": "a8e01a91c7eaeb1c34706577",
+      "url": "https://kali.vdopanel.com:3660/live/vj6jlam1rlive.m3u8",
+      "checked_at": "2026-12-15T11:04:44.013320+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 123,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 0,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "ChosenTVFrench.ng",
       "name": "Chosen TV French",
       "source_id": "a13b98aa832198dce7e1c72d",
@@ -1652,6 +1696,28 @@
       }
     },
     {
+      "id": "LougaTV.sn",
+      "name": "Louga TV",
+      "source_id": "c715f8f42cd3d16ad486da5f",
+      "url": "https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8",
+      "checked_at": "2026-12-15T11:00:05.636152+00:00",
+      "width": 854,
+      "height": 480,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 125,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 683568,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "ManaEgliseOnline.pt",
       "name": "Mana Eglise Online",
       "source_id": "4ad8c23f970afe36cb5d467d",
@@ -1874,12 +1940,11 @@
   ],
   "changes": {
     "added": [
-      "ConseilNational.ch",
-      "LeNouveauManagerTV.bj"
-    ],
-    "removed": [
+      "ChampionTV.ci",
+      "ChandelTV.tg",
       "LougaTV.sn"
     ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1898,6 +1963,8 @@
       "CTVAfrique.cm",
       "CanalLocalGrosblie.fr",
       "CaviTV.gn",
+      "ChampionTV.ci",
+      "ChandelTV.tg",
       "ChosenTVFrench.ng",
       "DigitalChannel.bj",
       "FilinfoTV.bf",
@@ -1907,6 +1974,7 @@
       "HANDICAPTV.fr",
       "LeNouveauManagerTV.bj",
       "LintelligentTV.fr",
+      "LougaTV.sn",
       "ManaEgliseOnline.pt",
       "Matele.be",
       "MonacoInfo.mc",
@@ -2368,7 +2436,7 @@
           {
             "id": "be1c2c58b4bf99662bbcfacd",
             "status": "http_forbidden",
-            "checked_at": "2026-12-12T09:41:04.919901+00:00"
+            "checked_at": "2026-12-15T11:05:19.187240+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -2836,8 +2904,8 @@
         "internet_checks": [
           {
             "id": "69ece6c0d170a857e9c28aba",
-            "status": "unavailable",
-            "checked_at": "2026-12-12T09:42:55.008302+00:00"
+            "status": "playable",
+            "checked_at": "2026-12-15T11:06:48.136724+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
