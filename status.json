@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T07:27:43.177858+00:00",
+  "generated_at": "2026-12-16T11:05:29.742106+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 85,
@@ -1918,9 +1918,7 @@
   ],
   "changes": {
     "added": [],
-    "removed": [
-      "ChandelTV.tg"
-    ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
