@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-18T07:25:31.027031+00:00",
+  "generated_at": "2026-12-18T11:05:15.322104+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 85,
-    "swiss-fr-internet": 85,
+    "swiss-fr": 86,
+    "swiss-fr-internet": 86,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 16
   },
   "exclusions": {
-    "rights_pending": 995,
-    "no_swiss_playback": 7,
+    "rights_pending": 996,
+    "no_swiss_playback": 6,
     "check_expired": 47,
     "unconfirmed_french_audio": 1,
     "non_french_audio": 1,
@@ -1389,6 +1389,28 @@
       }
     },
     {
+      "id": "ChandelTV.tg",
+      "name": "Chandel TV",
+      "source_id": "a8e01a91c7eaeb1c34706577",
+      "url": "https://kali.vdopanel.com:3660/live/vj6jlam1rlive.m3u8",
+      "checked_at": "2026-12-18T11:00:04.987489+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 123,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 0,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "ChosenTVFrench.ng",
       "name": "Chosen TV French",
       "source_id": "a13b98aa832198dce7e1c72d",
@@ -1919,11 +1941,9 @@
   ],
   "changes": {
     "added": [
-      "ConseilNational.ch"
-    ],
-    "removed": [
       "ChandelTV.tg"
     ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1942,6 +1962,7 @@
       "CTVAfrique.cm",
       "CanalLocalGrosblie.fr",
       "CaviTV.gn",
+      "ChandelTV.tg",
       "ChosenTVFrench.ng",
       "DigitalChannel.bj",
       "FilinfoTV.bf",
