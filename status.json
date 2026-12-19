@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-19T08:09:01.061628+00:00",
+  "generated_at": "2026-12-19T11:04:49.473054+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 86,
-    "swiss-fr-internet": 86,
+    "swiss-fr": 87,
+    "swiss-fr-internet": 87,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 16
   },
   "exclusions": {
     "rights_pending": 996,
-    "no_swiss_playback": 8,
+    "no_swiss_playback": 7,
     "check_expired": 47,
     "unconfirmed_french_audio": 1,
     "account_required": 2,
@@ -1410,6 +1410,28 @@
       }
     },
     {
+      "id": "ChandelTV.tg",
+      "name": "Chandel TV",
+      "source_id": "a8e01a91c7eaeb1c34706577",
+      "url": "https://kali.vdopanel.com:3660/live/vj6jlam1rlive.m3u8",
+      "checked_at": "2026-12-19T11:00:18.835179+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 123,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 0,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "ChosenTVFrench.ng",
       "name": "Chosen TV French",
       "source_id": "a13b98aa832198dce7e1c72d",
@@ -1940,13 +1962,9 @@
   ],
   "changes": {
     "added": [
-      "ChampionTV.ci",
-      "TVFamille.mq"
+      "ChandelTV.tg"
     ],
-    "removed": [
-      "ChandelTV.tg",
-      "ConseilNational.ch"
-    ],
+    "removed": [],
     "source_changed": []
   },
   "reference": {
@@ -1966,6 +1984,7 @@
       "CanalLocalGrosblie.fr",
       "CaviTV.gn",
       "ChampionTV.ci",
+      "ChandelTV.tg",
       "ChosenTVFrench.ng",
       "DigitalChannel.bj",
       "FilinfoTV.bf",
@@ -2886,7 +2905,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-19T08:01:55.363329+00:00"
+            "checked_at": "2026-12-19T11:00:14.352198+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
