@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-12-20T08:46:00.510165+00:00",
+  "generated_at": "2026-12-20T11:06:21.064113+00:00",
   "audience": "public",
   "playlists": {
-    "swiss-fr": 85,
-    "swiss-fr-internet": 85,
+    "swiss-fr": 86,
+    "swiss-fr-internet": 86,
     "swiss-fr-multicast": 0,
     "swiss-fr-regional": 11,
     "swiss-fr-news": 16
   },
   "exclusions": {
-    "rights_pending": 1008,
-    "no_swiss_playback": 8,
+    "rights_pending": 1009,
+    "no_swiss_playback": 7,
     "check_expired": 47,
     "unconfirmed_french_audio": 1,
     "account_required": 2,
@@ -1652,6 +1652,28 @@
       }
     },
     {
+      "id": "LougaTV.sn",
+      "name": "Louga TV",
+      "source_id": "c715f8f42cd3d16ad486da5f",
+      "url": "https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8",
+      "checked_at": "2026-12-20T11:01:49.593409+00:00",
+      "width": 854,
+      "height": 480,
+      "fps": 30.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 150,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 1110102,
+        "failed_higher_variants": []
+      }
+    },
+    {
       "id": "ManaEgliseOnline.pt",
       "name": "Mana Eglise Online",
       "source_id": "4ad8c23f970afe36cb5d467d",
@@ -1917,14 +1939,11 @@
     }
   ],
   "changes": {
-    "added": [],
-    "removed": [
-      "LeNouveauManagerTV.bj",
+    "added": [
       "LougaTV.sn"
     ],
-    "source_changed": [
-      "Canal9.ch"
-    ]
+    "removed": [],
+    "source_changed": []
   },
   "reference": {
     "url": "https://github.com/iptv-ch/iptv-ch.github.io/blob/master/tvopenchfr.m3u",
@@ -1952,6 +1971,7 @@
       "GongMax.fr",
       "HANDICAPTV.fr",
       "LintelligentTV.fr",
+      "LougaTV.sn",
       "ManaEgliseOnline.pt",
       "Matele.be",
       "MonacoInfo.mc",
@@ -2862,7 +2882,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-20T08:41:13.734479+00:00"
+            "checked_at": "2026-12-20T11:02:01.966534+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
