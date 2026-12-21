@@ -1,6 +1,6 @@
 # Collecte autonome et choix de qualité
 
-Le point d’entrée est `python tools/update.py`. La tâche Windows déjà installée l’exécute à l’ouverture de session et à midi. Le PC Sunrise effectue les contrôles suisses ; GitHub Pages conserve les fichiers lorsque ce PC est éteint. Kodi utilise toujours la même URL distante.
+L’interface, la file et le lanceur `python tools/update.py` appellent le même moteur Python. Le planificateur contrôle les échéances chaque minute et à la connexion sous Windows. La règle par défaut prévoit un cycle à midi avec rattrapage unique. Les lectures ont lieu sur le PC en Suisse. GitHub Pages conserve les fichiers lorsque le PC est éteint. Kodi utilise toujours la même URL distante. Voir les [règles de publication et de reprise](publication-github.md).
 
 ## Cycle
 
@@ -11,7 +11,7 @@ Le point d’entrée est `python tools/update.py`. La tâche Windows déjà inst
 5. Visiter une partie des pages officielles et explorer des alternatives, en conservant les dates des tentatives dans SQLite. Le nombre de candidates n’est pas plafonné. Le budget de chaque exécution limite les requêtes ; la rotation reprend ensuite les éléments restants. Les pays voisins ont une priorité de visite, sans exclusion des autres pays.
 6. Prendre une décision de publication seulement si les règles ci-dessous sont satisfaites. Vérifier XMLTV, générer les cinq M3U, les mesures de qualité et le bilan des changements, puis publier uniquement les fichiers statiques autorisés.
 
-Les sources et leur provenance restent dans SQLite. `output/audit/update.json`, `data/evidence/autonomy/exploration.json` et `data/logs/last-update.log` décrivent le dernier cycle. Le rapport public `status.json` contient les chaînes retenues, leur résolution décodée, cadence, codecs, date de lecture et les changements de sélection. La comparaison de référence est recalculée à chaque export ; ses chaînes manquantes deviennent des priorités de découverte tout en conservant les délais entre tentatives.
+Les sources et leur provenance restent dans SQLite. `output/audit/update.json`, `data/evidence/autonomy/exploration.json` et les journaux de `data/logs/` décrivent le dernier cycle. Le rapport public `status.json` contient les chaînes retenues, leur résolution décodée, cadence, codecs, date de lecture et les changements de sélection. La comparaison de référence est recalculée à chaque export ; ses chaînes manquantes deviennent des priorités de découverte tout en conservant les délais entre tentatives.
 
 ## Conditions d’un ajout automatique
 
@@ -32,7 +32,9 @@ Il s’agit d’un annuaire de liens externes, sans lecteur embarqué, copie des
 
 ## Mesure de qualité
 
-Le vérificateur examine les variantes HLS et représentations DASH, privilégie la résolution puis la cadence, et essaie réellement le décodage. Il évite les variantes uniquement audio et choisit une piste française lorsqu’elle est annoncée. Un échec technique de la meilleure variante permet un essai inférieur, sans contourner un refus d’accès. Les sources éligibles sont comparées sur les dimensions décodées, la cadence et le débit déclaré ; la priorité et la provenance départagent les résultats comparables.
+Le vérificateur examine les variantes HLS et représentations DASH, privilégie la résolution puis la cadence, et essaie réellement le décodage. Il évite les variantes uniquement audio et choisit une piste française lorsqu’elle est annoncée. Un échec technique de la meilleure variante permet un essai inférieur, sans contourner un refus d’accès. Au-delà de quatre observations sur sept jours, une source sous 80 % de réussite passe après les sources fiables ou encore peu mesurées. Si le nombre d’observations est insuffisant, le calcul utilise trente jours. Un cycle compte une seule fois par source, même après plusieurs tentatives. Les critères suivants sont la surface décodée, la cadence, la stabilité, le débit déclaré, la provenance puis la priorité.
+
+Chaque fichier utilise le guide XMLTV valide qui couvre le plus de chaînes avec des correspondances établies. Le premier guide configuré l’emporte en cas d’égalité. Un identifiant de chaîne conservé sans correspondance XMLTV ne compte pas dans la couverture.
 
 Le lien du manifeste adaptatif reste dans le M3U : Kodi peut choisir une variante compatible avec son matériel et le débit du foyer. Une résolution supérieure ne garantit pas une meilleure image perceptuelle, un débit constant, ou un décodage matériel sur chaque modèle de Raspberry Pi. Le rapport distingue les dimensions lues du débit seulement annoncé par le manifeste.
 

@@ -17,19 +17,22 @@ https://emerzit.github.io/swiss-iptv-fr/swiss-fr-internet.m3u
 https://emerzit.github.io/swiss-iptv-fr/status.json
 ```
 
+## Publication surveillée
+
+Après l’envoi, le logiciel télécharge les cinq M3U, le rapport et la page d’accueil. Il compare leurs empreintes SHA-256 aux fichiers locaux. Un déploiement lent apparaît en attente. Utiliser **Vérifier Pages** pour recommencer. La vérification s’arrête à l’hébergement. Kodi doit ensuite actualiser son cache.
+
+La dernière édition cohérente sert de référence au contrôle des pertes. Le contrôle bloque une liste vide inexpliquée. À partir de 20 % de disparitions inattendues, une mise à jour automatique programme un nouvel essai après 30 minutes si une règle de mise à jour reste active. Les flux manquants passent en priorité. Après 24 h, une édition partielle non vide peut remplacer l’ancienne. Les retraits de droits sont prioritaires, même en cas de panne simultanée. Seuls les liens actuellement admis peuvent être envoyés. Une sélection explicitement vidée peut aussi donner un fichier vide. Le blocage d’une publication laisse la version précédente accessible sur Pages.
+
 ## Planification sur Windows
 
-`tools/install_scheduled_task.ps1` enregistre **Swiss IPTV FR - Mise a jour GitHub** sous l’utilisateur courant, avec des privilèges limités. Déclenchements : tous les jours à 12 h, et à l’ouverture de session. Le programme utilise Python sans fenêtre, journalise localement, puis se termine. Il n’ouvre aucun port réseau et n’installe aucun serveur ou runner permanent.
-
-Le PC doit être allumé, connecté et la session ouverte pour les vérifications. Le déclenchement de connexion permet de rattraper une extinction à l’heure habituelle. Les lecteurs continuent d’accéder à la version publiée lorsque le PC est éteint. Le programme ne prétend pas actualiser une vérification suisse lorsque le PC n’est pas disponible ou que la connexion est signalée hors CH.
+Ouvrir **Planification** et activer le planificateur une seule fois. Chaque minute, la tâche **Swiss IPTV FR - Planificateur** vérifie les échéances. La tâche **Swiss IPTV FR - Traitement** exécute la file à la demande. L’ancien installateur est retiré. L’ouverture de session permet le rattrapage d’un horaire manqué. Le PC doit être allumé, connecté et la session ouverte. Le navigateur peut rester fermé.
 
 ```powershell
-Get-ScheduledTask -TaskName 'Swiss IPTV FR - Mise a jour GitHub'
-Get-ScheduledTaskInfo -TaskName 'Swiss IPTV FR - Mise a jour GitHub'
-Start-ScheduledTask -TaskName 'Swiss IPTV FR - Mise a jour GitHub'
+Get-ScheduledTask -TaskName 'Swiss IPTV FR - Planificateur','Swiss IPTV FR - Traitement'
+Get-ScheduledTaskInfo -TaskName 'Swiss IPTV FR - Planificateur'
 ```
 
-Consulter `data/logs/last-update.log` et `output/audit/update.json` pour le résultat. `Mettre_a_jour.cmd` permet aussi une exécution manuelle. Un verrou système associé à `data/update.lock` empêche les exécutions simultanées. Le système le libère même si le processus est interrompu ; le fichier peut rester présent sans qu’une mise à jour soit en cours. Ne pas supprimer le fichier pour contourner un verrou actif.
+Consulter **Historique**, les journaux dans `data/logs/` et le reçu `data/publication-state.json`. Le verrou `data/update.lock` empêche deux traitements concurrents. Le système le libère automatiquement.
 
 ## Authentification et déploiement initial
 

@@ -218,7 +218,7 @@ class Handler(BaseHTTPRequestHandler):
             if name == 'sauvegarde.zip':
                 return self.send(app.backup(), 'application/zip', filename=name)
             if name == 'chaine.m3u':
-                source = self.preview_source(query['id'])
+                source, _ = self.preview_source(query['id'])
                 text = '#EXTM3U\n#EXTINF:-1,' + source['channel_id'].replace('\n', '') + '\n' + source['url'] + '\n'
                 return self.send(text.encode(), 'audio/x-mpegurl', filename=name)
             if name not in DOWNLOADS:

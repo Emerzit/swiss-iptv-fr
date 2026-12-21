@@ -299,6 +299,27 @@ class HttpApplicationTests(ApplicationFixture):
         return urllib.request.urlopen(urllib.request.Request(self.url+path,
             data=json.dumps(value).encode() if value is not None else None, headers=custom), timeout=10)
 
+    def test_single_playlist_download_uses_preview_eligibility(self):
+        path = '/api/download?name=chaine.m3u&id=' + self.ids['A.ch']
+        with self.request(path) as response:
+            self.assertIn('chaine.m3u', response.headers['Content-Disposition'])
+            entries = list(parse_m3u(response.read().decode('utf-8')))
+            self.assertEqual([r['url'] for r in entries], ['https://example.org/A.ch.m3u8'])
+        self.app.preferences({'ids':['A.ch'], 'changes':{'enabled':False}})
+        with self.assertRaises(urllib.error.HTTPError) as error:
+            self.request(path)
+        self.assertEqual(error.exception.code, 400)
+
+    def test_stale_stop_cannot_kill_next_preview(self):
+        self.server.preview_session = 'new'
+        with patch.object(self.server, 'preview_process') as decoder:
+            decoder.poll.return_value = None
+            for session in ('previous','new'):
+                with self.request('/api/preview/stop',{'session':session},{'X-Swiss-IPTV-CSRF':self.server.csrf}):
+                    pass
+                self.assertEqual(decoder.kill.call_count, int(session == 'new'))
+            self.assertIsNone(self.server.preview_session)
+
     def test_readonly_dashboard_filters_and_packaged_assets(self):
         with self.request('/api/dashboard') as r:
             d=json.load(r)

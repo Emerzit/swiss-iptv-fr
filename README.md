@@ -1,20 +1,18 @@
 # Swiss IPTV FR
 
-Catalogue et vérification de chaînes francophones pour une réception personnelle en Suisse, avec une URL M3U fixe sur GitHub Pages. Le code original est sous MIT ; les droits des programmes, marques, logos, guides et données de tiers restent à leurs titulaires (voir [NOTICE.md](NOTICE.md)).
+Catalogue et vérification de chaînes francophones pour une réception personnelle en Suisse, avec une URL M3U fixe sur GitHub Pages. Le code original est sous MIT. Les droits des programmes, marques, logos, guides et données de tiers restent à leurs titulaires (voir [NOTICE.md](NOTICE.md)).
 
-## Centre de contrôle local — version 0.3
+## Centre de contrôle local · version 1.0.0
 
-Sous Windows, ouvrir **`Ouvrir_Swiss_IPTV.cmd`**. L’application est accessible à **http://127.0.0.1:8765** depuis ce PC. Sous Linux, lancer `python -m swiss_iptv ui` depuis le dépôt. Python 3.11+, PyYAML, Git et FFmpeg sont nécessaires ; `python -m pip install . imageio-ffmpeg` installe les dépendances Python et un FFmpeg portable si nécessaire.
+Sur un PC déjà configuré, ouvrir **Ouvrir_Swiss_IPTV.cmd**. L’interface écoute sur [127.0.0.1:8765](http://127.0.0.1:8765). Sur une installation neuve, conserver le dépôt complet et suivre le [guide d’installation et de gestion](docs/interface.md). Sous Windows, **Installer_Swiss_IPTV.cmd** crée un environnement Python isolé et installe les dépendances. Sous Linux, lancer l’application depuis le dépôt avec Python 3.11 ou plus récent.
 
-- Tableau de bord avec état réel du catalogue, des guides, des tâches et des publications.
-- Catalogue recherchable par chaîne, pays, catégorie, disponibilité et favoris ; provenance et historique des essais par flux.
-- Activation et masquage de chaînes, ordre personnalisé, export CSV et cinq playlists M3U.
-- Aperçu vidéo et audio local des flux validés, limité à trois minutes, et ouverture dans un lecteur IPTV.
-- Recherches, vérifications, guides, génération et publication depuis une file de tâches persistante, avec journal et annulation.
-- Planifications ponctuelles, quotidiennes, hebdomadaires ou à intervalle régulier, modifiables dans l’interface.
-- Gestion des collections de recherche, import M3U avec provenance, réglages des contrôles, sauvegarde ZIP et aide Kodi.
+- **Accueil** distingue la génération locale, l’envoi Git et la vérification des fichiers sur Pages. Le bilan du dernier cycle reste accessible après un autre envoi.
+- **Mes chaînes** permet la recherche, le masquage, la remise en service, le classement au clavier, l’annulation du classement et l’aperçu audiovisuel. Le filtre Sans guide signale les lacunes XMLTV.
+- **Découverte** regroupe catalogue, sources, import M3U, recherches, vérifications, guides et exports. Les candidatures restent séparées des liens validés.
+- **Planification** propose quatre périodicités, la pause et le rattrapage après extinction. **Historique** permet de filtrer les exécutions et les lectures par texte ou date.
+- **Paramètres** regroupe sauvegardes locales, restauration en pause, contrôle de version, alertes Windows et entretien du stockage.
 
-L’interface reste strictement locale ; GitHub Pages conserve les playlists statiques. Aucun compte supplémentaire, service payant, CDN JavaScript ou serveur distant n’est requis. [Guide de l’application et fonctionnement du planificateur](docs/interface.md).
+Le lecteur Kodi reçoit les fichiers statiques publiés. Aucune interface d’administration n’est exposée sur le réseau. [Journal des versions](CHANGELOG.md) · [Contrôles et limites](docs/automatisation.md)
 
 ## Utilisation dans Kodi
 
@@ -94,7 +92,8 @@ Copy-Item data/local-profile.example.yaml data/local-profile.yaml
 python tools/github_setup.py --owner VOTRE_COMPTE --name swiss-iptv-fr
 python tools/update.py
 python tools/github_setup.py --owner VOTRE_COMPTE --name swiss-iptv-fr --pages
-powershell -File tools/install_scheduled_task.ps1
+python -m swiss_iptv ui
+# Dans Planification, cliquer sur Activer le planificateur.
 ```
 
 Le propriétaire doit correspondre au compte authentifié. Aucun jeton n’est écrit dans les scripts ou fichiers YAML ; Git utilise son gestionnaire d’identifiants. Le réglage local `data/github.local.yaml` est ignoré par Git. Configurer ensuite Kodi avec l’URL du nouveau compte.
