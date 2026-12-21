@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Swiss IPTV FR · Centre de contrôle</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <aside class="sidebar" id="sidebar">
+      <a href="#dashboard" class="brand"
+        ><span class="swiss-mark" aria-hidden="true">✚</span
+        ><span>Swiss IPTV <b>FR</b><small>CENTRE DE CONTRÔLE</small></span></a
+      >
+      <span class="nav-label">VOTRE ESPACE TV</span>
+      <nav aria-label="Navigation principale">
+        <a href="#dashboard" data-nav="dashboard"
+          ><span data-icon="grid"></span>Vue d’ensemble</a
+        >
+        <a href="#channels" data-nav="channels"
+          ><span data-icon="tv"></span>Catalogue<span
+            class="nav-count"
+            id="nav-count"
+            >—</span
+          ></a
+        >
+        <a href="#playlist" data-nav="playlist"
+          ><span data-icon="list"></span>Ma playlist</a
+        >
+        <a href="#searches" data-nav="searches"
+          ><span data-icon="search"></span>Recherches</a
+        >
+        <a href="#schedules" data-nav="schedules"
+          ><span data-icon="calendar"></span>Planification</a
+        >
+        <a href="#history" data-nav="history"
+          ><span data-icon="clock"></span>Historique</a
+        >
+      </nav>
+      <span class="nav-label nav-label-second">CONFIGURATION</span>
+      <nav aria-label="Configuration">
+        <a href="#sources" data-nav="sources"
+          ><span data-icon="layers"></span>Sources de recherche</a
+        >
+        <a href="#settings" data-nav="settings"
+          ><span data-icon="settings"></span>Paramètres</a
+        >
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-indicator">
+          <span class="status-dot"></span>Application locale
+        </div>
+        <p>Vos données restent sur ce PC.</p>
+        <div class="sidebar-version">Swiss IPTV FR <span>v0.3.0</span></div>
+      </div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <button
+          class="icon-button menu-button"
+          id="menu-button"
+          aria-label="Afficher le menu"
+          aria-expanded="false"
+        >
+          <span data-icon="menu"></span></button
+        ><span class="breadcrumb"
+          >Espace personnel <span>/</span>
+          <strong id="breadcrumb">Vue d’ensemble</strong></span
+        >
+        <div class="topbar-right">
+          <span class="local-badge"
+            ><span class="status-dot"></span>Sur ce PC</span
+          ><button
+            class="icon-button"
+            id="theme-button"
+            aria-label="Changer de thème"
+          >
+            <span data-icon="moon"></span></button
+          ><span class="profile-mark" aria-label="Installation suisse">CH</span>
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        <div class="loading-state">
+          <span class="spinner"></span>Chargement de votre espace TV…
+        </div>
+      </main>
+      <footer class="app-footer">
+        <span>Swiss IPTV FR · Télévision ouverte, catalogue vérifié.</span
+        ><span id="footer-status">Connexion à l’application…</span>
+      </footer>
+    </div>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="dialog-header">
+        <div>
+          <span class="eyebrow" id="dialog-eyebrow">SWISS IPTV FR</span>
+          <h2 id="dialog-title"></h2>
+        </div>
+        <button
+          class="icon-button"
+          id="close-dialog"
+          aria-label="Fermer la fenêtre"
+        >
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div id="dialog-body"></div>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

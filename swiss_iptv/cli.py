@@ -11,6 +11,7 @@ from .epg import verify_guides
 from .publish import export_playlists, load_reviews, report
 from .verify import verify
 from .intake import sync_inputs
+from .settings import load_config
 
 
 def main():
@@ -18,6 +19,9 @@ def main():
     parser.add_argument('--config', default='config.yaml')
     parser.add_argument('--db', default='data/catalog.sqlite')
     commands = parser.add_subparsers(dest='command', required=True)
+    ui = commands.add_parser('ui', help='Ouvrir le centre de contrôle local')
+    ui.add_argument('--port', type=int, default=8765)
+    ui.add_argument('--no-browser', action='store_true')
     boot = commands.add_parser('bootstrap', help='Importer les instantanés et dédupliquer les candidats')
     boot.add_argument('--upstream', default='data/upstream')
     imp = commands.add_parser('import', help='Importer une collection M3U/M3U8')
@@ -46,7 +50,10 @@ def main():
     rep = commands.add_parser('report')
     rep.add_argument('--output', default='output/audit')
     args = parser.parse_args()
-    config = yaml.safe_load(Path(args.config).read_text(encoding='utf-8'))
+    if args.command == 'ui':
+        from .web import serve
+        return serve(Path.cwd(), args.port, not args.no_browser)
+    config = load_config(args.config)
     cfg = config['verification']
     if not 2 <= cfg['attempts'] <= 5 or not 1 <= cfg['sample_seconds'] <= 30:
         parser.error('attempts: 2..5; sample_seconds: 1..30')

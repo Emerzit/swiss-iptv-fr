@@ -25,3 +25,12 @@ output/public/
 tools/bin/
 build/
 dist/
+data/ui.sqlite
+data/ui-worker.lock
+data/ui-server.json
+data/app-settings.json
+data/scheduler-state.json
+data/scheduler-tick.lock
+data/app-backups/
+data/ui-imports/
+data/publication-state.json

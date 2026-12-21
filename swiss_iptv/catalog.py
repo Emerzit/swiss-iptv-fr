@@ -47,6 +47,10 @@ def connect(path):
         evidence_url TEXT NOT NULL, evidence_sha256 TEXT NOT NULL, reviewer TEXT NOT NULL,
         reviewed_at TEXT NOT NULL, scope TEXT NOT NULL, notes TEXT NOT NULL,
         access_ch INTEGER NOT NULL, operator TEXT NOT NULL);
+      CREATE TABLE IF NOT EXISTS channel_preferences (
+        channel_id TEXT PRIMARY KEY REFERENCES channels(id),
+        enabled INTEGER NOT NULL DEFAULT 1, favorite INTEGER NOT NULL DEFAULT 0,
+        sort_order INTEGER);
       CREATE TABLE IF NOT EXISTS epg_checks (
         id INTEGER PRIMARY KEY, url TEXT NOT NULL, checked_at TEXT NOT NULL,
         status TEXT NOT NULL, sha256 TEXT, details TEXT NOT NULL);

@@ -2,6 +2,20 @@
 
 Catalogue et vérification de chaînes francophones pour une réception personnelle en Suisse, avec une URL M3U fixe sur GitHub Pages. Le code original est sous MIT ; les droits des programmes, marques, logos, guides et données de tiers restent à leurs titulaires (voir [NOTICE.md](NOTICE.md)).
 
+## Centre de contrôle local — version 0.3
+
+Sous Windows, ouvrir **`Ouvrir_Swiss_IPTV.cmd`**. L’application est accessible à **http://127.0.0.1:8765** depuis ce PC. Sous Linux, lancer `python -m swiss_iptv ui` depuis le dépôt. Python 3.11+, PyYAML, Git et FFmpeg sont nécessaires ; `python -m pip install . imageio-ffmpeg` installe les dépendances Python et un FFmpeg portable si nécessaire.
+
+- Tableau de bord avec état réel du catalogue, des guides, des tâches et des publications.
+- Catalogue recherchable par chaîne, pays, catégorie, disponibilité et favoris ; provenance et historique des essais par flux.
+- Activation et masquage de chaînes, ordre personnalisé, export CSV et cinq playlists M3U.
+- Aperçu vidéo et audio local des flux validés, limité à trois minutes, et ouverture dans un lecteur IPTV.
+- Recherches, vérifications, guides, génération et publication depuis une file de tâches persistante, avec journal et annulation.
+- Planifications ponctuelles, quotidiennes, hebdomadaires ou à intervalle régulier, modifiables dans l’interface.
+- Gestion des collections de recherche, import M3U avec provenance, réglages des contrôles, sauvegarde ZIP et aide Kodi.
+
+L’interface reste strictement locale ; GitHub Pages conserve les playlists statiques. Aucun compte supplémentaire, service payant, CDN JavaScript ou serveur distant n’est requis. [Guide de l’application et fonctionnement du planificateur](docs/interface.md).
+
 ## Utilisation dans Kodi
 
 Configurer une seule fois **Client IPTV Simple** avec cette liste M3U distante :
@@ -22,7 +36,7 @@ La sélection initiale de 54 chaînes a été élargie automatiquement : les nom
 
 ## Mise à jour et publication
 
-La tâche Windows exécute le programme **chaque jour à 12 h et à l’ouverture de session**, sous le compte utilisateur courant. Le PC doit être allumé, connecté et la session ouverte. L’exécution ne nécessite pas que Kodi ou Codex soient ouverts. Les flux arrivent directement aux lecteurs depuis les diffuseurs ou distributeurs ; le PC n’est pas un serveur vidéo.
+Le planificateur natif exécute les horaires enregistrés dans **Planification**. Le réglage initial est une **mise à jour quotidienne à 12 h**, avec rattrapage d’une échéance manquée lorsque le PC redevient disponible. Le PC doit être allumé, connecté et la session ouverte. L’interface, Kodi et Codex peuvent être fermés. Les flux Kodi arrivent directement aux lecteurs depuis les diffuseurs ou distributeurs ; l’aperçu du centre de contrôle est uniquement local.
 
 ```text
 PC Sunrise : observer CH → actualiser les sources mondiales et leurs preuves
@@ -40,7 +54,7 @@ Pour lancer aussi une mise à jour à la demande : **`Mettre_a_jour.cmd`**, ou :
 python tools/update.py
 ```
 
-La tâche utilise `tools/scheduled_update.py` et écrit `data/logs/last-update.log`. Son résultat et le commit publié sont enregistrés dans `output/audit/update.json`. Les URL temporaires de session CDN sont masquées dans les journaux et ne sont jamais écrites dans les playlists.
+La tâche **Swiss IPTV FR - Planificateur** appelle brièvement `tools/scheduler_tick.py` chaque minute et à l’ouverture de session. Si une échéance est due, un processus de travail exécute la file puis se termine. L’installation depuis l’interface remplace uniquement l’ancienne tâche de cette installation. Les journaux sont accessibles dans **Historique** et conservés dans `data/logs/`. Le résultat d’une mise à jour complète figure aussi dans `output/audit/update.json`, et le reçu de publication dans `data/publication-state.json`. L’ancien lanceur CLI et `tools/scheduled_update.py` restent disponibles pour compatibilité.
 
 [Installation et architecture de publication](docs/publication-github.md).
 
@@ -112,7 +126,7 @@ python -m swiss_iptv report
 
 La collecte élargie du 15 novembre a porté le catalogue à plus de 1 300 identités candidates. Il contient des variantes historiques, des chaînes sans flux trouvé et des droits non établis ; il ne représente pas une offre fonctionnelle de 1 300 chaînes. Le catalogue SQLite, les documents de preuve et les rapports détaillés restent locaux.
 
-62 tests automatisés couvrent notamment les vrais décodages HLS/DASH à plusieurs résolutions, le repli après échec de la variante supérieure, l’audio séparé, la provenance, les décisions de publication autonome, le cache conditionnel, les ambiguïtés EPG, les lignes malformées d’une référence, les feeds multilingues sans piste française établie et les restrictions de compte connues. Les workflows Windows/Linux exécutent les tests. Un audit Internet quotidien GitHub garde son pays inconnu et ne publie aucune validation CH.
+84 tests automatisés couvrent notamment les vrais décodages HLS/DASH à plusieurs résolutions, le repli après échec de la variante supérieure, l’audio séparé, la provenance, les décisions de publication autonome, le cache conditionnel, les ambiguïtés EPG, les lignes malformées d’une référence, les feeds multilingues sans piste française établie et les restrictions de compte connues. Les tests de l’interface couvrent aussi ses API HTTP réelles, la persistance de la sélection, la sauvegarde, la file de processus, son annulation et les horaires ; le cas de changement d’heure est exécuté sous Linux. Les workflows Windows/Linux exécutent les tests. Un audit Internet quotidien GitHub garde son pays inconnu et ne publie aucune validation CH.
 
 La comparaison avec `tvopenchfr.m3u` est recalculée à chaque génération et affichée sur le site, chaîne par chaîne. Un total supérieur ne signifie pas que toutes les chaînes de la référence sont couvertes. Les dimensions décodées sont distinguées des simples mentions HD/FHD ; une égalité de qualité globale n’est pas annoncée sans mesure des flux de référence. [Résultats de la comparaison](docs/comparaison-tvopenchfr.md).
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "swiss-iptv-fr"
-version = "0.2.1"
+version = "0.3.0"
 description = "Catalogue traçable de télévision francophone pour la Suisse"
 requires-python = ">=3.11"
 dependencies = ["PyYAML>=6.0.2,<7"]
@@ -15,3 +15,6 @@ swiss-iptv = "swiss_iptv.cli:main"
 
 [tool.setuptools.packages.find]
 include = ["swiss_iptv*"]
+
+[tool.setuptools.package-data]
+swiss_iptv = ["ui/*.html", "ui/*.css", "ui/*.js"]

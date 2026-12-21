@@ -40,6 +40,9 @@ def load_reviews(db, records):
 
 
 def eligible(db, source, cfg, audience='public'):
+    preference = db.execute('SELECT enabled FROM channel_preferences WHERE channel_id=?', (source['channel_id'],)).fetchone()
+    if preference and not preference['enabled']:
+        return None, 'user_excluded'
     hold = cfg.get('access_holds', {}).get(source['channel_id'])
     if hold:
         return None, hold['status']
@@ -107,6 +110,7 @@ def export_playlists(db, config, destination, audience='public'):
         else:
             rejected[reason] = rejected.get(reason, 0) + 1
     channels = {r['id']: dict(r) for r in db.execute('SELECT * FROM channels')}
+    preferences = {r['channel_id']: dict(r) for r in db.execute('SELECT * FROM channel_preferences')}
     accepted.sort(key=source_quality, reverse=True)
     filters = {
         'swiss-fr': lambda s, c: True,
@@ -123,6 +127,10 @@ def export_playlists(db, config, destination, audience='public'):
             if predicate(source, channel):
                 selected.setdefault(channel['id'], (channel, source))
         ordered = ordered_selection(selected, config)
+        positions = {channel['id']: index for index, (channel, _) in enumerate(ordered)}
+        ordered.sort(key=lambda entry: (
+            preferences.get(entry[0]['id'], {}).get('sort_order') is None,
+            preferences.get(entry[0]['id'], {}).get('sort_order') or positions[entry[0]['id']]))
         if name == 'swiss-fr-internet':
             for channel, source in ordered:
                 details = json.loads(source['verification']['details'])
@@ -153,6 +161,7 @@ def export_playlists(db, config, destination, audience='public'):
                      'tvg-logo': channel['logo'], 'group-title': channel['category'],
                      'tvg-language': channel['languages'], 'tvg-country': channel['country']}
             number = channel_number(channel['id'], config)
+            number = preferences.get(channel['id'], {}).get('sort_order') or number
             if number is not None:
                 attrs['tvg-chno'] = number
             lines += ['#EXTINF:-1 ' + ' '.join(f'{k}="{clean(v)}"' for k, v in attrs.items())

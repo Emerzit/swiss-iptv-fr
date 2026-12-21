@@ -92,3 +92,8 @@ La sélection comprend 37 chaînes supplémentaires provenant d’URL d’entré
 Les décisions domestiques exactes sont conservées dans le fichier local de revues. Le contrôle des droits tient compte du cadre IPI de lecture privée et des CG net+ archivées ; il ne prétend pas attribuer un abonnement ou une permission générale de publication du distributeur. L’offre commerciale TV Mobile n’est pas présentée comme gratuite. Les bouquets premium restent exclus. Le rafraîchissement de ces URL est direct : il ne dépend pas d’une modification quotidienne des listes GitHub.
 
 Les variantes publicitaires suisses sont rapprochées par distributeur, sans remplacer les identités françaises des autres sources. Les noms affichés et les numéros sont configurés dans YAML. Le nouveau cas audio seul est vérifié par une fixture HLS avec véritable décodage, en plus des essais de diffuseurs.
+
+
+## Centre de contrôle local (0.3)
+
+L’interface locale et son planificateur réutilisent ce moteur. `web.py` expose une API strictement sur 127.0.0.1 ; `workbench.py` gère les préférences et paramètres, `jobs.py` exécute une file persistante séparée du catalogue, `scheduling.py` traite les échéances. La tâche Windows ou cron appelle un tick court, sans serveur permanent pour les mises à jour. Les fichiers HTML/CSS/JavaScript sont livrés dans le paquet Python, sans CDN. Les règles de publication demeurent centralisées dans `publish.py`. Voir [le guide de l’interface](interface.md).

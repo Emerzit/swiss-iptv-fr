@@ -20,11 +20,12 @@ from swiss_iptv.verify import verify
 from swiss_iptv.intake import sync_inputs
 from swiss_iptv.autonomy import explore, fresh, REVIEWER
 from swiss_iptv.publish import eligible, source_quality
+from swiss_iptv.settings import load_config, write_json
 
 
 def main():
     os.chdir(ROOT)
-    config = yaml.safe_load(Path('config.yaml').read_text(encoding='utf-8'))
+    config = load_config()
     profile_path = Path('data/local-profile.yaml')
     profile = yaml.safe_load(profile_path.read_text(encoding='utf-8')) if profile_path.exists() else {}
     decisions = {}
@@ -111,8 +112,9 @@ def main():
             remote_path = Path('data/github.local.yaml')
             remote = yaml.safe_load(remote_path.read_text(encoding='utf-8')) if remote_path.exists() else {}
             publication = None
-            if remote.get('enabled', False):
+            if remote.get('enabled', False) and config.get('application', {}).get('auto_publish', True):
                 publication = publish_site('output/public', remote['repository'], 'data/pages.git')
+                write_json('data/publication-state.json', {'published_at': now(), 'generated_at': public['generated_at'], **publication})
             summary = {'updated_at': now(), 'country': country, 'isp': profile.get('isp', 'unknown'),
                        'reviewed_sources': db.execute("SELECT COUNT(*) FROM reviews WHERE decision='approved'").fetchone()[0],
                        'editorial_seed_sources': len(selected), 'household': household['playlists'],
