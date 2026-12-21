@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:05:41.971684+00:00",
+  "generated_at": "2026-12-21T17:06:10.309293+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 86,
@@ -2197,12 +2197,8 @@
     }
   ],
   "changes": {
-    "added": [
-      "AfrikInfoTV.gn"
-    ],
-    "removed": [
-      "TeleBielingue.ch"
-    ],
+    "added": [],
+    "removed": [],
     "source_changed": [],
     "lower": [],
     "higher": []

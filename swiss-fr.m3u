@@ -1,10 +1,10 @@
 #EXTM3U url-tvg="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz" x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"
-# Generated 2026-12-21T11:05:41.813426+00:00; audience=public; sample playback only
-#EXTINF:-1 tvg-id="RTS.1.ch" tvg-name="RTS 1" tvg-logo="https://i.imgur.com/OP5lHv9.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="1",RTS 1
+# Generated 2026-12-21T17:06:10.161311+00:00; audience=public; sample playback only
+#EXTINF:-1 tvg-id="RTS.1.ch" tvg-name="RTS 1" tvg-logo="https://i.imgur.com/OP5lHv9.png" group-title="general" tvg-language="fra" tvg-country="CH" tvg-chno="1",RTS 1
 https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8
-#EXTINF:-1 tvg-id="RTS.2.ch" tvg-name="RTS 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/RTS_2_logo_2019.svg/960px-RTS_2_logo_2019.svg.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="2",RTS 2
+#EXTINF:-1 tvg-id="RTS.2.ch" tvg-name="RTS 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/RTS_2_logo_2019.svg/960px-RTS_2_logo_2019.svg.png" group-title="general" tvg-language="fra" tvg-country="CH" tvg-chno="2",RTS 2
 https://viamotionhsi.netplus.ch/live/eds/rts2hd/browser-HLS8/rts2hd.m3u8
-#EXTINF:-1 tvg-id="TF1.ch" tvg-name="TF1 Suisse" tvg-logo="https://i.imgur.com/4JynpVF.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="3",TF1 Suisse
+#EXTINF:-1 tvg-id="TF1.ch" tvg-name="TF1 Suisse" tvg-logo="https://i.imgur.com/4JynpVF.png" group-title="general" tvg-language="fra" tvg-country="CH" tvg-chno="3",TF1 Suisse
 https://viamotionhsi.netplus.ch/live/eds/tf1hd/browser-HLS8/tf1hd.m3u8
 #EXTINF:-1 tvg-id="France.2.ch" tvg-name="France 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/France_2_2018.svg/960px-France_2_2018.svg.png" group-title="general" tvg-language="fra" tvg-country="FR" tvg-chno="4",France 2
 https://viamotionhsi.netplus.ch/live/eds/france2hd/browser-HLS8/france2hd.m3u8
@@ -18,11 +18,11 @@ https://viamotionhsi.netplus.ch/live/eds/france5hd/browser-HLS8/france5hd.m3u8
 https://viamotionhsi.netplus.ch/live/eds/m6hd/browser-HLS8/m6hd.m3u8
 #EXTINF:-1 tvg-id="Arte.Français.ch" tvg-name="arte" tvg-logo="https://i.imgur.com/ecXMjNl.png" group-title="entertainment" tvg-language="fra" tvg-country="FR" tvg-chno="9",arte
 https://viamotionhsi.netplus.ch/live/eds/artehd/browser-HLS8/artehd.m3u8
-#EXTINF:-1 tvg-id="W9.ch" tvg-name="W9 Suisse" tvg-logo="https://i.imgur.com/rLYQCBS.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="11",W9 Suisse
+#EXTINF:-1 tvg-id="W9.ch" tvg-name="W9 Suisse" tvg-logo="https://i.imgur.com/rLYQCBS.png" group-title="entertainment" tvg-language="fra" tvg-country="CH" tvg-chno="11",W9 Suisse
 https://viamotionhsi.netplus.ch/live/eds/w9/browser-HLS8/w9.m3u8
 #EXTINF:-1 tvg-id="TMC.ch" tvg-name="TMC" tvg-logo="https://upload.wikimedia.org/wikipedia/en/thumb/5/54/TMC_logo.svg/960px-TMC_logo.svg.png" group-title="general" tvg-language="fra" tvg-country="FR" tvg-chno="12",TMC
 https://viamotionhsi.netplus.ch/live/eds/tmc/browser-HLS8/tmc.m3u8
-#EXTINF:-1 tvg-id="TFX.ch" tvg-name="TFX Suisse" tvg-logo="https://i.imgur.com/bA1pma2.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="13",TFX Suisse
+#EXTINF:-1 tvg-id="TFX.ch" tvg-name="TFX Suisse" tvg-logo="https://i.imgur.com/bA1pma2.png" group-title="entertainment" tvg-language="fra" tvg-country="CH" tvg-chno="13",TFX Suisse
 https://viamotionhsi.netplus.ch/live/eds/nt1/browser-HLS8/nt1.m3u8
 #EXTINF:-1 tvg-id="6ter.ch" tvg-name="6ter Suisse" tvg-logo="https://i.imgur.com/PUL07KK.png" group-title="entertainment" tvg-language="fra" tvg-country="CH" tvg-chno="21",6ter Suisse
 https://viamotionhsi.netplus.ch/live/eds/6ter/browser-HLS8/6ter.m3u8
@@ -42,9 +42,9 @@ https://viamotionhsi.netplus.ch/live/eds/hd1/browser-HLS8/hd1.m3u8
 https://viamotionhsi.netplus.ch/live/eds/cherie25/browser-HLS8/cherie25.m3u8
 #EXTINF:-1 tvg-id="AB.3.ch" tvg-name="AB3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/5/5d/AB3_2025.svg" group-title="entertainment" tvg-language="fra" tvg-country="BE" tvg-chno="37",AB3
 https://viamotionhsi.netplus.ch/live/eds/ab3/browser-HLS8/ab3.m3u8
-#EXTINF:-1 tvg-id="RMC.Découverte.ch" tvg-name="RMC Decouverte" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/b/b3/RMC_D%C3%A9couverte_logo_2017.svg/960px-RMC_D%C3%A9couverte_logo_2017.svg.png" group-title="unknown" tvg-language="fra" tvg-country="FR" tvg-chno="38",RMC Decouverte
+#EXTINF:-1 tvg-id="RMC.Découverte.ch" tvg-name="RMC Decouverte" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/b/b3/RMC_D%C3%A9couverte_logo_2017.svg/960px-RMC_D%C3%A9couverte_logo_2017.svg.png" group-title="documentary" tvg-language="fra" tvg-country="FR" tvg-chno="38",RMC Decouverte
 https://viamotionhsi.netplus.ch/live/eds/rmcdecouverte/browser-HLS8/rmcdecouverte.m3u8
-#EXTINF:-1 tvg-id="RMC.Story.ch" tvg-name="RMC Story" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/4/43/Logo_RMC_Story_2025.png/960px-Logo_RMC_Story_2025.png" group-title="unknown" tvg-language="fra" tvg-country="FR" tvg-chno="39",RMC Story
+#EXTINF:-1 tvg-id="RMC.Story.ch" tvg-name="RMC Story" tvg-logo="https://upload.wikimedia.org/wikipedia/fr/thumb/4/43/Logo_RMC_Story_2025.png/960px-Logo_RMC_Story_2025.png" group-title="entertainment" tvg-language="fra" tvg-country="FR" tvg-chno="39",RMC Story
 https://viamotionhsi.netplus.ch/live/eds/numero23/browser-HLS8/numero23.m3u8
 #EXTINF:-1 tvg-id="RTSInfo.ch" tvg-name="RTS Info" tvg-logo="https://raw.githubusercontent.com/tv-logo/tv-logos/refs/heads/main/countries/switzerland/rts-info-ch.png" group-title="news" tvg-language="fra" tvg-country="CH" tvg-chno="40",RTS Info
 https://rtsinfo-d.akamaized.net/out/v1/lsvs/rts-info/cmaf/hls-master.m3u8?dw=7201
@@ -70,9 +70,9 @@ https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8
 https://i24newsfrench-cdn.encoders.immergo.tv/master.m3u8
 #EXTINF:-1 tvg-id="Léman.Bleu.Télévision.ch" tvg-name="Léman Bleu" tvg-logo="https://i.imgur.com/6ijbSTr.png" group-title="news" tvg-language="fra" tvg-country="CH" tvg-chno="76",Léman Bleu
 https://naxoo.vedge.infomaniak.com/livecast/ik:naxoo/manifest.m3u8
-#EXTINF:-1 tvg-id="TV8.Mont.Blanc.ch" tvg-name="TV8 Mont-Blanc" tvg-logo="https://i.imgur.com/dOXRNVj.png" group-title="unknown" tvg-language="fra" tvg-country="FR" tvg-chno="75",TV8 Mont-Blanc
+#EXTINF:-1 tvg-id="TV8.Mont.Blanc.ch" tvg-name="TV8 Mont-Blanc" tvg-logo="https://i.imgur.com/dOXRNVj.png" group-title="regional" tvg-language="fra" tvg-country="FR" tvg-chno="75",TV8 Mont-Blanc
 https://viamotionhsi.netplus.ch/live/eds/tv8montblanc/browser-HLS8/tv8montblanc.m3u8
-#EXTINF:-1 tvg-id="Canal.9.ch" tvg-name="Canal 9" tvg-logo="https://i.imgur.com/TNciMh2.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="74",Canal 9
+#EXTINF:-1 tvg-id="Canal.9.ch" tvg-name="Canal 9" tvg-logo="https://i.imgur.com/TNciMh2.png" group-title="regional" tvg-language="fra" tvg-country="CH" tvg-chno="74",Canal 9
 https://livehd.vedge.infomaniak.com/livecast/ik:livehd/playlist.m3u8
 #EXTINF:-1 tvg-id="Canal.Alpha.JU.ch" tvg-name="Canal Alpha Jura" tvg-logo="https://i.imgur.com/eQ8xHK9.jpg" group-title="CH Regional JU" tvg-language="fra" tvg-country="CH" tvg-chno="78",Canal Alpha Jura
 https://canalalphaju.vedge.infomaniak.com/livecast/ik:canalalphaju/manifest.m3u8
@@ -100,9 +100,9 @@ https://edge17.vedge.infomaniak.com/livecast/ik:compack_media_1/playlist.m3u8
 https://carac5.vedge.infomaniak.com/livecast/ik:carac5/manifest.m3u8
 #EXTINF:-1 tvg-id="Rhône.TV.ch" tvg-name="Rhône TV" tvg-logo="https://i.imgur.com/YyXJaBN.png" group-title="general" tvg-language="fra" tvg-country="CH" tvg-chno="91",Rhône TV
 https://rhonetv.vedge.infomaniak.com/livecast/ik%3Arhonetv/manifest.m3u8
-#EXTINF:-1 tvg-id="TVM3.ch" tvg-name="TVM3" tvg-logo="https://i.imgur.com/zNJlFMg.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="92",TVM3
+#EXTINF:-1 tvg-id="TVM3.ch" tvg-name="TVM3" tvg-logo="https://i.imgur.com/zNJlFMg.png" group-title="music" tvg-language="fra" tvg-country="CH" tvg-chno="92",TVM3
 https://tvm3.vedge.infomaniak.com/livecast/ik:tvm3/manifest.m3u8
-#EXTINF:-1 tvg-id="blue.Zoom.F.ch" tvg-name="Blue Zoom F" tvg-logo="https://i.imgur.com/A5iwahB.png" group-title="unknown" tvg-language="fra" tvg-country="CH" tvg-chno="93",Blue Zoom F
+#EXTINF:-1 tvg-id="blue.Zoom.F.ch" tvg-name="Blue Zoom F" tvg-logo="https://i.imgur.com/A5iwahB.png" group-title="entertainment" tvg-language="fra" tvg-country="CH" tvg-chno="93",Blue Zoom F
 https://viamotionhsi.netplus.ch/live/eds/bluezoomfr/browser-HLS8/bluezoomfr.m3u8
 #EXTINF:-1 tvg-id="L'Equipe.ch" tvg-name="L'Équipe" tvg-logo="https://i.imgur.com/t35zhM9.png" group-title="sports" tvg-language="fra" tvg-country="FR" tvg-chno="23",L'Équipe
 https://viamotionhsi.netplus.ch/live/eds/lequipe21/browser-HLS8/lequipe21.m3u8
