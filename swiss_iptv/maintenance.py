@@ -1,4 +1,5 @@
-'''Private maintenance. Restore only locally created snapshots, with automation paused.'''
+"""Private maintenance. Restore only locally created snapshots, with automation paused."""
+
 from contextlib import closing
 from datetime import datetime
 import hashlib
@@ -16,7 +17,7 @@ import zipfile
 from . import __version__
 from .catalog import now
 from .locking import update_lock
-from .settings import read_json, write_json
+from .settings import write_json
 
 
 def retention(root, db, days, apply=False):
@@ -36,8 +37,11 @@ def retention(root, db, days, apply=False):
             continue
         info = path.stat()
         total += info.st_size
-        if (info.st_mtime >= cutoff or path.stem in keep or
-                not re.fullmatch(r'[a-f0-9]{64}\.(?:js|json|html)', path.name)):
+        if (
+            info.st_mtime >= cutoff
+            or path.stem in keep
+            or not re.fullmatch(r'[a-f0-9]{64}\.(?:js|json|html)', path.name)
+        ):
             continue
         if len(examples) < 5:
             examples.append(str(path.relative_to(base)))
@@ -62,53 +66,85 @@ def snapshot(app):
 
 
 def snapshots(root):
-    return [p.name for p in sorted((root/'data/app-backups').glob('local-*.zip'), reverse=True)
-            if p.with_suffix('.sha256').is_file()][:30]
+    return [
+        p.name
+        for p in sorted((root / 'data/app-backups').glob('local-*.zip'), reverse=True)
+        if p.with_suffix('.sha256').is_file()
+    ][:30]
 
 
 def restore(app, name):
     from .jobs import state_db, dirty, event
+
     data = app.root / 'data'
-    if not isinstance(name, str) or not re.fullmatch(r'local-\d{8}-\d{6}-\d{6}\.zip', name) or name not in snapshots(app.root):
+    if (
+        not isinstance(name, str)
+        or not re.fullmatch(r'local-\d{8}-\d{6}-\d{6}\.zip', name)
+        or name not in snapshots(app.root)
+    ):
         raise ValueError('Sauvegarde locale inconnue.')
     path = data / 'app-backups' / name
     if hashlib.sha256(path.read_bytes()).hexdigest() != path.with_suffix('.sha256').read_text(encoding='ascii'):
         raise ValueError('Empreinte de sauvegarde incorrecte.')
-    with update_lock(data/'scheduler-tick.lock'), update_lock(data/'ui-worker.lock'), update_lock(data/'update.lock'):
+    with (
+        update_lock(data / 'scheduler-tick.lock'),
+        update_lock(data / 'ui-worker.lock'),
+        update_lock(data / 'update.lock'),
+    ):
         with state_db(app.root) as db:
             if db.execute("SELECT 1 FROM jobs WHERE status IN ('running','queued')").fetchone():
                 raise ValueError('Attendre la fin de la file de tâches.')
         with tempfile.TemporaryDirectory(dir=data) as tmp, zipfile.ZipFile(path) as archive:
             for filename in ('catalog.sqlite', 'ui.sqlite'):
                 target = Path(tmp) / filename
-                target.write_bytes(archive.read('data/'+filename))
+                target.write_bytes(archive.read('data/' + filename))
                 with closing(sqlite3.connect(target)) as source:
-                    if source.execute('PRAGMA quick_check').fetchone()[0] != 'ok' or source.execute('PRAGMA foreign_key_check').fetchone():
+                    if (
+                        source.execute('PRAGMA quick_check').fetchone()[0] != 'ok'
+                        or source.execute('PRAGMA foreign_key_check').fetchone()
+                    ):
                         raise ValueError('Sauvegarde SQLite endommagée.')
                     if filename == 'ui.sqlite':
                         source.execute('UPDATE schedules SET enabled=0')
-                        source.execute("UPDATE jobs SET status='interrupted',finished_at=? WHERE status IN ('running','queued')", (now(),))
+                        source.execute(
+                            "UPDATE jobs SET status='interrupted',finished_at=? WHERE status IN ('running','queued')",
+                            (now(),),
+                        )
                         source.commit()
-            settings = json.loads(archive.read('data/app-settings.json')) if 'data/app-settings.json' in archive.namelist() else {}
+            settings = (
+                json.loads(archive.read('data/app-settings.json'))
+                if 'data/app-settings.json' in archive.namelist()
+                else {}
+            )
             settings['application'] = {**settings.get('application', {}), 'auto_publish': False}
             safety = snapshot(app)
             # sqlite backup also handles WAL. Do not replace YAML, credentials or the machine profile.
             for filename in ('ui.sqlite', 'catalog.sqlite'):
-                with closing(sqlite3.connect(Path(tmp)/filename)) as source, closing(sqlite3.connect(data/filename)) as dest:
+                with (
+                    closing(sqlite3.connect(Path(tmp) / filename)) as source,
+                    closing(sqlite3.connect(data / filename)) as dest,
+                ):
                     if filename == 'catalog.sqlite':
                         # Preserve current editorial refusals and require fresh playback after recovery.
-                        holds = dest.execute("SELECT * FROM reviews WHERE decision!='approved' OR access_ch=0 OR scope!='public_links'").fetchall()
+                        holds = dest.execute(
+                            "SELECT * FROM reviews WHERE decision!='approved' OR access_ch=0 OR scope!='public_links'"
+                        ).fetchall()
                         for row in holds:
                             if source.execute('SELECT 1 FROM sources WHERE id=?', (row[0],)).fetchone():
                                 source.execute('INSERT OR REPLACE INTO reviews VALUES (?,?,?,?,?,?,?,?,?,?)', row)
-                        source.execute("DELETE FROM reviews WHERE decision='approved' AND scope='public_links' AND access_ch=1")
+                        source.execute(
+                            "DELETE FROM reviews WHERE decision='approved' AND scope='public_links' AND access_ch=1"
+                        )
                         # Keep history, but prevent a restored success from passing as a new sample.
-                        source.execute('''INSERT INTO checks(source_id,run_id,checked_at,country,network,attempt,status,details)
-                            SELECT DISTINCT source_id,'restore',?,country,network,1,'restored','{}' FROM checks''', (now(),))
+                        source.execute(
+                            """INSERT INTO checks(source_id,run_id,checked_at,country,network,attempt,status,details)
+                            SELECT DISTINCT source_id,'restore',?,country,network,1,'restored','{}' FROM checks""",
+                            (now(),),
+                        )
                         source.commit()
                     source.backup(dest)
-            write_json(data/'app-settings.json', settings)
-            write_json(data/'delivery-hold.json', {})
+            write_json(data / 'app-settings.json', settings)
+            write_json(data / 'delivery-hold.json', {})
             dirty(app.root)
             event(app.root, 'restore', 'Sauvegarde restaurée. Horaires et publication en pause.')
             return {'safety': safety}
@@ -122,10 +158,10 @@ def check_version(root):
             match = re.search(r"__version__ = '([0-9]+\.[0-9]+\.[0-9]+)'", response.read(4096).decode())
         if match:
             result['latest'] = match[1]
-            result['available'] = tuple(map(int,match[1].split('.'))) > tuple(map(int,__version__.split('.')))
+            result['available'] = tuple(map(int, match[1].split('.'))) > tuple(map(int, __version__.split('.')))
     except (OSError, ValueError):
         result['error'] = 'Vérification impossible'
-    write_json(root/'data/version-check.json', result)
+    write_json(root / 'data/version-check.json', result)
     return result
 
 
@@ -133,14 +169,19 @@ def notify(root, text):
     # No untrusted text is interpolated into PowerShell.
     if os.name != 'nt':
         return
-    script = '''Add-Type -AssemblyName System.Windows.Forms
+    script = """Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 $n = New-Object System.Windows.Forms.NotifyIcon
 $n.Icon = [System.Drawing.SystemIcons]::Warning
 $n.Visible = $true
 $n.ShowBalloonTip(8000,'Swiss IPTV FR',$env:SWISS_IPTV_ALERT,[System.Windows.Forms.ToolTipIcon]::Warning)
 Start-Sleep -Seconds 9
-$n.Dispose()'''
-    subprocess.Popen(['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script],
-                     creationflags=subprocess.CREATE_NO_WINDOW, env={**os.environ, 'SWISS_IPTV_ALERT': text[:220]},
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+$n.Dispose()"""
+    subprocess.Popen(
+        ['powershell.exe', '-NoProfile', '-NonInteractive', '-Command', script],
+        creationflags=subprocess.CREATE_NO_WINDOW,
+        env={**os.environ, 'SWISS_IPTV_ALERT': text[:220]},
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )

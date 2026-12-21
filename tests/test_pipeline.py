@@ -13,7 +13,7 @@ import yaml
 from swiss_iptv.catalog import add_source, bootstrap, connect, digest, import_playlist, now, parse_m3u
 from swiss_iptv.discover import discover
 from swiss_iptv.publish import eligible, export_playlists, load_reviews
-from swiss_iptv.verify import CheckError, check_once, decode, ffmpeg_path, manifest, public_url, verify
+from swiss_iptv.verify import CheckError, check_once, ffmpeg_path, manifest, public_url, verify
 
 CONFIG = yaml.safe_load(Path('config.yaml').read_text(encoding='utf-8'))
 

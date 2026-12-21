@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from swiss_iptv.autonomy import (REVIEWER, approve_playback, candidate_rule, controller_proof, explore, same_site, setup)
+from swiss_iptv.autonomy import (approve_playback, candidate_rule, controller_proof, explore, same_site, setup)
 from swiss_iptv.catalog import add_source, connect, now
 from swiss_iptv.publish import export_playlists, load_reviews
 

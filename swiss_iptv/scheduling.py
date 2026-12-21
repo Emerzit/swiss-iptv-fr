@@ -7,7 +7,6 @@ import shutil
 import shlex
 import subprocess
 
-from .catalog import now
 from .jobs import ACTIONS, event, insert_job, python_binary, spawn_worker, state_db
 from .locking import update_lock
 from .settings import write_json, read_json
@@ -152,6 +151,11 @@ def install(root):
         index = 0
         while index < len(lines):
             if lines[index] == marker:
+                entry = lines[index+1] if index+1 < len(lines) else ''
+                parts = shlex.split(entry)
+                if (not entry.startswith('* * * * * ') or len(parts) < 7 or
+                        parts[6] != str(root / 'tools/scheduler_tick.py')):
+                    raise ValueError('Entrée cron existante modifiée. Vérifier la crontab avant de réinstaller.')
                 index += 2
             else:
                 clean.append(lines[index])

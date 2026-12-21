@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import re
 import sys
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from swiss_iptv.catalog import now

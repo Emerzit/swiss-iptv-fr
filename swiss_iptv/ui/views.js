@@ -88,12 +88,14 @@ export function reportPanel(d) {
   const inSync = checked.verified_at && checked.generated_at === d.generated_at;
   const waiting =
     sent.generated_at && sent.generated_at !== checked.generated_at;
-  const last = d.jobs.find((j) => j.action === "update");
+  const last = d.cycle;
+  const cycle = d.cycle_report || {};
   const failed = d.jobs.find((j) =>
     ["failed", "interrupted", "succeeded"].includes(j.status),
   );
   const problems = !!(
     d.hold?.reason ||
+    ["interrupted", "failed"].includes(last?.status) ||
     (failed && failed.status !== "succeeded")
   );
   const stateText = d.hold?.reason
@@ -120,6 +122,9 @@ export function reportPanel(d) {
  ${failed && failed.status !== "succeeded" ? `<button class="text-button" data-action="job-detail" data-id="${failed.id}">${esc(d.actions[failed.action])} · ${esc(failed.message)} →</button>` : ""}
  ${waiting ? button("Vérifier Pages", "confirm-pages") : ""}
  <div class="detail-line"><span>Dernière mise à jour complète</span><span>${last ? esc(date(last.finished_at || last.started_at, true)) + " " + badge(last.status) : "Aucun cycle enregistré"}</span></div>
+ ${last && last.status !== "succeeded" && d.last_success ? '<p class="muted">Dernier succès · ' + esc(date(d.last_success, true)) + "</p>" : ""}
+ ${last ? button("Bilan du cycle", "job-detail", false, 'data-id="' + last.id + '"') : ""}
+ ${cycle.at && cycle.at !== latest.at && cycle.issues?.length ? '<details class="delta"><summary>Dernier cycle réussi · ' + cycle.issues.length + " avertissement(s)</summary><p>" + esc(cycle.issues.join(" · ")) + "</p></details>" : ""}
  <h3>Évolution de la sélection</h3>${diff(d.changes)}
  ${latest.issues?.length ? `<details class="delta"><summary>${latest.issues.length} point(s) à vérifier au dernier passage</summary><p>${esc(latest.issues.join(" · "))}</p></details>` : ""}
  <div class="button-group"><a class="button primary" href="#playlist">Mes chaînes ${icon("arrow")}</a><button class="button" data-action="guide-gaps">${Math.max(0, d.counts.generated - (d.epg["swiss-fr-internet"]?.matched_channels || 0))} sans guide</button></div></section>`;

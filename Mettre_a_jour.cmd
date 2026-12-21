@@ -1,6 +1,10 @@
 @echo off
 cd /d "%~dp0"
-python tools\update.py
+if exist ".venv\Scripts\python.exe" (
+    ".venv\Scripts\python.exe" tools\update.py
+) else (
+    python tools\update.py
+)
 if errorlevel 1 goto failed
 echo.
 echo Fichiers disponibles dans output\domestic et publication GitHub si configuree.

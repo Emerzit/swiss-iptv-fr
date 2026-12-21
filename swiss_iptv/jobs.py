@@ -230,6 +230,10 @@ def worker(root):
                         code = process.wait()
                     state = 'cancelled' if cancelled else ('succeeded' if code == 0 else 'failed')
                     message = 'Annulée' if cancelled else ('Terminée' if code == 0 else 'Échec : consulter le journal')
+                    if code and not cancelled:
+                        detail = tail_log(root, job['id'], 8000).strip().splitlines()
+                        if detail and detail[-1].startswith('ValueError: '):
+                            message = re.sub(r'https?://[^ ]+', '[adresse]', detail[-1][12:])[:220]
                     if timed_out:
                         state, message = 'failed', 'Limite de deux heures atteinte'
                 except Exception:
@@ -312,7 +316,6 @@ def perform(root, job_id):
 
 def execute(root, job_id):
     from .maintenance import notify, check_version, retention
-    from datetime import datetime, timezone
     root = Path(root).resolve()
     with state_db(root) as db:
         action = db.execute('SELECT action FROM jobs WHERE id=?',(job_id,)).fetchone()[0]

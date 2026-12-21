@@ -15,6 +15,7 @@ from urllib.parse import parse_qs, urlparse
 import urllib.request
 import webbrowser
 
+from . import __version__
 from .jobs import cancel_job, enqueue, state_db, tail_log
 from .publish import eligible
 from .scheduling import install
@@ -164,7 +165,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/favicon.ico':
             return self.send(b'', 'image/x-icon', 204)
         if path == '/api/health':
-            return self.send({'application': 'Swiss IPTV FR', 'version': '1.0.0', 'project_id': self.server.project_id})
+            return self.send({'application': 'Swiss IPTV FR', 'version': __version__, 'project_id': self.server.project_id})
         if path == '/api/bootstrap':
             return self.send({'csrf': self.server.csrf, 'dashboard': app.dashboard()})
         if path == '/api/dashboard':

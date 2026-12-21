@@ -1,4 +1,5 @@
-'''Shared generation and publication path for interactive and scheduled actions.'''
+"""Shared generation and publication path for interactive and scheduled actions."""
+
 import json
 import re
 import yaml
@@ -34,8 +35,11 @@ def targets(db, config, root, params):
         channels = params['channel_ids'] if 'channel_ids' in params else [params['channel_id']]
         ids = []
         for cid in channels:
-            candidates = db.execute('''SELECT * FROM sources WHERE channel_id=? AND active=1
-                                    ORDER BY official DESC,priority,id''', (cid,)).fetchall()
+            candidates = db.execute(
+                """SELECT * FROM sources WHERE channel_id=? AND active=1
+                                    ORDER BY official DESC,priority,id""",
+                (cid,),
+            ).fetchall()
             chosen = [s['id'] for s in candidates if permitted(db, s, config)]
             if not chosen:
                 print(cid, 'Aucun flux Internet autorisé ou réseau opérateur requis', flush=True)
@@ -47,13 +51,15 @@ def targets(db, config, root, params):
     sources = [db.execute('SELECT * FROM sources WHERE id=?', (sid,)).fetchone() for sid in dict.fromkeys(ids)]
     selected = [s for s in sources if permitted(db, s, config)]
     if not selected:
-        raise ValueError('Aucun flux Internet autorisé pour cette sélection. Vérifier les droits ou le réseau opérateur.')
+        raise ValueError(
+            'Aucun flux Internet autorisé pour cette sélection. Vérifier les droits ou le réseau opérateur.'
+        )
     return selected
 
 
 def verify_selection(db, config, sources, country, isp):
     for index, source in enumerate(sources, 1):
-        print(f"[{index}/{len(sources)}] {source['channel_id']}", flush=True)
+        print(f'[{index}/{len(sources)}] {source["channel_id"]}', flush=True)
         verify(db, config['verification'], source_id=source['id'], limit=1, country=country, isp=isp)
         proof, _ = candidate_rule(db, source, config, [])
         if proof:
@@ -65,11 +71,13 @@ def verify_selection(db, config, sources, country, isp):
 
 def finish(root, db, config, action):
     from .jobs import dirty
+
     remote = publication_target(root)
     if action == 'publish' and not remote.get('enabled'):
         raise ValueError('Configurer la destination GitHub avant publication.')
-    push = remote.get('enabled') and (action == 'publish' or
-        (action == 'update' and config.get('application', {}).get('auto_publish', True)))
+    push = remote.get('enabled') and (
+        action == 'publish' or (action == 'update' and config.get('application', {}).get('auto_publish', True))
+    )
     baseline = read_json(root / 'data/online.json', {})
     if push:
         baseline = online(root, remote['repository'])
@@ -78,5 +86,7 @@ def finish(root, db, config, action):
     public = export_playlists(db, config, root / 'output/public', baseline=baseline or None)
     print('Playlists générées', json.dumps(public['playlists']), flush=True)
     dirty(root, False)
-    receipt = deliver(root, db, config, remote['repository'], baseline, public, action == 'update') if push else None
+    receipt = (
+        deliver(root, db, config, remote['repository'], baseline, public, action == 'update') if push else None
+    )
     return household, public, receipt

@@ -16,6 +16,7 @@ import zipfile
 
 import yaml
 
+from . import __version__
 from .catalog import connect, import_playlist, now
 from .jobs import ACTIONS, dirty, event, state_db
 from .lineup import lineup_key
@@ -24,6 +25,7 @@ from .publish import eligible, source_quality, channel_metadata
 from .scheduling import next_occurrence, validate_schedule
 from .settings import load_config, read_json, write_json
 from .verify import ffmpeg_path
+from .pipeline import permitted
 from .quality import reliability
 from .maintenance import snapshots
 
@@ -108,13 +110,13 @@ class Workbench:
                 item = generated.get(channel['id'], {})
                 channel.update(number=item.get('number'), guide_id=item.get('guide_id'),
                     stability=stats.get(best.get('id'), {}), audio_status=item.get('audio_status'),
-                    testable=any(s['protocol'] in ('hls','dash') for s in candidates),
+                    testable=any(permitted(db, s, config) for s in candidates),
                     enabled=enabled, favorite=bool(pref.get('favorite')), sort_order=pref.get('sort_order'),
                     status=status, generated=channel['id'] in generated, source_count=len(candidates),
                     source_id=best.get('id'), protocol=best.get('protocol'), reason=best.get('reason', 'no_source'),
                     checked_at=check.get('checked_at'), check_status=check.get('status'),
                     width=best.get('decode', {}).get('width'), height=best.get('decode', {}).get('height'),
-                    fps=best.get('decode', {}).get('fps'), preview=bool(best.get('eligible')),
+                    fps=best.get('decode', {}).get('fps'), preview=bool(best.get('eligible') and best.get('protocol') in {'hls','dash'}),
                     order_key=lineup_key(channel, config))
                 rows.append(channel)
             rows.sort(key=lambda r: (r['sort_order'] is None, r['sort_order'] or 0, r['order_key']))
@@ -126,7 +128,6 @@ class Workbench:
             channel = db.execute('SELECT * FROM channels WHERE id=?', (channel_id,)).fetchone()
             if not channel:
                 raise ValueError('Chaîne introuvable.')
-            from .pipeline import permitted
             chosen = next((r for r in read_json(self.root/'output/public/status.json', {}).get('channels', [])
                            if r['id']==channel_id), {})
             sources = []
@@ -158,6 +159,8 @@ class Workbench:
             self._stats = (key, now(), rows)
         published = read_json(self.root / 'output/public/status.json', {})
         with state_db(self.root) as db:
+            cycle = db.execute("SELECT * FROM jobs WHERE action='update' ORDER BY created_at DESC LIMIT 1").fetchone()
+            success = db.execute("SELECT * FROM jobs WHERE action='update' AND status='succeeded' ORDER BY finished_at DESC LIMIT 1").fetchone()
             jobs = [dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY created_at DESC LIMIT 30')]
             schedules = self.schedules(db)
             events = [dict(r) for r in db.execute('SELECT * FROM events ORDER BY id DESC LIMIT 12')]
@@ -176,7 +179,9 @@ class Workbench:
             source_count = db.execute('SELECT COUNT(*) FROM sources WHERE active=1').fetchone()[0]
             guide_url = published.get('epg', {}).get('swiss-fr-internet', {}).get('url', '')
             guide = db.execute('SELECT checked_at,status FROM epg_checks WHERE url=? ORDER BY id DESC LIMIT 1', (guide_url,)).fetchone()
-        return {'version': '1.0.0', 'now': now(), 'local_timezone': datetime.now().astimezone().tzname(),
+        cycle_report = read_json(self.root / 'data/history' / (success['id']+'.json'), {}) if success else {}
+        return {'version': __version__, 'cycle': dict(cycle) if cycle else None,
+            'last_success': success['finished_at'] if success else None, 'cycle_report': cycle_report, 'now': now(), 'local_timezone': datetime.now().astimezone().tzname(),
             'counts': {'catalogue': len(rows), 'no_source': sum(r['status']=='no_source' for r in rows),
                 'hd': sum((c.get('height') or 0)>=720 for c in published.get('channels', [])), 'sources': source_count, 'ready': sum(r['status'] == 'ready' for r in rows),
                 'generated': len(published.get('channels', [])), 'favorites': sum(r['favorite'] for r in rows),
@@ -245,11 +250,13 @@ class Workbench:
         raw = read_json(self.root / 'data/app-settings.json', {})
         baseline = yaml.safe_load((self.root / 'config.yaml').read_text(encoding='utf-8'))
         sync = read_json(self.root / 'data/inputs/sync-report.json', [])
+        selected = {c['source_id'] for c in read_json(self.root/'output/public/status.json', {}).get('channels', [])}
         with catalogue_db(self.root) as db:
             for item in sync:
-                row = db.execute('''SELECT MAX(o.observed_at), COUNT(DISTINCT s.channel_id) FROM origins o
-                    JOIN sources s ON s.id=o.source_id WHERE o.url=? AND s.active=1''', (item['url'],)).fetchone()
-                item.update(observed=item.get('observed') or row[0], channels=row[1])
+                rows = db.execute('''SELECT MAX(o.observed_at), s.channel_id, s.id FROM origins o
+                    JOIN sources s ON s.id=o.source_id WHERE o.url=? AND s.active=1 GROUP BY s.id''', (item['url'],)).fetchall()
+                item.update(observed=item.get('observed') or max((r[0] for r in rows), default=None),
+                            channels=len({r[1] for r in rows}), selected=sum(r[2] in selected for r in rows))
         return {'verification': cfg['verification'],
                 'discovery': {k: cfg['discovery'].get(k) for k in ('exploration_minutes', 'official_pages_per_run', 'retry_hours', 'refresh_hours')},
                 'application': {'auto_publish': True, 'notifications': True, 'cleanup': False, 'retention_days': 90, **cfg.get('application', {})},

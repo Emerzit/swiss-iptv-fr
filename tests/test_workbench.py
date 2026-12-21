@@ -1,12 +1,12 @@
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 import gc
+import shlex
 import io
 import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 import threading
 import time
@@ -19,10 +19,10 @@ import zipfile
 
 import yaml
 
-from swiss_iptv.catalog import add_source, connect, now, parse_m3u
+from swiss_iptv.catalog import add_source, now, parse_m3u
 from swiss_iptv.jobs import cancel_job, enqueue, spawn_worker, state_db, tail_log, worker
 from swiss_iptv.publish import export_playlists, load_reviews
-from swiss_iptv.scheduling import install, next_occurrence, tick, validate_schedule
+from swiss_iptv.scheduling import install, next_occurrence, tick
 from swiss_iptv.settings import load_config
 from swiss_iptv.web import AppServer
 from swiss_iptv.workbench import Workbench, catalogue_db
@@ -173,9 +173,21 @@ class ScheduleTests(ApplicationFixture):
                 self.app.save_schedule({'name': 'Test', 'action': 'scan', 'spec': spec})
         self.assertEqual(len(self.app.schedules()), 1)
 
+    def test_cron_aborts_on_read_failure_or_unrelated_entry(self):
+        marker = '# Swiss IPTV FR: ' + str(self.root.resolve())
+        for reply in (subprocess.CompletedProcess([], 1, '', 'permission denied'),
+                      subprocess.CompletedProcess([], 0, marker+'\n* * * * * unrelated\n','')):
+            with patch('swiss_iptv.scheduling.os', SimpleNamespace(name='posix', environ={})), \
+                 patch('swiss_iptv.scheduling.shutil.which', return_value='/usr/bin/crontab'), \
+                 patch('swiss_iptv.scheduling.subprocess.run', return_value=reply) as runner:
+                with self.assertRaises(ValueError):
+                    install(self.root)
+                self.assertEqual(runner.call_count, 1)
+
     def test_cron_install_preserves_existing_user_entries(self):
         marker = '# Swiss IPTV FR: ' + str(self.root.resolve())
-        previous = '0 5 * * * backup-command\n' + marker + '\n* * * * * old-command\n'
+        script = shlex.quote(str(self.root.resolve() / 'tools/scheduler_tick.py'))
+        previous = '0 5 * * * backup-command\n' + marker + '\n* * * * * old-command ' + script + '\n'
         replies = [subprocess.CompletedProcess([], 0, previous, ''), subprocess.CompletedProcess([], 0, '', '')]
         with patch('swiss_iptv.scheduling.os', SimpleNamespace(name='posix', environ={})), \
              patch('swiss_iptv.scheduling.shutil.which', return_value='/usr/bin/crontab'), \

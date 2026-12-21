@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 from swiss_iptv.catalog import add_source, connect, now, operator_for
 from swiss_iptv.cli import main
-from swiss_iptv.epg import download_guide, matching_guide, parse_xmltv, verify_guides
+from swiss_iptv.epg import download_guide, parse_xmltv, verify_guides
 from swiss_iptv.lineup import ordered_selection
 from swiss_iptv.publish import export_playlists, load_reviews
 
@@ -56,6 +56,15 @@ class GuideAndLineupTests(unittest.TestCase):
         channels, status = parse_xmltv(io.BytesIO(guide_document(future)))
         with patch('swiss_iptv.epg.download_guide', return_value=(status, channels, {'sha256': 'c' * 64})):
             verify_guides(self.db, self.config, self.root)
+
+    def test_single_guide_with_most_matches(self):
+        guides = self.config['epg']['sources']
+        guides.insert(0,dict(guides[0], url='https://example.org/partial.xml',
+                             channel_ids={'RTS1.ch':'rts-one','RTS2.ch':'unknown'}))
+        self.store_guide()
+        result = export_playlists(self.db,self.config,self.root/'public')
+        self.assertEqual(result['epg']['swiss-fr']['url'],guides[1]['url'])
+        self.assertEqual(result['epg']['swiss-fr']['matched_channels'],2)
 
     def test_header_exact_epg_ids_and_swiss_order(self):
         self.store_guide()

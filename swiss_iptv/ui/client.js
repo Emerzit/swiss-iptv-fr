@@ -63,6 +63,7 @@ const statuses = {
   missing_audio: ["Audio absent", "orange"],
   ready: ["Validée", "green"],
   hidden: ["Masquée", "gray"],
+  restored: ["À revérifier après restauration", "orange"],
   stale: ["À revérifier", "orange"],
   pending: ["À examiner", "orange"],
   error: ["Lecture à vérifier", "red"],
