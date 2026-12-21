@@ -177,7 +177,7 @@ class ScheduleTests(ApplicationFixture):
         marker = '# Swiss IPTV FR: ' + str(self.root.resolve())
         previous = '0 5 * * * backup-command\n' + marker + '\n* * * * * old-command\n'
         replies = [subprocess.CompletedProcess([], 0, previous, ''), subprocess.CompletedProcess([], 0, '', '')]
-        with patch('swiss_iptv.scheduling.os', SimpleNamespace(name='posix')), \
+        with patch('swiss_iptv.scheduling.os', SimpleNamespace(name='posix', environ={})), \
              patch('swiss_iptv.scheduling.shutil.which', return_value='/usr/bin/crontab'), \
              patch('swiss_iptv.scheduling.subprocess.run', side_effect=replies) as runner, \
              patch('swiss_iptv.scheduling.tick'):

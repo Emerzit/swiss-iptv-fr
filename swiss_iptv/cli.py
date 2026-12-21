@@ -1,4 +1,6 @@
 import argparse
+from .locking import update_lock
+from contextlib import closing
 import json
 from pathlib import Path
 import sys
@@ -63,8 +65,7 @@ def main():
         args.output = args.output or ('output/domestic' if args.audience == 'domestic' else 'output/public')
         if args.audience == 'domestic' and Path(args.output).resolve().is_relative_to(Path('output/public').resolve()):
             parser.error('Un export domestique doit rester hors de output/public (GitHub Pages)')
-    db = connect(args.db)
-    try:
+    with update_lock(Path(args.db).parent / 'update.lock'), closing(connect(args.db)) as db:
         if args.command == 'bootstrap':
             result = {'imported_entries': bootstrap(db, args.upstream, config)}
         elif args.command == 'import':
@@ -93,8 +94,6 @@ def main():
             result = {k: v for k, v in result.items() if k not in {'new_candidates', 'changes'}} | {
                 'new_candidates_count': len(result['new_candidates']), 'changes_count': len(result['changes'])}
         print(json.dumps(result, ensure_ascii=False, indent=2))
-    finally:
-        db.close()
 
 
 if __name__ == '__main__':

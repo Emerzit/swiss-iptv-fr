@@ -38,14 +38,14 @@ class GuideAndLineupTests(unittest.TestCase):
                  'channel_ids': {'RTS1.ch': 'rts-one', 'RTS2.ch': 'rts-two'}}]},
         }
         for cid, name in [('RTS2.ch', 'A second'), ('RTS1.ch', 'Z first')]:
-            self.db.execute('INSERT INTO channels (id,name,country,category,epg_id) VALUES (?,?,?,?,?)',
-                            (cid, name, 'CH', 'general', cid))
+            self.db.execute('INSERT INTO channels (id,name,country,category,epg_id,languages) VALUES (?,?,?,?,?,?)',
+                            (cid, name, 'CH', 'general', cid,'fra'))
             sid = add_source(self.db, cid, f'https://example.org/{cid}.m3u8', 'https://example.org/live', 'a' * 64)
             load_reviews(self.db, [{'source_id': sid, 'decision': 'approved', 'evidence_url': 'https://example.org/terms',
                 'evidence_sha256': 'b' * 64, 'reviewer': 'Synthetic test only', 'reviewed_at': now(),
                 'scope': 'public_links', 'notes': 'Fixture, not broadcaster permission', 'access_ch': True, 'operator': ''}])
             self.db.execute('INSERT INTO checks (source_id,run_id,checked_at,country,network,attempt,status,details) VALUES (?,?,?,?,?,?,?,?)',
-                            (sid, now(), now(), 'CH', 'internet', 1, 'playable', json.dumps({'decode': {'frames': 125}})))
+                            (sid, now(), now(), 'CH', 'internet', 1, 'playable', json.dumps({'decode': {'frames': 125, 'audio_decoded': True}})))
         self.db.commit()
 
     def tearDown(self):

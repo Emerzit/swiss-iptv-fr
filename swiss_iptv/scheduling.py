@@ -10,7 +10,7 @@ import subprocess
 from .catalog import now
 from .jobs import ACTIONS, event, insert_job, python_binary, spawn_worker, state_db
 from .locking import update_lock
-from .settings import write_json
+from .settings import write_json, read_json
 
 
 def local_to_utc(value):
@@ -57,6 +57,8 @@ def validate_schedule(value):
         raise ValueError('Date et heure de départ invalides.') from None
     if start.tzinfo is not None or not 2020 <= start.year <= 2100:
         raise ValueError('Choisir une date locale entre 2020 et 2100.')
+    if local_to_utc(start).astimezone().replace(tzinfo=None) != start:
+        raise ValueError('Heure locale inexistante lors du changement d’heure. Choisissez une autre heure.')
     normalized = {'kind': spec['kind'], 'start_at': start.isoformat(timespec='minutes')}
     if spec['kind'] == 'interval':
         interval = spec.get('interval_minutes')
@@ -84,7 +86,11 @@ def tick(root, launch=True, current=None):
     launched = []
     try:
         with update_lock(root / 'data/scheduler-tick.lock'), state_db(root) as db:
+            db.execute('BEGIN IMMEDIATE')
+            capacity = 5 - db.execute("SELECT COUNT(*) FROM jobs WHERE status IN ('queued','running')").fetchone()[0]
             for row in db.execute('SELECT * FROM schedules WHERE enabled=1 ORDER BY next_run').fetchall():
+                if capacity <= 0:
+                    break
                 if datetime.fromisoformat(row['next_run']) > current:
                     continue
                 # Skip missed repeats: after a sleeping PC, enqueue exactly one catch-up per schedule.
@@ -96,6 +102,15 @@ def tick(root, launch=True, current=None):
                 db.execute('UPDATE schedules SET next_run=?,last_run=?,last_job=?,enabled=? WHERE id=?',
                            ((following or current).isoformat(), current.isoformat(), job_id, int(following is not None), row['id']))
                 launched.append(job_id)
+                capacity -= 1
+            hold = read_json(root / 'data/delivery-hold.json', {})
+            if (capacity and hold.get('automatic') and hold.get('retry_at') and
+                    datetime.fromisoformat(hold['retry_at']) <= current and
+                    db.execute("SELECT 1 FROM schedules WHERE enabled=1 AND action='update'").fetchone() and
+                    not db.execute("SELECT 1 FROM jobs WHERE action='update' AND status IN ('running','queued')").fetchone()):
+                launched.append(insert_job(db, 'update', origin='incident'))
+                hold['retry_at'] = None
+                write_json(root / 'data/delivery-hold.json', hold)
             write_json(root / 'data/scheduler-state.json', {'last_tick': current.isoformat(), 'platform': os.name})
     except ValueError as error:
         if 'Another update' in str(error):
@@ -108,7 +123,10 @@ def tick(root, launch=True, current=None):
 
 def queued(root):
     with state_db(root) as db:
-        return bool(db.execute("SELECT 1 FROM jobs WHERE status='queued' LIMIT 1").fetchone())
+        # A killed worker cannot repair its own heartbeat. The new worker must
+        # still acquire both OS locks before reclaiming a running job.
+        return bool(db.execute("""SELECT 1 FROM jobs WHERE status='queued' OR
+            (status='running' AND (heartbeat IS NULL OR julianday(heartbeat)<julianday('now','-3 minutes'))) LIMIT 1""").fetchone())
 
 
 def install(root):
@@ -123,8 +141,10 @@ def install(root):
     else:
         if not shutil.which('crontab'):
             raise ValueError('crontab est nécessaire : installer cron, puis réessayer l’activation.')
-        previous = subprocess.run(['crontab', '-l'], capture_output=True, text=True, timeout=10)
-        if previous.returncode not in (0, 1):
+        previous = subprocess.run(['crontab', '-l'], capture_output=True, text=True, timeout=10,
+                                  env={**os.environ, 'LC_ALL': 'C'})
+        missing = previous.returncode == 1 and not previous.stdout and 'no crontab for' in previous.stderr.lower()
+        if previous.returncode and not missing:
             raise ValueError('Impossible de lire la crontab de cet utilisateur.')
         marker = '# Swiss IPTV FR: ' + str(root)
         lines = previous.stdout.splitlines()

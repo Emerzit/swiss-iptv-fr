@@ -1,120 +1,29 @@
-"use strict";
-const paths = {
-  grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
-  tv: "M4 7h16a2 2 0 0 1 2 2v11H2V9a2 2 0 0 1 2-2z M7 2l5 5 5-5 M7 23h10",
-  list: "M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01",
-  search: "M21 21l-5-5 M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
-  calendar:
-    "M5 4h14a2 2 0 0 1 2 2v14H3V6a2 2 0 0 1 2-2z M3 10h18 M8 2v5 M16 2v5 M8 14h2 M14 14h2 M8 17h2",
-  clock: "M12 7v5l3 2 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
-  layers: "M12 2L2 7l10 5 10-5-10-5z M2 12l10 5 10-5 M2 17l10 5 10-5",
-  settings:
-    "M9 4l1-2h4l1 2 3 2 2 .5 2 3-1 2v3l1 2-2 3-2 .5-3 2-1 2h-4l-1-2-3-2-2-.5-2-3 1-2v-3L2 9.5l2-3 2-.5 3-2z M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
-  moon: "M20.5 14a9 9 0 1 1-10-10 7 7 0 0 0 10 10z",
-  sun: "M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M5 19l1-1 M18 6l1-1 M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
-  x: "M6 6l12 12 M18 6L6 18",
-  play: "M8 4l13 8-13 8V4z",
-  plus: "M12 5v14 M5 12h14",
-  refresh:
-    "M21 4v6h-6 M3 20v-6h6 M20 10a8 8 0 0 0-14-5L3 8 M4 14a8 8 0 0 0 14 5l3-3",
-  arrow: "M5 12h14 M14 7l5 5-5 5",
-  external: "M14 3h7v7 M21 3L10 14 M10 3H3v18h18v-7",
-  copy: "M8 8h13v13H8z M16 8V3H3v13h5",
-  download: "M12 3v12 M7 10l5 5 5-5 M4 16v5h16v-5",
-  upload: "M12 16V4 M7 9l5-5 5 5 M4 17v4h16v-4",
-  star: "M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z",
-  check: "M5 12l4 4L20 5",
-  alert: "M12 3L1 21h22L12 3z M12 9v5 M12 17v.5",
-  chevron: "M9 5l7 7-7 7",
-  up: "M6 15l6-6 6 6",
-  down: "M6 9l6 6 6-6",
-  trash: "M3 6h18 M6 6l1 15h10l1-15 M9 6V3h6v3 M10 10v7 M14 10v7",
-  edit: "M15 4l5 5 M3 21l2-7L17 2l5 5L10 19l-7 2z",
-  shield: "M12 2l9 4v6c0 6-9 10-9 10S3 18 3 12V6l9-4z M8 12l3 3 5-6",
-  activity: "M2 12h5l3-8 4 16 3-8h5",
-  menu: "M3 6h18 M3 12h18 M3 18h18",
-  file: "M14 2H4v20h16V8l-6-6z M14 2v6h6 M8 13h8 M8 17h6",
-  pause: "M7 4h3v16H7z M14 4h3v16h-3z",
-  help: "M9 8a3 3 0 1 1 5 2c-2 1-2 2-2 3 M12 17v.1 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0",
-};
-const icon = (name) =>
-  `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name] || paths.file}"/></svg>`;
-const $ = (selector) => document.querySelector(selector);
-const esc = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-const names = {
-  dashboard: "Vue d’ensemble",
-  channels: "Catalogue",
-  playlist: "Ma playlist",
-  searches: "Recherches",
-  schedules: "Planification",
-  history: "Historique",
-  sources: "Sources de recherche",
-  settings: "Paramètres",
-};
-const statuses = {
-  ready: ["Validée", "green"],
-  hidden: ["Masquée", "gray"],
-  stale: ["À revérifier", "orange"],
-  pending: ["À examiner", "orange"],
-  error: ["Lecture à vérifier", "red"],
-  untested: ["Non testée", "gray"],
-  queued: ["En attente", "gray"],
-  running: ["En cours", "blue"],
-  succeeded: ["Terminée", "green"],
-  failed: ["Échec", "red"],
-  cancelled: ["Annulée", "gray"],
-  interrupted: ["Interrompue", "orange"],
-  playable: ["Lecture réussie", "green"],
-  http_forbidden: ["Accès refusé (403)", "orange"],
-  authentication_required: ["Connexion requise", "orange"],
-  unavailable: ["Indisponible au test", "red"],
-  network_required: ["Réseau opérateur requis", "gray"],
-  not_found: ["Introuvable (404)", "orange"],
-  timeout: ["Délai dépassé", "orange"],
-  network_error: ["Erreur réseau", "orange"],
-  decode_error: ["Erreur de lecture", "red"],
-  encrypted: ["Flux chiffré", "gray"],
-  available: ["Disponible", "green"],
-  outdated: ["Guide expiré", "orange"],
-};
-const reasons = {
-  rights_pending: "La provenance et les conditions d’accès restent à valider.",
-  user_excluded: "Chaîne masquée dans votre sélection.",
-  check_expired:
-    "La lecture doit être revérifiée : le dernier test a plus de 48 heures.",
-  review_expired: "La revue des conditions d’accès doit être renouvelée.",
-  no_swiss_playback: "Aucune lecture récente réussie depuis la Suisse.",
-  account_required: "Le lecteur officiel exige un compte.",
-  identity_unresolved:
-    "L’identité actuelle du diffuseur n’est pas suffisamment établie.",
-  unconfirmed_french_audio: "Une piste française doit encore être confirmée.",
-  non_french_audio: "La piste audio est marquée dans une autre langue.",
-  rights_scope: "La publication de cette source n’est pas approuvée.",
-  no_source: "Aucun flux trouvé pour cette chaîne.",
-};
-const state = {
-  csrf: "",
-  dashboard: null,
-  view: "dashboard",
-  channels: [],
-  total: 0,
-  offset: 0,
-  limit: 50,
-  filters: { q: "", status: "", country: "", category: "", favorite: false },
-  selected: new Set(),
-  playlist: [],
-  settings: null,
-  jobId: null,
-  historyTab: "jobs",
-  closed: false,
-};
+import {
+  icon,
+  $,
+  esc,
+  state,
+  names,
+  reasons,
+  badge,
+  date,
+  relative,
+  quality,
+  safeLink,
+  link,
+  button,
+  empty,
+  api,
+} from "./client.js";
+import { openDialog, showChannel, preview, releaseVideo } from "./dialogs.js";
+import {
+  reportPanel,
+  maintenancePanel,
+  category,
+  duration,
+  score,
+  jobSummary,
+} from "./views.js";
 let toastTimer,
   filterTimer,
   dialogTimer,
@@ -125,61 +34,6 @@ function hydrateIcons(root = document) {
     .querySelectorAll("[data-icon]")
     .forEach((el) => (el.innerHTML = icon(el.dataset.icon)));
 }
-function badge(code, label) {
-  const [name, color] = statuses[code] || [code || "Non renseigné", "gray"];
-  return `<span class="badge ${color}">${esc(label || name)}</span>`;
-}
-function date(value, short = false) {
-  if (!value) return "—";
-  const d = new Date(value);
-  return Number.isNaN(d.getTime())
-    ? "—"
-    : new Intl.DateTimeFormat(
-        "fr-CH",
-        short
-          ? {
-              day: "numeric",
-              month: "short",
-              hour: "2-digit",
-              minute: "2-digit",
-            }
-          : { dateStyle: "medium", timeStyle: "short" },
-      ).format(d);
-}
-function relative(value) {
-  if (!value) return "Jamais";
-  const minutes = Math.round((Date.now() - new Date(value).getTime()) / 60000);
-  if (minutes < 0) return date(value, true);
-  if (minutes < 1) return "À l’instant";
-  if (minutes < 60) return `Il y a ${minutes} min`;
-  if (minutes < 1440) return `Il y a ${Math.floor(minutes / 60)} h`;
-  return date(value, true);
-}
-function quality(row) {
-  if (!row.height) return '<span class="muted">—</span>';
-  return `<span class="quality">${row.height >= 2160 ? "4K" : row.height >= 1080 ? "Full HD" : row.height >= 720 ? "HD" : `${row.height}p`} <small>${row.height}p${row.fps ? " · " + Math.round(row.fps) + " i/s" : ""}</small></span>`;
-}
-function safeLink(value) {
-  try {
-    const u = new URL(value);
-    return ["http:", "https:"].includes(u.protocol) &&
-      !u.username &&
-      !u.password
-      ? u.href
-      : "#";
-  } catch {
-    return "#";
-  }
-}
-function link(url, text) {
-  return `<a href="${esc(safeLink(url))}" target="_blank" rel="noopener noreferrer">${esc(text)} ${icon("external")}</a>`;
-}
-function button(text, action, primary = false, extra = "") {
-  return `<button class="button ${primary ? "primary" : ""}" data-action="${action}" ${extra}>${text}</button>`;
-}
-function empty(title, description = "", name = "search") {
-  return `<div class="empty">${icon(name)}<h3>${esc(title)}</h3><p>${esc(description)}</p></div>`;
-}
 function toast(message, error = false) {
   clearTimeout(toastTimer);
   const t = $("#toast");
@@ -187,24 +41,6 @@ function toast(message, error = false) {
   t.className = "toast" + (error ? " error" : "");
   t.hidden = false;
   toastTimer = setTimeout(() => (t.hidden = true), error ? 8000 : 4500);
-}
-async function api(path, body) {
-  const response = await fetch(path, {
-    method: body ? "POST" : "GET",
-    headers: body
-      ? { "Content-Type": "application/json", "X-Swiss-IPTV-CSRF": state.csrf }
-      : {},
-    body: body ? JSON.stringify(body) : undefined,
-  });
-  const data = await response.json();
-  if (!response.ok)
-    throw new Error(
-      String(data.error || "Requête impossible.").replace(
-        "Another update is running; publication lock is held",
-        "Une mise à jour est en cours. Réessayez après sa fin.",
-      ),
-    );
-  return data;
 }
 function heading(title, description, actions = "") {
   return `<div class="page-heading"><div><h1>${title}</h1><p>${description}</p></div><div class="heading-actions">${actions}</div></div>`;
@@ -262,16 +98,16 @@ function renderDashboard() {
   const guide = d.epg["swiss-fr-internet"] || {};
   const stats = [
     [
-      "Chaînes dans la playlist",
-      d.counts.generated,
-      `${d.counts.ready} actuellement éligibles`,
+      "Chaînes en ligne",
+      d.online.playlists?.["swiss-fr-internet"] ?? "—",
+      `${d.counts.generated} dans le fichier local`,
       "tv",
       "",
     ],
     [
-      "Catalogue à explorer",
-      d.counts.catalogue,
-      `${d.counts.sources} flux répertoriés`,
+      "HD et Full HD",
+      d.counts.hd,
+      "Lectures locales à partir de 720p",
       "layers",
       "blue",
     ],
@@ -294,15 +130,15 @@ function renderDashboard() {
   ];
   $("#main").innerHTML =
     heading(
-      "Votre télévision, sous contrôle.",
-      "Découvrez, vérifiez et organisez vos chaînes francophones, depuis un seul espace.",
+      "État de votre télévision",
+      "Réception en Suisse · Actualisation de la liste distante utilisée par Kodi.",
       button(icon("help") + " Aide Kodi", "kodi") +
         button(icon("refresh") + " Mettre à jour", "run-update", true),
     ) +
     jobStrip() +
     dirtyNotice() +
-    `<div class="stats-grid">${stats.map(([label, value, note, i, color]) => `<div class="stat-card"><div class="stat-top">${label}<span class="stat-icon ${color}">${icon(i)}</span></div><div class="stat-value">${Number(value).toLocaleString("fr-CH")}</div><div class="stat-note">${esc(note)}</div></div>`).join("")}</div>
-<div class="dashboard-columns"><div><section class="hero"><span class="eyebrow">VOTRE SÉLECTION FRANCOPHONE</span><h2>${d.counts.generated} chaînes, une seule playlist.</h2><p>Votre sélection pour Kodi, avec l’ordre suisse et les guides TV disponibles. Les liens sont actualisés par le moteur de vérification.</p><div class="hero-bottom"><a class="button" href="#playlist">Gérer ma playlist ${icon("arrow")}</a><span>Générée ${esc(relative(d.generated_at).toLowerCase())}</span></div><span class="hero-icon">${icon("tv")}</span></section>
+    `<div class="stats-grid">${stats.map(([label, value, note, i, color]) => `<div class="stat-card"><div class="stat-top">${label}<span class="stat-icon ${color}">${icon(i)}</span></div><div class="stat-value">${typeof value === "number" ? value.toLocaleString("fr-CH") : "—"}</div><div class="stat-note">${esc(note)}</div></div>`).join("")}</div>
+<div class="dashboard-columns"><div>${reportPanel(d)}
 <div class="quick-actions"><button class="quick-action" data-action="run-scan"><span>${icon("search")}</span><strong>Explorer de nouvelles chaînes</strong><small>Sources et lecteurs officiels</small></button><button class="quick-action" data-action="run-verify"><span>${icon("shield")}</span><strong>Vérifier ma sélection</strong><small>Test de lecture vidéo et audio</small></button><button class="quick-action" data-action="preview-picker"><span>${icon("play")}</span><strong>Regarder un aperçu</strong><small>Lecture locale d’un flux validé</small></button></div>
 <section class="panel section-gap"><div class="panel-header"><div><h2>Activité récente</h2><p>Les actions et les résultats de votre centre de contrôle.</p></div><a class="small" href="#history">Tout l’historique ${icon("arrow")}</a></div><div class="activity-list">${
       d.events.length
@@ -341,29 +177,34 @@ function renderChannelPage(playlist = false) {
   state.offset = 0;
   $("#main").innerHTML =
     heading(
-      playlist
-        ? "Votre playlist, à votre image."
-        : "Toutes vos pistes, au même endroit.",
+      playlist ? "Mes chaînes" : "Catalogue",
       playlist
         ? "Choisissez vos chaînes et ajustez leur ordre. Les contrôles de lecture et d’accès restent appliqués."
-        : "Explorez le catalogue, consultez les preuves et vérifiez les flux avant leur publication.",
+        : `${state.dashboard.counts.no_source} identités sans flux. L’autorisation indique votre préférence, seule une chaîne validée peut entrer dans le fichier.`,
       playlist
-        ? button(
-            icon("download") + " Télécharger",
-            "download",
-            false,
-            'data-name="swiss-fr-internet.m3u"',
-          ) + button(icon("upload") + " Publier", "run-publish", true)
-        : button(icon("upload") + " Importer un M3U", "import") +
+        ? `<a href="#channels" class="button">Catalogue</a>` +
+            button(
+              icon("download") + " Télécharger",
+              "download",
+              false,
+              'data-name="swiss-fr-internet.m3u"',
+            ) +
+            button(icon("upload") + " Publier", "run-publish", true)
+        : `<a class="button" href="#sources">Gérer les sources</a>` +
             button(icon("search") + " Rechercher", "run-scan", true),
     ) +
     jobStrip() +
     `<div id="selection-notice">${dirtyNotice()}</div>` +
-    `<div class="filters"><label class="search-field">${icon("search")}<input id="channel-search" type="search" placeholder="Rechercher une chaîne…" aria-label="Rechercher une chaîne" value="${esc(state.filters.q)}"></label><select id="country-filter" aria-label="Filtrer par pays"><option value="">Tous les pays</option></select><select id="category-filter" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select><div class="toolbar-end">${playlist ? button(icon("refresh") + " Ordre suisse", "reset-order") : button(icon("download") + " CSV", "download", false, 'data-name="catalogue.csv"')}</div></div>
+    `<div class="filters"><label class="search-field">${icon("search")}<input id="channel-search" type="search" placeholder="Rechercher une chaîne…" aria-label="Rechercher une chaîne" value="${esc(state.filters.q)}"></label><select id="country-filter" aria-label="Filtrer par pays"><option value="">Tous les pays</option></select><select id="category-filter" aria-label="Filtrer par catégorie"><option value="">Toutes les catégories</option></select><div class="toolbar-end">${playlist ? button("Annuler le classement", "undo-order", false, state.undo ? "" : "disabled") + button("Ordre suisse", "reset-order") : button(icon("download") + " CSV", "download", false, 'data-name="catalogue.csv"')}</div></div>
 <div class="filter-chips">${[
       ["", "Toutes"],
       ["ready", "Validées"],
-      ["untested", "Non testées"],
+      ...(!playlist
+        ? [
+            ["untested", "À tester"],
+            ["no_source", "Sans flux"],
+          ]
+        : [["no_guide", "Sans guide"]]),
       ["stale", "À revérifier"],
       ["pending", "À examiner"],
       ["error", "Erreurs"],
@@ -376,7 +217,7 @@ function renderChannelPage(playlist = false) {
       .join(
         "",
       )}<button class="chip ${state.filters.favorite ? "active" : ""}" data-action="filter-favorite">${icon("star")}Favoris</button></div>
-<div class="bulk-bar" id="bulk-bar" hidden><span id="bulk-label"></span>${button("Activer", "bulk-enable")}${button("Masquer", "bulk-hide")}${button("Vérifier", "bulk-verify")}${button("Annuler", "bulk-clear")}</div><section class="panel"><div id="channel-table"><div class="loading-state"><span class="spinner"></span>Lecture du catalogue…</div></div></section>${playlist ? '<p class="external-note">Les flèches modifient l’ordre global de la sélection. Une chaîne masquée est retirée lors de la prochaine génération. Les chaînes non validées ne peuvent pas être publiées.</p>' : ""}`;
+<div class="bulk-bar" id="bulk-bar" hidden><span id="bulk-label"></span>${button("Activer", "bulk-enable")}${button("Masquer", "bulk-hide")}${button("Vérifier", "bulk-verify")}${button("Annuler", "bulk-clear")}</div><section class="panel"><div id="channel-table"><div class="loading-state"><span class="spinner"></span>Lecture du catalogue…</div></div></section>${playlist ? '<p class="external-note">Déplacez une ligne ou saisissez sa position puis validez avec Entrée. Retirez les filtres pour classer les chaînes. Une chaîne masquée est retirée lors de la prochaine génération. Les chaînes non validées ne peuvent pas être publiées.</p>' : ""}`;
   loadChannels();
 }
 async function loadChannels() {
@@ -387,7 +228,8 @@ async function loadChannels() {
     const playlist = state.view === "playlist";
     const q = new URLSearchParams({
       q: state.filters.q,
-      status: state.filters.status,
+      status: state.filters.status === "no_guide" ? "" : state.filters.status,
+      no_guide: state.filters.status === "no_guide" ? "1" : "0",
       country: state.filters.country,
       category: state.filters.category,
       offset: String(state.offset),
@@ -400,8 +242,11 @@ async function loadChannels() {
     state.channels = data.items;
     state.total = data.total;
     if (playlist) state.playlist = data.items;
+    const filtered = Object.values(state.filters).some(Boolean);
+    if ($("#selection-notice"))
+      $("#selection-notice").innerHTML = dirtyNotice();
     const country = $("#country-filter"),
-      category = $("#category-filter");
+      categorySelect = $("#category-filter");
     const focused = document.activeElement?.id;
     if (country && focused !== "country-filter")
       country.innerHTML =
@@ -412,25 +257,25 @@ async function loadChannels() {
               `<option value="${esc(c)}" ${state.filters.country === c ? "selected" : ""}>${esc(c)}</option>`,
           )
           .join("");
-    if (category && focused !== "category-filter")
-      category.innerHTML =
+    if (categorySelect && focused !== "category-filter")
+      categorySelect.innerHTML =
         '<option value="">Toutes les catégories</option>' +
         data.categories
           .map(
             (c) =>
-              `<option value="${esc(c)}" ${state.filters.category === c ? "selected" : ""}>${esc(c)}</option>`,
+              `<option value="${esc(c)}" ${state.filters.category === c ? "selected" : ""}>${esc(category(c))}</option>`,
           )
           .join("");
     $("#channel-table").innerHTML = data.items.length
-      ? `<div class="table-wrap"><table class="data-table"><thead><tr><th><input class="row-checkbox" type="checkbox" id="select-page" aria-label="Sélectionner cette page"></th><th>CHAÎNE</th><th>PAYS</th><th>STATUT</th><th>QUALITÉ TESTÉE</th><th class="hide-medium">DERNIER TEST</th><th>INCLUSE</th><th></th></tr></thead><tbody>${data.items
+      ? `<div class="table-wrap"><table class="data-table"><thead><tr><th><input class="row-checkbox" type="checkbox" id="select-page" aria-label="Sélectionner cette page"></th><th>CHAÎNE</th><th>PAYS</th><th>ÉTAT · GUIDE</th><th>QUALITÉ TESTÉE</th><th class="hide-medium">DERNIER TEST</th><th>AUTORISÉE</th><th></th></tr></thead><tbody>${data.items
           .map(
             (r, i) =>
-              `<tr><td><input type="checkbox" class="row-checkbox channel-select" data-id="${esc(r.id)}" ${state.selected.has(r.id) ? "checked" : ""} aria-label="Sélectionner ${esc(r.name)}"></td><td><div class="name-cell"><span class="channel-avatar ${esc(r.country)}">${esc(
+              `<tr data-channel="${esc(r.id)}" draggable="${playlist && !filtered}"><td><input type="checkbox" class="row-checkbox channel-select" data-id="${esc(r.id)}" ${state.selected.has(r.id) ? "checked" : ""} aria-label="Sélectionner ${esc(r.name)}"></td><td><div class="name-cell">${playlist ? `<input type="number" min="1" max="${data.items.length}" class="position" data-id="${esc(r.id)}" value="${filtered ? r.number || i + 1 : i + 1}" aria-label="Position de ${esc(r.name)}" ${filtered ? "disabled" : ""}>` : ""}<span class="channel-avatar ${esc(r.country)}">${esc(
                 r.name
                   .replace(/[^a-zA-Z0-9À-ÿ]/g, "")
                   .slice(0, 3)
                   .toUpperCase(),
-              )}</span><div><button class="text-button" data-action="channel-detail" data-id="${esc(r.id)}">${esc(r.name)}</button><small>${esc(r.category || "Sans catégorie")}${r.protocol ? " · " + r.protocol.toUpperCase() : ""}</small></div><button class="favorite ${r.favorite ? "active" : ""}" data-action="favorite" data-id="${esc(r.id)}" aria-label="${r.favorite ? "Retirer des" : "Ajouter aux"} favoris" aria-pressed="${r.favorite}">${icon("star")}</button></div></td><td><span class="badge gray">${esc(r.country || "—")}</span></td><td>${badge(r.status)}</td><td>${quality(r)}</td><td class="hide-medium muted">${esc(relative(r.checked_at))}</td><td><label class="toggle"><input type="checkbox" class="channel-enable" data-id="${esc(r.id)}" ${r.enabled ? "checked" : ""} aria-label="Inclure ${esc(r.name)} dans la sélection"><span></span></label></td><td><div class="row-actions">${playlist ? `<button class="icon-button" data-action="move-up" data-id="${esc(r.id)}" aria-label="Monter ${esc(r.name)}" ${i === 0 ? "disabled" : ""}>${icon("up")}</button><button class="icon-button" data-action="move-down" data-id="${esc(r.id)}" aria-label="Descendre ${esc(r.name)}" ${i === data.items.length - 1 ? "disabled" : ""}>${icon("down")}</button>` : ""}<button class="icon-button" data-action="preview" data-id="${esc(r.source_id || "")}" data-name="${esc(r.name)}" title="${r.preview ? "Regarder un aperçu" : esc(reasons[r.reason] || "Vérifier ce flux avant lecture")}" aria-label="Aperçu de ${esc(r.name)}" ${r.preview ? "" : "disabled"}>${icon("play")}</button><button class="icon-button" data-action="verify-channel" data-id="${esc(r.id)}" aria-label="Vérifier ${esc(r.name)}" ${r.source_count ? "" : "disabled"}>${icon("refresh")}</button></div></td></tr>`,
+              )}</span><div><button class="text-button" data-action="channel-detail" data-id="${esc(r.id)}">${esc(r.name)}</button><small>${esc(category(r.category))}${r.protocol ? " · " + r.protocol.toUpperCase() : ""}</small></div><button class="favorite ${r.favorite ? "active" : ""}" data-action="favorite" data-id="${esc(r.id)}" aria-label="${r.favorite ? "Retirer des" : "Ajouter aux"} favoris" aria-pressed="${r.favorite}">${icon("star")}</button></div></td><td><span class="badge gray">${esc(r.country || "—")}</span></td><td>${badge(r.status)}<small class="row-note">${r.generated ? (r.guide_id ? "M3U · Guide TV" : "M3U · Sans guide") : "Hors fichier"}</small></td><td>${quality(r)}<small class="row-note">${score(r.stability)}</small></td><td class="hide-medium muted">${esc(relative(r.checked_at))}</td><td><label class="toggle"><input type="checkbox" class="channel-enable" data-id="${esc(r.id)}" ${r.enabled ? "checked" : ""} aria-label="Inclure ${esc(r.name)} dans la sélection"><span></span></label></td><td><div class="row-actions">${playlist ? `<button class="icon-button" data-action="move-up" data-id="${esc(r.id)}" aria-label="Monter ${esc(r.name)}" ${filtered || i === 0 ? "disabled" : ""}>${icon("up")}</button><button class="icon-button" data-action="move-down" data-id="${esc(r.id)}" aria-label="Descendre ${esc(r.name)}" ${filtered || i === data.items.length - 1 ? "disabled" : ""}>${icon("down")}</button>` : ""}<button class="icon-button" data-action="preview" data-id="${esc(r.source_id || "")}" data-name="${esc(r.name)}" title="${r.preview ? "Regarder un aperçu" : esc(reasons[r.reason] || "Vérifier ce flux avant lecture")}" aria-label="Aperçu de ${esc(r.name)}" ${r.preview ? "" : "disabled"}>${icon("play")}</button><button class="icon-button" data-action="verify-channel" data-id="${esc(r.id)}" aria-label="Vérifier ${esc(r.name)}" ${r.testable ? "" : "disabled"}>${icon("refresh")}</button></div></td></tr>`,
           )
           .join(
             "",
@@ -439,6 +284,10 @@ async function loadChannels() {
           "Aucune chaîne dans cette vue",
           "Modifiez les filtres ou lancez une recherche.",
         );
+    const undo = $('[data-action="undo-order"]');
+    if (undo) undo.disabled = !state.undo || filtered;
+    const reset = $('[data-action="reset-order"]');
+    if (reset) reset.disabled = filtered;
     syncBulk();
   } catch (error) {
     if ($("#channel-table"))
@@ -511,12 +360,13 @@ function renderSearches() {
   ];
   $("#main").innerHTML =
     heading(
-      "Un moteur, plusieurs façons d’agir.",
+      "Découverte et vérification",
       "Lancez une recherche ciblée ou laissez une mise à jour complète s’occuper de l’ensemble.",
-      button(icon("calendar") + " Planifier", "new-schedule"),
+      `<a class="button" href="#channels">Catalogue</a><a class="button" href="#sources">Sources</a>` +
+        button(icon("calendar") + " Planifier", "new-schedule"),
     ) +
     jobStrip() +
-    `<div class="cards-grid">${cards.map(([action, i, title, desc, cta]) => `<section class="panel action-card"><span>${icon(i)}</span><h2>${title}</h2><p>${desc}</p><button class="button ${action === "update" ? "primary" : ""}" data-action="run-${action}">${cta} ${icon("arrow")}</button></section>`).join("")}</div><section class="panel section-gap"><div class="panel-header"><div><h2>Dernier passage d’exploration</h2><p>Le moteur avance progressivement dans les sites francophones du catalogue.</p></div></div><div id="exploration" class="panel-pad muted small">Chargement…</div></section>`;
+    `<div class="cards-grid">${cards.map(([action, i, title, desc, cta], index) => `${index === 3 ? '</div><details class="advanced panel section-gap"><summary>Outils avancés · Guides, génération et publication</summary><div class="cards-grid">' : ""}<section class="panel action-card"><span>${icon(i)}</span><h2>${title}</h2><p>${desc}</p><button class="button ${action === "update" ? "primary" : ""}" data-action="run-${action}">${cta} ${icon("arrow")}</button></section>`).join("")}</div></details><section class="panel section-gap"><div class="panel-header"><div><h2>Dernier passage d’exploration</h2><p>Le moteur avance progressivement dans les sites francophones du catalogue.</p></div></div><div id="exploration" class="panel-pad muted small">Chargement…</div></section>`;
   api("/api/exploration")
     .then((d) => {
       const box = $("#exploration");
@@ -536,11 +386,11 @@ function renderSchedules() {
   const [health, color] = schedulerHealth();
   $("#main").innerHTML =
     heading(
-      "Les bonnes recherches, au bon moment.",
+      "Planification",
       "Définissez une date, une heure et une périodicité. Une échéance manquée est rattrapée une seule fois.",
       button(icon("plus") + " Nouvelle planification", "new-schedule", true),
     ) +
-    `<div class="notice ${color === "green" ? "info" : ""}">${icon(color === "green" ? "check" : "alert")}<span><strong>Planificateur ${health.toLowerCase()}</strong> · ${d.scheduler.last_tick ? "Dernier signal : " + esc(date(d.scheduler.last_tick)) : "Le service natif doit être activé pour travailler interface fermée."}<br><small>Heure locale du PC (${esc(d.local_timezone)}). Le PC doit être allumé, connecté et la session ouverte.</small></span>${button(icon("refresh") + (color === "green" ? " Réinstaller" : " Activer le planificateur"), "install-scheduler")}</div><div class="schedule-grid">${d.schedules.map((s) => `<article class="panel schedule-card"><div class="schedule-card-top"><span class="calendar-tile">${icon("calendar")}</span><div><h3>${esc(s.name)}</h3><span class="muted small">${esc(d.actions[s.action])}</span></div><label class="toggle"><input type="checkbox" class="schedule-toggle" data-id="${s.id}" ${s.enabled ? "checked" : ""} aria-label="Activer ${esc(s.name)}"><span></span></label></div><div class="detail-list"><div class="detail-line"><span>Répétition</span><span>${esc(scheduleDescription(s))}</span></div><div class="detail-line"><span>Prochaine exécution</span><span>${s.enabled ? esc(date(s.next_run)) : "En pause"}</span></div><div class="detail-line"><span>Dernière exécution</span><span>${esc(date(s.last_run))}</span></div></div><div class="card-actions"><button class="button small" data-action="edit-schedule" data-id="${s.id}">${icon("edit")}Modifier</button><button class="button small" data-action="run-schedule" data-id="${s.id}">${icon("play")}Exécuter</button><button class="button small danger" data-action="remove-schedule" data-id="${s.id}" aria-label="Supprimer ${esc(s.name)}">${icon("trash")}</button></div></article>`).join("") || `<section class="panel">${empty("Votre agenda est libre", "Ajoutez une mise à jour quotidienne ou une recherche hebdomadaire.", "calendar")}</section>`}</div>`;
+    `<div class="notice ${color === "green" ? "info" : ""}">${icon(color === "green" ? "check" : "alert")}<span><strong>Planificateur ${health.toLowerCase()}</strong> · ${d.scheduler.last_tick ? "Dernier signal : " + esc(date(d.scheduler.last_tick)) : "Le service natif doit être activé pour travailler interface fermée."}<br><small>Heure locale du PC (${esc(d.local_timezone)}). Le PC doit être allumé, connecté et la session ouverte.</small></span>${color === "green" ? "" : button("Activer le planificateur", "install-scheduler")}</div><div class="schedule-grid">${d.schedules.map((s) => `<article class="panel schedule-card"><div class="schedule-card-top"><span class="calendar-tile">${icon("calendar")}</span><div><h3>${esc(s.name)}</h3><span class="muted small">${esc(d.actions[s.action])}</span></div><label class="toggle"><input type="checkbox" class="schedule-toggle" data-id="${s.id}" ${s.enabled ? "checked" : ""} aria-label="Activer ${esc(s.name)}"><span></span></label></div><div class="detail-list"><div class="detail-line"><span>Répétition</span><span>${esc(scheduleDescription(s))}</span></div><div class="detail-line"><span>Prochaine exécution</span><span>${s.enabled ? esc(date(s.next_run)) : "En pause"}</span></div><div class="detail-line"><span>Dernière exécution</span><span>${esc(date(s.last_run))} ${s.last_status ? badge(s.last_status) : ""}</span></div>${s.collision ? "<p>Autre tâche prévue au même moment. Exécution en file.</p>" : ""}</div><div class="card-actions"><button class="button small" data-action="edit-schedule" data-id="${s.id}">${icon("edit")}Modifier</button><button class="button small" data-action="run-schedule" data-id="${s.id}">${icon("play")}Exécuter</button><button class="button small danger" data-action="remove-schedule" data-id="${s.id}" aria-label="Supprimer ${esc(s.name)}">${icon("trash")}</button></div></article>`).join("") || `<section class="panel">${empty("Votre agenda est libre", "Ajoutez une mise à jour quotidienne ou une recherche hebdomadaire.", "calendar")}</section>`}</div>`;
 }
 function localInput(d = new Date()) {
   const pad = (n) => String(n).padStart(2, "0");
@@ -588,17 +438,23 @@ async function renderHistory() {
   const checks = state.historyTab === "checks";
   $("#main").innerHTML =
     heading(
-      "Chaque action laisse une trace.",
+      "Historique",
       "Retrouvez les exécutions, consultez les journaux et distinguez les erreurs de lecture des restrictions d’accès.",
       button(icon("refresh") + " Actualiser", "refresh-view"),
     ) +
     jobStrip() +
-    `<div class="tab-bar"><button class="tab ${checks ? "" : "active"}" data-action="history-jobs">Exécutions</button><button class="tab ${checks ? "active" : ""}" data-action="history-checks">Tests de lecture</button></div><section class="panel" id="history-table"><div class="loading-state"><span class="spinner"></span>Lecture de l’historique…</div></section>`;
+    `<div class="tab-bar"><button class="tab ${checks ? "" : "active"}" data-action="history-jobs">Exécutions</button><button class="tab ${checks ? "active" : ""}" data-action="history-checks">Tests de lecture</button></div><form class="filters" id="history-filter"><input type="search" class="input" name="q" placeholder="${checks ? "Chaîne ou état" : "Action ou message"}" aria-label="Filtrer les résultats" value="${esc(state.historyQuery)}"><input class="input" type="date" name="date" aria-label="Date de l’activité" value="${esc(state.historyDate)}"><button class="button" type="submit">Filtrer</button>${button("Réinitialiser", "clear-history")}</form><section class="panel" id="history-table"><div class="loading-state"><span class="spinner"></span>Lecture de l’historique…</div></section>`;
   try {
-    const data = await api(checks ? "/api/checks" : "/api/jobs");
+    const params = new URLSearchParams({
+      q: state.historyQuery,
+      date: state.historyDate,
+      offset: state.historyOffset,
+    });
+    const data = await api((checks ? "/api/checks?" : "/api/jobs?") + params);
+    if (checks !== (state.historyTab === "checks")) return;
     if (state.view !== "history") return;
     $("#history-table").innerHTML = data.items.length
-      ? `<div class="table-wrap"><table class="data-table"><thead><tr>${(checks ? ["CHAÎNE", "RÉSULTAT", "LECTURE", "PAYS / RÉSEAU", "DATE"] : ["ACTION", "STATUT", "DÉCLENCHEMENT", "DÉBUT", "DURÉE", ""]).map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${data.items.map((r) => (checks ? `<tr><td><strong>${esc(r.name)}</strong><br><small class="muted">Tentative ${r.attempt}</small></td><td>${badge(r.status)}</td><td>${quality(r.decode)}</td><td class="muted">${esc(r.country)} · ${esc(r.network)}</td><td class="muted">${esc(date(r.checked_at))}</td></tr>` : `<tr><td><strong>${esc(state.dashboard.actions[r.action] || r.action)}</strong></td><td>${badge(r.status)}</td><td class="muted">${r.origin.startsWith("schedule:") ? "Planifiée" : "Manuelle"}</td><td class="muted">${esc(date(r.started_at || r.created_at))}</td><td class="muted">${r.started_at && r.finished_at ? Math.max(1, Math.round((new Date(r.finished_at) - new Date(r.started_at)) / 60000)) + " min" : "—"}</td><td><button class="button small" data-action="job-detail" data-id="${r.id}">Voir le journal ${icon("arrow")}</button></td></tr>`)).join("")}</tbody></table></div><div class="table-footer"><span>${data.items.length} ${checks ? "derniers essais" : "dernières exécutions"}</span></div>`
+      ? `<div class="table-wrap"><table class="data-table"><thead><tr>${(checks ? ["CHAÎNE", "RÉSULTAT", "LECTURE", "PAYS / RÉSEAU", "DATE"] : ["ACTION", "STATUT", "DÉCLENCHEMENT", "DÉBUT", "DURÉE", ""]).map((t) => `<th>${t}</th>`).join("")}</tr></thead><tbody>${data.items.map((r) => (checks ? `<tr><td><strong>${esc(r.name)}</strong><br><small class="muted">Tentative ${r.attempt}</small></td><td>${badge(r.status)}</td><td>${quality(r.decode)}</td><td class="muted">${esc(r.country)} · ${esc(r.network)}</td><td class="muted">${esc(date(r.checked_at))}</td></tr>` : `<tr><td><strong>${esc(state.dashboard.actions[r.action] || r.action)}</strong></td><td>${badge(r.status)}</td><td class="muted">${r.origin !== "manual" ? "Planifiée" : "Manuelle"}</td><td class="muted">${esc(date(r.started_at || r.created_at))}</td><td class="muted">${duration(r)}</td><td><button class="button small" data-action="job-detail" data-id="${r.id}">Voir le journal ${icon("arrow")}</button></td></tr>`)).join("")}</tbody></table></div><div class="table-footer"><span>${state.historyOffset + 1}–${state.historyOffset + data.items.length}</span><div class="pagination">${button("Précédent", "history-prev", false, state.historyOffset ? "" : "disabled")}${button("Suivant", "history-next", false, data.more ? "" : "disabled")}</div></div>`
       : empty(
           "Aucune exécution enregistrée ici",
           checks
@@ -616,7 +472,7 @@ async function renderSources() {
   const s = state.settings;
   $("#main").innerHTML =
     heading(
-      "Élargissez votre terrain de recherche.",
+      "Sources de découverte",
       "Les collections fournissent des candidates. Leur présence dans une liste ne remplace jamais une validation.",
       button(icon("upload") + " Importer un M3U", "import") +
         button(icon("plus") + " Ajouter une collection", "add-source", true),
@@ -625,7 +481,7 @@ async function renderSources() {
       .map((r, i) => {
         const sync = s.sync.find((x) => x.url === r.url) || {};
         const fixed = r.file.startsWith("api/");
-        return `<tr><td><span class="source-title">${esc(r.file)}${fixed ? '<span class="badge gray">Référentiel</span>' : ""}</span><a class="source-url" href="${esc(safeLink(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.url)}</a></td><td>${sync.status ? badge(["cached", "updated", "unchanged"].includes(sync.status) ? "ready" : "error", { cached: "En cache", updated: "Actualisée", unchanged: "Inchangée", error: "Erreur", cache_corrupted: "Cache à renouveler" }[sync.status] || sync.status) : '<span class="muted">Pas encore importée</span>'}</td><td><label class="toggle"><input type="checkbox" class="input-toggle" data-index="${i}" ${r.enabled ? "checked" : ""} ${fixed ? "disabled" : ""} aria-label="Activer ${esc(r.file)}"><span></span></label></td><td>${fixed ? "" : `<button class="icon-button" data-action="remove-source" data-index="${i}" aria-label="Retirer ${esc(r.file)}">${icon("trash")}</button>`}</td></tr>`;
+        return `<tr><td><span class="source-title">${esc(r.file)}${fixed ? '<span class="badge gray">Référentiel</span>' : ""}</span><a class="source-url" href="${esc(safeLink(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.url)}</a></td><td>${sync.status ? badge(["cached", "updated", "unchanged"].includes(sync.status) ? "ready" : "error", { cached: "En cache", updated: "Actualisée", unchanged: "Inchangée", error: "Erreur", cache_corrupted: "Cache à renouveler" }[sync.status] || sync.status) : '<span class="muted">Pas encore importée</span>'}<small class="row-note">${esc(date(sync.observed, true))} · ${sync.channels || 0} chaînes liées</small></td><td><label class="toggle"><input type="checkbox" class="input-toggle" data-index="${i}" ${r.enabled ? "checked" : ""} ${fixed ? "disabled" : ""} aria-label="Activer ${esc(r.file)}"><span></span></label></td><td>${fixed ? "" : `<button class="icon-button" data-action="remove-source" data-index="${i}" aria-label="Retirer ${esc(r.file)}">${icon("trash")}</button>`}</td></tr>`;
       })
       .join(
         "",
@@ -640,77 +496,16 @@ async function renderSettings() {
     `<div class="form-field"><label for="setting-${key}">${label}</label><input class="input" id="setting-${key}" name="${section}.${key}" type="number" min="${min}" max="${max}" step="${step}" value="${esc(s[section][key])}" required><small>${note}</small></div>`;
   $("#main").innerHTML =
     heading(
-      "Une installation qui vous ressemble.",
+      "Paramètres",
       "Réglez l’effort de recherche, les contrôles et la publication. Les limites de sécurité restent actives.",
       button(
-        icon("download") + " Sauvegarder",
+        icon("download") + " Télécharger une sauvegarde ZIP",
         "download",
         false,
         'data-name="sauvegarde.zip"',
       ),
     ) +
-    `<div class="settings-grid"><form id="settings-form" class="panel"><section class="form-section"><h2>Recherche et découverte</h2><p>Une recherche traite un lot borné puis poursuit les autres candidates lors des passages suivants.</p><div class="form-grid">${field("discovery", "exploration_minutes", "Durée maximale d’exploration", "Minutes par recherche, entre 1 et 45.", 1, 45)}${field("discovery", "official_pages_per_run", "Pages officielles par passage", "Maximum de pages visitées par recherche.", 1, 100)}${field("discovery", "retry_hours", "Délai avant nouvel essai", "Heures entre deux explorations de la même piste.", 1, 720)}${field("discovery", "refresh_hours", "Actualisation des collections", "Heures de cache avant de rechercher un changement.", 1, 168)}</div></section><section class="form-section"><h2>Vérification de lecture</h2><p>Le test décode réellement la vidéo et l’audio. La sélection de la meilleure qualité reste automatique.</p><div class="form-grid">${field("verification", "attempts", "Nombre de tentatives", "Entre 2 et 5 avant certaines conclusions.", 2, 5)}${field("verification", "sample_seconds", "Échantillon vidéo", "Secondes de lecture effective, entre 2 et 15.", 2, 15)}${field("verification", "http_timeout", "Délai HTTP", "Secondes par requête réseau.", 3, 60)}${field("verification", "request_delay", "Pause entre requêtes", "Secondes ; évite de surcharger les diffuseurs.", 0.2, 30, 0.1)}${field("verification", "process_timeout", "Délai du décodeur", "Secondes maximales par processus.", 10, 120)}${field("verification", "source_timeout", "Budget par flux", "Secondes maximales, toutes tentatives comprises.", 30, 300)}</div></section><section class="form-section"><div class="settings-toggle"><div><h2>Publication automatique</h2><p>Une mise à jour complète publie les fichiers validés sur GitHub. Les autres recherches génèrent les résultats localement ; « Publier » les envoie ensuite.</p></div><label class="toggle"><input type="checkbox" name="auto_publish" ${s.application.auto_publish ? "checked" : ""} aria-label="Publier automatiquement après une mise à jour complète"><span></span></label></div></section><div class="form-footer"><button class="button primary" type="submit">${icon("check")}Enregistrer les paramètres</button></div></form><div><section class="panel panel-pad"><h2>Connexion à Kodi</h2><p class="help-text section-gap">Renseignez cette adresse une seule fois dans Client IPTV Simple. Kodi peut ensuite recharger la liste automatiquement.</p>${d.kodi_url ? `<div class="field-link"><span>${esc(d.kodi_url)}</span><button class="icon-button" data-action="copy" data-value="${esc(d.kodi_url)}" aria-label="Copier l’URL">${icon("copy")}</button></div>` : '<p class="help-text">Publication non configurée.</p>'}<div class="spacer"></div>${button("Voir les instructions Kodi", "kodi")}</section><section class="panel panel-pad section-gap"><h2>Diagnostic de l’installation</h2><div class="spacer"></div><div class="detail-list"><div class="detail-line"><span>FFmpeg</span><span>${badge(d.diagnostics.ffmpeg ? "ready" : "error", d.diagnostics.ffmpeg ? "Disponible" : "Absent")}</span></div><div class="detail-line"><span>Git</span><span>${badge(d.diagnostics.git ? "ready" : "error", d.diagnostics.git ? "Disponible" : "Absent")}</span></div><div class="detail-line"><span>Planificateur</span><span class="badge ${schedulerHealth()[1]}">${schedulerHealth()[0]}</span></div><div class="detail-line"><span>Dépôt GitHub</span><span>${d.repository ? link(d.repository, "Ouvrir") : "Non configuré"}</span></div></div><div class="line-divider"></div><div class="detail-line"><span>Dernier envoi GitHub</span><span>${esc(date(d.publication?.published_at))}</span></div><p class="help-text section-gap">Les identifiants GitHub restent dans le gestionnaire d’identifiants Git du PC. L’interface ne demande et ne stocke aucun jeton.</p>${d.site_url ? link(d.site_url, "Voir la publication") : ""}</section><section class="panel panel-pad section-gap"><h2>Données et application</h2><p class="help-text section-gap">La sauvegarde contient le catalogue, les préférences, les horaires et les historiques. Elle exclut les identifiants GitHub et les vidéos.</p><div class="button-group">${button(icon("download") + " Sauvegarde ZIP", "download", false, 'data-name="sauvegarde.zip"')}${button("Arrêter l’interface", "shutdown")}</div></section></div></div>`;
-}
-function openDialog(title, body, eyebrow = "SWISS IPTV FR") {
-  const d = $("#dialog");
-  if (d.open) d.close();
-  $("#dialog-title").textContent = title;
-  $("#dialog-eyebrow").textContent = eyebrow;
-  $("#dialog-body").innerHTML = body;
-  d.showModal();
-}
-async function showChannel(id) {
-  const data = await api("/api/channel?id=" + encodeURIComponent(id));
-  const c = data.channel;
-  openDialog(
-    c.name,
-    `<div class="dialog-content"><div class="inline-meta"><span class="badge gray">${esc(c.country)}</span><span class="badge gray">${esc(c.languages)}</span><span class="muted small">${esc(c.category)}</span></div><p class="help-text section-gap">${c.website ? link(c.website, "Site officiel") : "Site officiel non renseigné."}</p>${
-      data.sources
-        .map((s) => {
-          const check = s.checks[0],
-            dec = check?.details.decode || {};
-          return `<section class="source-card"><div class="source-card-top"><strong>${esc(s.protocol.toUpperCase())}</strong>${s.official ? '<span class="badge blue">Référencée par un lecteur officiel</span>' : ""}${badge(s.eligible ? "ready" : check?.status || "untested", s.eligible ? "Éligible à la playlist" : undefined)}</div><div class="url-block">${esc(s.url)}</div>${!s.eligible ? `<p class="help-text warning-text">${esc(reasons[s.reason] || s.reason)}</p>` : ""}<div class="detail-list"><div class="detail-line"><span>Dernière lecture</span><span>${esc(date(check?.checked_at))}</span></div><div class="detail-line"><span>Résolution et cadence</span><span>${dec.width ? esc(`${dec.width} × ${dec.height} · ${dec.fps || "?"} i/s`) : "Non mesurées"}</span></div><div class="detail-line"><span>Vidéo / audio</span><span>${esc(dec.video_codec || "—")} / ${esc(dec.audio_codec || "—")}${dec.audio_language ? " · " + esc(dec.audio_language) : ""}</span></div><div class="detail-line"><span>Revue d’accès</span><span>${s.review ? esc({ approved: "Approuvée", pending: "En attente", rejected: "Refusée" }[s.review.decision]) : "À effectuer"}</span></div></div><details><summary>Provenance et historique des essais</summary>${s.origins.map((o) => `<div class="origin">${link(o.url, o.url)}<small>Observée le ${esc(date(o.observed_at))} · SHA-256 ${esc(o.sha256.slice(0, 16))}…</small></div>`).join("")}<div class="table-wrap"><table class="data-table"><thead><tr><th>TEST</th><th>RÉSULTAT</th><th>CONTEXTE</th></tr></thead><tbody>${s.checks.map((k) => `<tr><td>${esc(date(k.checked_at, true))}</td><td>${badge(k.status)}</td><td>${esc(k.country)} · ${esc(k.network)}</td></tr>`).join("")}</tbody></table></div></details><div class="card-actions"><button class="button small" data-action="verify-source" data-id="${s.id}">${icon("refresh")}Vérifier ce flux</button><button class="button small" data-action="copy" data-value="${esc(s.url)}">${icon("copy")}Copier l’URL</button><button class="button small primary" data-action="preview" data-id="${s.id}" data-name="${esc(c.name)}" ${s.eligible ? "" : "disabled"}>${icon("play")}Aperçu</button></div></section>`;
-        })
-        .join("") ||
-      empty(
-        "Aucun flux dans le catalogue",
-        "Le moteur peut rechercher un lecteur public sur le site du diffuseur.",
-        "tv",
-      )
-    }</div>`,
-    "DÉTAIL DE LA CHAÎNE",
-  );
-}
-function preview(id, name) {
-  openDialog(
-    name || "Aperçu de la chaîne",
-    `<div class="dialog-content"><div class="video-stage"><video id="preview-video" controls autoplay muted playsinline preload="none" aria-label="Aperçu de ${esc(name || "la chaîne")}"></video></div><p class="video-status" id="video-status">Préparation du direct… Le démarrage peut prendre quelques secondes.</p><div class="notice info">${icon("tv")}<span>Aperçu local allégé, limité à 3 minutes. Activez le son dans le lecteur si souhaité. La playlist Kodi conserve la qualité originale validée.</span></div><div class="button-group"><button class="button" data-action="preview" data-id="${esc(id)}" data-name="${esc(name)}">${icon("refresh")}Relancer</button><a class="button" href="/api/download?name=chaine.m3u&id=${encodeURIComponent(id)}">${icon("download")}Ouvrir dans VLC ou Kodi</a></div></div>`,
-    "APERÇU EN DIRECT",
-  );
-  const video = $("#preview-video");
-  video.src = "/api/preview?id=" + encodeURIComponent(id);
-  video.addEventListener(
-    "playing",
-    () =>
-      $("#video-status") &&
-      ($("#video-status").textContent =
-        "Lecture du flux en direct · Le son est coupé au démarrage."),
-  );
-  video.addEventListener(
-    "ended",
-    () =>
-      $("#video-status") &&
-      ($("#video-status").textContent =
-        "L’aperçu de 3 minutes est terminé. Vous pouvez le relancer."),
-  );
-  video.addEventListener(
-    "error",
-    () =>
-      $("#video-status") &&
-      ($("#video-status").textContent =
-        "Le lecteur n’a pas pu démarrer. Fermez les autres aperçus, relancez une vérification ou utilisez VLC."),
-  );
-  video.play().catch(() => {});
+    `<div class="settings-grid"><form id="settings-form" class="panel"><details class="advanced"><summary>Réglages avancés de recherche et de lecture</summary><section class="form-section"><h2>Recherche et découverte</h2><p>Une recherche traite un lot borné puis poursuit les autres candidates lors des passages suivants.</p><div class="form-grid">${field("discovery", "exploration_minutes", "Durée maximale d’exploration", "Minutes par recherche, entre 1 et 45.", 1, 45)}${field("discovery", "official_pages_per_run", "Pages officielles par passage", "Maximum de pages visitées par recherche.", 1, 100)}${field("discovery", "retry_hours", "Délai avant nouvel essai", "Heures entre deux explorations de la même piste.", 1, 720)}${field("discovery", "refresh_hours", "Actualisation des collections", "Heures de cache avant de rechercher un changement.", 1, 168)}</div></section><section class="form-section"><h2>Vérification de lecture</h2><p>Le test décode réellement la vidéo et l’audio. La sélection de la meilleure qualité reste automatique.</p><div class="form-grid">${field("verification", "attempts", "Nombre de tentatives", "Entre 2 et 5 avant certaines conclusions.", 2, 5)}${field("verification", "sample_seconds", "Échantillon vidéo", "Secondes de lecture effective, entre 2 et 15.", 2, 15)}${field("verification", "http_timeout", "Délai HTTP", "Secondes par requête réseau.", 3, 60)}${field("verification", "request_delay", "Pause entre requêtes", "Secondes ; évite de surcharger les diffuseurs.", 0.2, 30, 0.1)}${field("verification", "process_timeout", "Délai du décodeur", "Secondes maximales par processus.", 10, 120)}${field("verification", "source_timeout", "Budget par flux", "Secondes maximales, toutes tentatives comprises.", 30, 300)}</div></section></details>${maintenancePanel(s)}<section class="form-section"><div class="settings-toggle"><div><h2>Publication automatique</h2><p>Une mise à jour complète publie les fichiers validés sur GitHub. Les autres recherches génèrent les résultats localement ; « Publier » les envoie ensuite.</p></div><label class="toggle"><input type="checkbox" name="auto_publish" ${s.application.auto_publish ? "checked" : ""} aria-label="Publier automatiquement après une mise à jour complète"><span></span></label></div></section><div class="form-footer"><button class="button primary" type="submit">${icon("check")}Enregistrer les paramètres</button></div></form><div><section class="panel panel-pad"><h2>Connexion à Kodi</h2><p class="help-text section-gap">Renseignez cette adresse une seule fois dans Client IPTV Simple. Kodi peut ensuite recharger la liste automatiquement.</p>${d.kodi_url ? `<div class="field-link"><span>${esc(d.kodi_url)}</span><button class="icon-button" data-action="copy" data-value="${esc(d.kodi_url)}" aria-label="Copier l’URL">${icon("copy")}</button></div>` : '<p class="help-text">Publication non configurée.</p>'}<div class="spacer"></div>${button("Voir les instructions Kodi", "kodi")}</section><section class="panel panel-pad section-gap"><h2>Diagnostic de l’installation</h2><div class="spacer"></div><div class="detail-list"><div class="detail-line"><span>FFmpeg</span><span>${badge(d.diagnostics.ffmpeg ? "ready" : "error", d.diagnostics.ffmpeg ? "Disponible" : "Absent")}</span></div><div class="detail-line"><span>Git</span><span>${badge(d.diagnostics.git ? "ready" : "error", d.diagnostics.git ? "Disponible" : "Absent")}</span></div><div class="detail-line"><span>Planificateur</span><span class="badge ${schedulerHealth()[1]}">${schedulerHealth()[0]}</span></div><div class="detail-line"><span>Dépôt GitHub</span><span>${d.repository ? link(d.repository, "Ouvrir") : "Non configuré"}</span></div></div><div class="line-divider"></div><div class="detail-line"><span>Dernier envoi GitHub</span><span>${esc(date(d.publication?.published_at))}</span></div><p class="help-text section-gap">Les identifiants GitHub restent dans le gestionnaire d’identifiants Git du PC. L’interface ne demande et ne stocke aucun jeton.</p>${d.site_url ? link(d.site_url, "Voir la publication") : ""}</section><section class="panel panel-pad section-gap"><h2>Données et application</h2><p class="help-text section-gap">La sauvegarde contient le catalogue, les préférences, les horaires et les historiques. Elle exclut les identifiants GitHub et les vidéos.</p><div class="button-group">${button("Créer un point de restauration", "snapshot")}${button("Arrêter l’interface", "shutdown")}</div></section></div></div>`;
 }
 async function startJob(action, parameters = {}) {
   const data = await api("/api/jobs", { action, parameters });
@@ -727,23 +522,32 @@ async function showJob(id) {
   );
   state.jobId = id;
   await refreshJob();
-  dialogTimer = setInterval(refreshJob, 1500);
+  if (state.jobId === id && !$("#cancel-job-button")?.disabled)
+    dialogTimer = setInterval(refreshJob, 1500);
 }
 async function refreshJob() {
   if (!state.jobId) return;
   try {
     const data = await api("/api/jobs?id=" + state.jobId);
-    if (!state.jobId || !$("#job-log")) return;
+    if (data.job.id !== state.jobId || !$("#job-log")) return;
     const j = data.job,
       active = ["queued", "running"].includes(j.status);
     $("#job-status").innerHTML =
       `<div class="job-status-line">${active ? '<span class="spinner"></span>' : icon(j.status === "succeeded" ? "check" : "clock")}<span>${esc(j.status === "running" ? "Traitement en cours" : j.message)}<br><small class="muted">${esc(date(j.started_at || j.created_at))}</small></span>${badge(j.status)}</div>${active ? '<div class="progress indeterminate"></div>' : ""}`;
+    if (!active)
+      $("#job-status").insertAdjacentHTML("beforeend", jobSummary(data.result));
     const log = $("#job-log"),
       bottom = log.scrollHeight - log.clientHeight - log.scrollTop < 50;
     log.textContent = data.log || "En attente du démarrage du processus…";
     if (bottom) log.scrollTop = log.scrollHeight;
     $("#cancel-job-button").disabled = !active;
-    if (!active) clearInterval(dialogTimer);
+    if (!active) {
+      clearInterval(dialogTimer);
+      await refreshData(false);
+      if (["playlist", "channels"].includes(state.view)) await loadChannels();
+      if (state.view === "searches") renderSearches();
+      if (state.view === "history") await renderHistory();
+    }
   } catch (e) {
     toast(e.message, true);
   }
@@ -763,12 +567,29 @@ function importDialog() {
   );
 }
 async function refreshData(render = true) {
-  if (refreshBusy || state.closed) return;
+  if (state.closed || (render && refreshBusy)) return;
   refreshBusy = true;
   try {
-    state.dashboard = await api("/api/dashboard");
+    const last = state.dashboard?.generated_at;
+    const d = await api("/api/dashboard");
+    if (state.dashboard?.now && d.now < state.dashboard.now) return;
+    state.dashboard = d;
+    if (
+      render &&
+      !$("#dialog").open &&
+      !$("#main").contains(document.activeElement)
+    ) {
+      if (state.view === "schedules") renderSchedules();
+      if (
+        last !== d.generated_at &&
+        ["channels", "playlist"].includes(state.view)
+      )
+        await loadChannels();
+      if (last !== d.generated_at && state.view === "searches")
+        renderSearches();
+    }
     $("#nav-count").textContent =
-      state.dashboard.counts.catalogue.toLocaleString("fr-CH");
+      state.dashboard.counts.generated.toLocaleString("fr-CH");
     $("#footer-status").textContent =
       "Dernier test · " + relative(state.dashboard.latest_check);
     $("#footer-status").classList.remove("connection-error");
@@ -777,8 +598,17 @@ async function refreshData(render = true) {
       state.view === "dashboard" &&
       !$("#dialog").open &&
       !$("#main").contains(document.activeElement)
-    )
+    ) {
+      const opened = Array.from(
+        document.querySelectorAll("#main details[open]"),
+        (d) => d.querySelector("summary")?.textContent,
+      );
       renderDashboard();
+      document.querySelectorAll("#main details").forEach((d) => {
+        if (opened.includes(d.querySelector("summary")?.textContent))
+          d.open = true;
+      });
+    }
   } catch (e) {
     $("#footer-status").textContent = "Connexion à l’interface interrompue";
     $("#footer-status").classList.add("connection-error");
@@ -797,13 +627,21 @@ async function route() {
     category: "",
     favorite: false,
   };
+  if (state.guideFilter && state.view === "playlist")
+    state.filters.status = "no_guide";
+  state.guideFilter = false;
   state.offset = 0;
   channelRequest++;
   window.scrollTo(0, 0);
+  if (!$("#shade").hidden) menu(false);
   $("#sidebar").classList.remove("open");
   $("#menu-button").setAttribute("aria-expanded", "false");
   document.querySelectorAll("[data-nav]").forEach((a) => {
-    if (a.dataset.nav === state.view) a.setAttribute("aria-current", "page");
+    if (
+      a.dataset.nav ===
+      (["channels", "sources"].includes(state.view) ? "searches" : state.view)
+    )
+      a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   });
   $("#breadcrumb").textContent = names[state.view];
@@ -826,6 +664,69 @@ document.addEventListener("click", async (event) => {
   if (!el || el.disabled) return;
   const a = el.dataset.action;
   try {
+    if (a === "guide-gaps") {
+      state.guideFilter = true;
+      location.hash = "playlist";
+      return;
+    }
+    if (a === "history-prev" || a === "history-next" || a === "clear-history") {
+      if (a === "clear-history") {
+        state.historyQuery = "";
+        state.historyDate = "";
+        state.historyOffset = 0;
+      } else
+        state.historyOffset = Math.max(
+          0,
+          state.historyOffset + (a === "history-prev" ? -50 : 50),
+        );
+      return await renderHistory();
+    }
+    if (a === "snapshot") {
+      await api("/api/snapshot", {});
+      await renderSettings();
+      return toast("Point de restauration créé.");
+    }
+    if (a === "restore") {
+      return openDialog(
+        "Restaurer cette sauvegarde ?",
+        `<div class="dialog-content">Une copie de sécurité sera créée. Le catalogue et les horaires seront remplacés. Les tâches et l’envoi automatique seront suspendus. Les droits publics devront être réévalués lors d’une mise à jour complète. Le dépôt, le profil réseau et les fichiers en ligne restent inchangés.</div><div class="dialog-footer">${button("Annuler", "close-dialog")}${button("Restaurer et suspendre", "restore-now")}</div>`,
+      );
+    }
+    if (a === "restore-now") {
+      await api("/api/restore", { name: $("#restore-point").value });
+      $("#dialog").close();
+      await refreshData(false);
+      await renderSettings();
+      return toast(
+        "Restauration terminée. Planifications et envoi automatique en pause.",
+      );
+    }
+    if (a === "check-version") {
+      await api("/api/version", {});
+      await refreshData(false);
+      await renderSettings();
+      return;
+    }
+    if (a === "confirm-pages") {
+      await api("/api/confirm", {});
+      await refreshData(false);
+      renderDashboard();
+      return toast("Fichiers en ligne confirmés.");
+    }
+    if (a === "audit-disk" || a === "clean-disk") {
+      const result = await api("/api/maintenance", {
+        days: Number($("#keep-days").value),
+        apply: a === "clean-disk",
+      });
+      if (a === "clean-disk") {
+        $("#dialog").close();
+        return toast(result.count + " fichiers nettoyés.");
+      }
+      return openDialog(
+        "Espace de stockage",
+        `<div class="dialog-content"><p>${Math.round(result.total / 1048576)} Mio de preuves d’exploration. ${result.count} fichiers non référencés de plus de ${result.days} jours, soit ${Math.round(result.reclaim / 1048576)} Mio récupérables.</p>${result.examples.map((n) => `<p class="url-block">${esc(n)}</p>`).join("")}</div><div class="dialog-footer">${button("Fermer", "close-dialog")}${result.count ? button("Supprimer ces fichiers", "clean-disk") : ""}</div>`,
+      );
+    }
     if (a.startsWith("run-") && !["run-schedule"].includes(a))
       return await startJob(a.slice(4));
     if (a === "close-dialog") return $("#dialog").close();
@@ -873,14 +774,16 @@ document.addEventListener("click", async (event) => {
     }
     if (a === "favorite") {
       const r = state.channels.find((c) => c.id === el.dataset.id);
-      return preference([r.id], { favorite: !r.favorite });
+      return await preference([r.id], { favorite: !r.favorite });
     }
     if (a === "verify-channel")
-      return startJob("verify", { channel_id: el.dataset.id });
+      return await startJob("verify", { channel_id: el.dataset.id });
     if (a === "verify-source")
-      return startJob("verify", { source_ids: [el.dataset.id] });
+      return await startJob("verify", { source_ids: [el.dataset.id] });
     if (a === "bulk-enable" || a === "bulk-hide")
-      return preference([...state.selected], { enabled: a === "bulk-enable" });
+      return await preference([...state.selected], {
+        enabled: a === "bulk-enable",
+      });
     if (a === "bulk-clear") {
       state.selected.clear();
       document
@@ -893,13 +796,7 @@ document.addEventListener("click", async (event) => {
         throw new Error(
           "Sélectionnez au maximum 100 chaînes par lot de vérification.",
         );
-      const all = await api("/api/channels?limit=2000");
-      const ids = all.items
-        .filter((c) => state.selected.has(c.id) && c.source_id)
-        .map((c) => c.source_id);
-      if (!ids.length)
-        throw new Error("Aucun flux trouvé pour les chaînes sélectionnées.");
-      return startJob("verify", { source_ids: ids });
+      return await startJob("verify", { channel_ids: [...state.selected] });
     }
     if (a === "page-next" || a === "page-prev") {
       state.offset = Math.max(
@@ -908,38 +805,21 @@ document.addEventListener("click", async (event) => {
       );
       return loadChannels();
     }
-    if (a === "reset-order") {
-      await api("/api/order", { ids: [] });
-      await refreshData(false);
-      await loadChannels();
-      return toast("Ordre suisse rétabli. Générer pour appliquer.");
-    }
+    if (a === "undo-order" && state.undo)
+      return await saveOrder(state.undo, true);
+    if (a === "reset-order") return await saveOrder([]);
     if (a === "move-up" || a === "move-down") {
-      if (
-        state.filters.q ||
-        state.filters.status ||
-        state.filters.country ||
-        state.filters.category ||
-        state.filters.favorite
-      )
-        throw new Error(
-          "Retirez les filtres avant de modifier l’ordre global.",
-        );
-      const ids = state.playlist.map((c) => c.id),
-        i = ids.indexOf(el.dataset.id),
-        j = i + (a === "move-up" ? -1 : 1);
-      if (j < 0 || j >= ids.length) return;
-      [ids[i], ids[j]] = [ids[j], ids[i]];
-      await api("/api/order", { ids });
-      await refreshData(false);
-      await loadChannels();
-      return toast("Ordre enregistré. Générer pour appliquer.");
+      const index = state.playlist.findIndex((c) => c.id === el.dataset.id);
+      return await moveChannel(
+        el.dataset.id,
+        index + (a === "move-up" ? -1 : 1),
+      );
     }
     if (a === "new-schedule" || a === "edit-schedule")
       return scheduleDialog(el.dataset.id);
     if (a === "run-schedule") {
       const s = state.dashboard.schedules.find((x) => x.id === el.dataset.id);
-      return startJob(s.action);
+      return await startJob(s.action);
     }
     if (a === "remove-schedule") {
       const id = el.dataset.id;
@@ -960,12 +840,15 @@ document.addEventListener("click", async (event) => {
       el.textContent = "Activation…";
       await api("/api/scheduler/install", {});
       await refreshData(false);
-      renderSchedules();
+      await route();
       return toast(
         "Planificateur activé. Les tâches fonctionneront interface fermée.",
       );
     }
     if (a === "history-jobs" || a === "history-checks") {
+      state.historyOffset = 0;
+      state.historyQuery = "";
+      state.historyDate = "";
       state.historyTab = a === "history-checks" ? "checks" : "jobs";
       return renderHistory();
     }
@@ -1000,10 +883,27 @@ document.addEventListener("click", async (event) => {
       return toast("Sources de recherche enregistrées.");
     }
     if (a === "preview-picker") {
-      const data = await api("/api/channels?status=ready&limit=30");
+      const data = await api("/api/channels?status=ready&limit=2000");
       return openDialog(
         "Choisir une chaîne à regarder",
-        `<div class="dialog-content"><p class="help-text">Seuls les flux disposant d’une lecture et d’une validation récentes peuvent être prévisualisés.</p><div class="button-group">${data.items.map((r) => button(icon("play") + " " + esc(r.name), "preview", false, `data-id="${r.source_id}" data-name="${esc(r.name)}"`)).join("") || empty("Aucun flux éligible à l’aperçu", "Lancez une mise à jour complète pour vérifier les chaînes.", "tv")}</div></div>`,
+        `<div class="dialog-content"><p class="help-text">Seuls les flux disposant d’une lecture et d’une validation récentes peuvent être prévisualisés.</p><input id="picker-search" class="input" type="search" placeholder="Filtrer les chaînes" aria-label="Filtrer les chaînes"><div class="button-group picker">${
+          data.items
+            .filter((r) => r.preview)
+            .map((r) =>
+              button(
+                icon("play") + " " + esc(r.name),
+                "preview",
+                false,
+                `data-id="${r.source_id}" data-name="${esc(r.name)}"`,
+              ),
+            )
+            .join("") ||
+          empty(
+            "Aucun flux éligible à l’aperçu",
+            "Lancez une mise à jour complète pour vérifier les chaînes.",
+            "tv",
+          )
+        }</div></div>`,
       );
     }
     if (a === "shutdown")
@@ -1032,6 +932,15 @@ document.addEventListener("click", async (event) => {
   }
 });
 document.addEventListener("input", (event) => {
+  if (event.target.id === "picker-search")
+    document
+      .querySelectorAll(".picker button")
+      .forEach(
+        (b) =>
+          (b.hidden = !b.textContent
+            .toLowerCase()
+            .includes(event.target.value.toLowerCase())),
+      );
   if (event.target.id === "channel-search") {
     state.filters.q = event.target.value;
     state.offset = 0;
@@ -1042,6 +951,13 @@ document.addEventListener("input", (event) => {
 document.addEventListener("change", async (event) => {
   const t = event.target;
   try {
+    if (t.classList.contains("position")) {
+      if (!t.checkValidity() || !t.value) {
+        await loadChannels();
+        return toast("Position hors de la liste.", true);
+      }
+      return await moveChannel(t.dataset.id, Number(t.value) - 1);
+    }
     if (t.id === "country-filter" || t.id === "category-filter") {
       state.filters[t.id === "country-filter" ? "country" : "category"] =
         t.value;
@@ -1099,6 +1015,14 @@ document.addEventListener("change", async (event) => {
 });
 document.addEventListener("submit", async (event) => {
   const f = event.target;
+  if (f.id === "history-filter") {
+    event.preventDefault();
+    const data = new FormData(f);
+    state.historyQuery = data.get("q");
+    state.historyDate = data.get("date");
+    state.historyOffset = 0;
+    return await renderHistory();
+  }
   if (
     !["schedule-form", "settings-form", "import-form", "source-form"].includes(
       f.id,
@@ -1140,6 +1064,9 @@ document.addEventListener("submit", async (event) => {
           body[section][field] = Number(value);
         }
       }
+      body.application.notifications = v.has("notifications");
+      body.application.cleanup = v.has("cleanup");
+      body.application.retention_days = Number(v.get("retention_days"));
       await api("/api/settings", body);
       await refreshData(false);
       toast(
@@ -1174,15 +1101,15 @@ document.addEventListener("submit", async (event) => {
     submit.disabled = false;
   }
 });
-$("#dialog").addEventListener("close", () => {
+window.addEventListener("dialog-replaced", () => {
   clearInterval(dialogTimer);
   state.jobId = null;
-  const video = $("#preview-video");
-  if (video) {
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-  }
+});
+$("#dialog").addEventListener("close", () => {
+  if ($("#dialog").open) return;
+  clearInterval(dialogTimer);
+  state.jobId = null;
+  if (!$("#dialog").open) releaseVideo();
 });
 $("#close-dialog").addEventListener("click", () => $("#dialog").close());
 $("#dialog").addEventListener("click", (e) => {
@@ -1203,9 +1130,75 @@ $("#theme-button").addEventListener("click", () => {
   localStorage.setItem("swiss-iptv-theme", dark ? "dark" : "light");
   $("#theme-button").innerHTML = icon(dark ? "sun" : "moon");
 });
-$("#menu-button").addEventListener("click", () => {
-  const open = $("#sidebar").classList.toggle("open");
+function menu(open) {
+  $("#sidebar").classList.toggle("open", open);
   $("#menu-button").setAttribute("aria-expanded", String(open));
+  $("#shade").hidden = !open;
+  $(".workspace").inert = open;
+  if (open) $("#close-menu").focus();
+  else if (matchMedia("(max-width:650px)").matches) $("#menu-button").focus();
+}
+$("#menu-button").addEventListener("click", () => menu(true));
+for (const selector of ["#close-menu", "#shade"])
+  $(selector).addEventListener("click", () => menu(false));
+$("#sidebar").addEventListener("click", (e) => {
+  if (e.target.closest("a") && !$("#shade").hidden) menu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !$("#shade").hidden) menu(false);
+  if (e.key === "Enter" && e.target.classList.contains("position")) {
+    e.preventDefault();
+    e.target.blur();
+  }
+});
+matchMedia("(max-width:650px)").addEventListener("change", () => menu(false));
+$(".skip-link").addEventListener("click", (e) => {
+  e.preventDefault();
+  $("#main").focus();
+});
+async function saveOrder(ids, undo = false) {
+  const old = state.playlist.some((c) => c.sort_order != null)
+    ? state.playlist.map((c) => c.id)
+    : [];
+  await api("/api/order", { ids });
+  state.undo = undo ? null : old;
+  await refreshData(false);
+  await loadChannels();
+  toast("Ordre enregistré. Générer pour appliquer.");
+}
+async function moveChannel(id, index) {
+  if (Object.values(state.filters).some(Boolean))
+    throw new Error("Retirez les filtres pour déplacer une chaîne.");
+  const ids = state.playlist.map((c) => c.id),
+    old = ids.indexOf(id);
+  if (old < 0 || index === old || index < 0 || index >= ids.length) return;
+  ids.splice(index, 0, ...ids.splice(old, 1));
+  await saveOrder(ids);
+}
+let dragId;
+document.addEventListener("dragstart", (e) => {
+  const row = e.target.closest("tr[draggable=true]");
+  dragId = row?.dataset.channel;
+  if (dragId) e.dataTransfer.setData("text/plain", dragId);
+});
+document.addEventListener("dragover", (e) => {
+  if (dragId && e.target.closest("tr[draggable=true]")) e.preventDefault();
+});
+document.addEventListener("drop", async (e) => {
+  const row = e.target.closest("tr[draggable=true]");
+  if (!row || !dragId) return;
+  e.preventDefault();
+  try {
+    await moveChannel(
+      dragId,
+      state.playlist.findIndex((c) => c.id === row.dataset.channel),
+    );
+  } catch (err) {
+    toast(err.message, true);
+  }
+});
+document.addEventListener("dragend", () => {
+  dragId = null;
 });
 window.addEventListener("hashchange", () => state.dashboard && route());
 (async () => {
@@ -1220,7 +1213,7 @@ window.addEventListener("hashchange", () => state.dashboard && route());
     state.csrf = initial.csrf;
     state.dashboard = initial.dashboard;
     $("#nav-count").textContent =
-      state.dashboard.counts.catalogue.toLocaleString("fr-CH");
+      state.dashboard.counts.generated.toLocaleString("fr-CH");
     $("#footer-status").textContent =
       "Dernier test · " + relative(state.dashboard.latest_check);
     await route();

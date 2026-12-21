@@ -30,7 +30,7 @@ class UpdateContextTests(unittest.TestCase):
     def test_foreign_connection_stops_before_catalogue_and_releases_lock(self):
         context = subprocess.CompletedProcess([], 0, json.dumps({'country': 'FR'}))
         with patch.object(update, 'ROOT', self.root), patch.object(update.subprocess, 'run', return_value=context), \
-             patch.object(update, 'connect') as connector, patch.object(update, 'export_playlists') as exporter:
+             patch('swiss_iptv.update.connect') as connector, patch('swiss_iptv.update.finish') as exporter:
             with self.assertRaisesRegex(ValueError, 'Swiss playback is not assumed'):
                 update.main()
         connector.assert_not_called()

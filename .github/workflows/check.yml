@@ -15,4 +15,19 @@ jobs:
           python-version: '3.11'
       - run: python -m pip install . imageio-ffmpeg
       - run: python -m unittest discover -s tests -v
-      - run: node --check swiss_iptv/ui/app.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - shell: bash
+        run: |
+          for file in swiss_iptv/ui/*.js; do node --check "$file"; done
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install . imageio-ffmpeg 'playwright>=1.50,<2'
+      - run: python -m playwright install --with-deps chromium
+      - run: python tests/browser_smoke.py

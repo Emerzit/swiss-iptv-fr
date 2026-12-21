@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import zipfile
 
+from .quality import rank, reliability, audio_status, changes as compare
 from .catalog import now
 from .epg import matching_guide
 from .lineup import channel_number, ordered_selection
@@ -66,16 +67,12 @@ def eligible(db, source, cfg, audience='public'):
     if current - datetime.fromisoformat(check['checked_at']) > timedelta(hours=cfg['check_max_hours']):
         return None, 'check_expired'
     details = json.loads(check['details'])
-    if review['reviewer'] == 'Swiss IPTV FR policy v1':
-        languages = db.execute('SELECT languages FROM channels WHERE id=?', (source['channel_id'],)).fetchone()[0].split(',')
-        audio_language = details.get('decode', {}).get('audio_language') or next((m['audio_language'] for m in details.get('manifests', []) if m.get('audio_language')), '')
-        evidence = json.loads(review['notes']).get('language_evidence') or {}
-        corrected = evidence.get('url') == source['url'] and evidence.get('language') in {'fr', 'fra', 'fre'}
-        if audio_language not in {'', 'und', 'fr', 'fra', 'fre'} and not corrected:
-            return None, 'non_french_audio'
-        if len(languages) > 1:
-            if audio_language not in {'fr', 'fra', 'fre'} and not corrected:
-                return None, 'unconfirmed_french_audio'
+    evidence = (json.loads(review['notes']).get('language_evidence')
+                if review['reviewer'] == 'Swiss IPTV FR policy v1' else None)
+    languages = db.execute('SELECT languages FROM channels WHERE id=?', (source['channel_id'],)).fetchone()[0]
+    audio = audio_status(details, languages, evidence, source['url'])
+    if audio not in {'confirmed', 'documented', 'untagged'}:
+        return None, audio
     if details.get('is_live') is False:
         return None, 'not_linear_live'
     # A hostname identifies a distributor; a reviewed public HTTP entry can work on another ISP.
@@ -85,21 +82,25 @@ def eligible(db, source, cfg, audience='public'):
         return None, 'no_decode_evidence'
     if not db.execute('SELECT 1 FROM origins WHERE source_id=?', (source['id'],)).fetchone():
         return None, 'no_provenance'
-    return {**dict(source), 'operator': operator, 'verification': dict(check)}, ''
+    return {**dict(source), 'operator': operator, 'verification': dict(check), 'audio_status': audio}, ''
 
 
 def clean(value):
     return str(value or '').replace('"', "'").replace('\r', ' ').replace('\n', ' ')
 
 
-def source_quality(source):
-    details = json.loads(source['verification']['details'])
-    video = details.get('decode', {})
-    return ((video.get('width') or 0) * (video.get('height') or 0), video.get('fps') or 0,
-            details.get('quality', {}).get('bandwidth', 0), source.get('official', 0), -source['priority'])
+def channel_metadata(row, config):
+    channel = dict(row)
+    if channel.get('category') in (None, '', 'unknown'):
+        channel['category'] = config.get('category_fallbacks', {}).get(channel['id'], 'unknown')
+    return channel
 
 
-def export_playlists(db, config, destination, audience='public'):
+def source_quality(source, stats=None):
+    return rank(source, stats or {})
+
+
+def export_playlists(db, config, destination, audience='public', baseline=None):
     dest = Path(destination)
     dest.mkdir(parents=True, exist_ok=True)
     accepted, rejected = [], {}
@@ -109,9 +110,12 @@ def export_playlists(db, config, destination, audience='public'):
             accepted.append(source)
         else:
             rejected[reason] = rejected.get(reason, 0) + 1
-    channels = {r['id']: dict(r) for r in db.execute('SELECT * FROM channels')}
+    channels = {r['id']: channel_metadata(r, config) for r in db.execute('SELECT * FROM channels')}
     preferences = {r['channel_id']: dict(r) for r in db.execute('SELECT * FROM channel_preferences')}
-    accepted.sort(key=source_quality, reverse=True)
+    stats = reliability(db)
+    accepted.sort(key=lambda source: rank(source, stats), reverse=True)
+    numbers = {}
+    custom = any(row['sort_order'] is not None for row in preferences.values())
     filters = {
         'swiss-fr': lambda s, c: True,
         'swiss-fr-internet': lambda s, c: not s['operator'] and s['protocol'] not in {'udp', 'rtp'},
@@ -131,12 +135,20 @@ def export_playlists(db, config, destination, audience='public'):
         ordered.sort(key=lambda entry: (
             preferences.get(entry[0]['id'], {}).get('sort_order') is None,
             preferences.get(entry[0]['id'], {}).get('sort_order') or positions[entry[0]['id']]))
+        used = set()
+        for pos, (channel, _) in enumerate(ordered, 1):
+            cid = channel['id']
+            num = numbers.get(cid) or (pos if custom else channel_number(cid, config))
+            if num is None or num in used:
+                num = max(used | {0}) + 1
+            used.add(num)
+            numbers[cid] = num
         if name == 'swiss-fr-internet':
             for channel, source in ordered:
                 details = json.loads(source['verification']['details'])
                 video = details.get('decode', {})
                 qualities.append({'id': channel['id'], 'name': channel['name'], 'source_id': source['id'],
-                    'url': source['url'], 'checked_at': source['verification']['checked_at'],
+                    'url': source['url'], 'number': numbers[channel['id']], 'audio_status': source['audio_status'], 'checked_at': source['verification']['checked_at'],
                     'width': video.get('width'), 'height': video.get('height'), 'fps': video.get('fps'),
                     'video_codec': video.get('video_codec'), 'audio_codec': video.get('audio_codec'),
                     'audio_language': video.get('audio_language'), 'frames': video.get('frames'),
@@ -145,13 +157,16 @@ def export_playlists(db, config, destination, audience='public'):
         # Kodi uses one XMLTV location per IPTV Simple instance. Providers here are fallbacks.
         guide_url, epg_ids = None, {}
         for guide in config.get('epg', {}).get('sources', []):
+            matches = {}
             for channel, source in ordered:
                 url, epg_id = matching_guide(db, config, channel, source, audience, only_url=guide['url'])
                 if url:
-                    epg_ids[channel['id']] = epg_id
-            if epg_ids:
-                guide_url = guide['url']
-                break
+                    matches[channel['id']] = epg_id
+            if len(matches) > len(epg_ids):
+                epg_ids, guide_url = matches, guide['url']
+        if name == 'swiss-fr-internet':
+            for item in qualities:
+                item['guide_id'] = epg_ids.get(item['id'])
         header = '#EXTM3U'
         if guide_url:
             header += f' url-tvg="{clean(guide_url)}" x-tvg-url="{clean(guide_url)}"'
@@ -160,10 +175,7 @@ def export_playlists(db, config, destination, audience='public'):
             attrs = {'tvg-id': epg_ids.get(channel['id'], source['epg_id'] or channel['epg_id']), 'tvg-name': channel['name'],
                      'tvg-logo': channel['logo'], 'group-title': channel['category'],
                      'tvg-language': channel['languages'], 'tvg-country': channel['country']}
-            number = channel_number(channel['id'], config)
-            number = preferences.get(channel['id'], {}).get('sort_order') or number
-            if number is not None:
-                attrs['tvg-chno'] = number
+            attrs['tvg-chno'] = numbers[channel['id']]
             lines += ['#EXTINF:-1 ' + ' '.join(f'{k}="{clean(v)}"' for k, v in attrs.items())
                       + ',' + clean(channel['name']), source['url']]
         target = dest / f'{name}.m3u'
@@ -177,11 +189,7 @@ def export_playlists(db, config, destination, audience='public'):
         previous = json.loads(previous_path.read_text(encoding='utf-8')) if previous_path.exists() else {}
     except ValueError:
         previous = {}
-    before = {c['id']: c for c in previous.get('channels', [])}
-    after = {c['id']: c for c in qualities}
-    changes = {'added': sorted(after.keys() - before.keys()) if before else [],
-               'removed': sorted(before.keys() - after.keys()),
-               'source_changed': [cid for cid in before.keys() & after.keys() if before[cid]['source_id'] != after[cid]['source_id']]}
+    changes = compare(previous if baseline is None else baseline, qualities)
     summary = {'generated_at': now(), 'audience': audience, 'playlists': counts,
                'exclusions': rejected, 'epg': epg_summary, 'channels': qualities, 'changes': changes}
     comparison = reference_report(db, config, qualities)

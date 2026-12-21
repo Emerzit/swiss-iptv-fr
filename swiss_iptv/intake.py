@@ -93,6 +93,7 @@ def sync_inputs(db, config, root='data/inputs', force=False):
                                 'fetched_at': cached['observed_at']})
             else:
                 result.update(status='cache_corrupted', error='Cached bytes do not match downloaded evidence')
+        result['observed'] = cached.get('observed_at')
         outcomes.append(result)
         save_json(state_path, state)
         print('Input', name, result['status'], flush=True)

@@ -34,3 +34,11 @@ data/scheduler-tick.lock
 data/app-backups/
 data/ui-imports/
 data/publication-state.json
+data/online.json
+data/delivery-hold.json
+data/maintenance.json
+data/notifications.json
+data/restore.lock
+data/history/
+data/version-check.json
+data/last-run.json

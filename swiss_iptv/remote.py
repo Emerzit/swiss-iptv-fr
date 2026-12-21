@@ -15,12 +15,14 @@ PLAYLISTS = ('swiss-fr', 'swiss-fr-internet', 'swiss-fr-multicast', 'swiss-fr-re
 SITE_FILES = tuple(name + '.m3u' for name in PLAYLISTS) + ('index.html', 'status.json')
 
 
-def site_payload(directory):
+def site_payload(directory, *, intentional_empty=False):
     directory = Path(directory)
     payload = {name: (directory / name).read_bytes() for name in SITE_FILES}
     status = json.loads(payload['status.json'])
     if status.get('audience') != 'public':
         raise ValueError('Only public exports can be published')
+    if not status['playlists'].get('swiss-fr-internet') and not intentional_empty:
+        raise ValueError('Publication suspendue : la liste Internet est vide.')
     generated = datetime.fromisoformat(status['generated_at'])
     age = datetime.now(timezone.utc) - generated if generated.tzinfo else None
     if age is None or age < timedelta(minutes=-5) or age > timedelta(hours=1):
@@ -53,8 +55,8 @@ def repository_url(value):
     return value
 
 
-def publish_site(directory, repository, cache_directory):
-    payload = site_payload(directory)  # Validate all files before contacting GitHub.
+def publish_site(directory, repository, cache_directory, *, intentional_empty=False):
+    payload = site_payload(directory, intentional_empty=intentional_empty)  # Validate all files before contacting GitHub.
     repository = repository_url(repository)
     cache = Path(cache_directory).resolve()
     cache.parent.mkdir(parents=True, exist_ok=True)

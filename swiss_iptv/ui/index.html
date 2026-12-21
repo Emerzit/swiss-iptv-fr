@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <title>Swiss IPTV FR · Centre de contrôle</title>
     <link rel="stylesheet" href="/style.css" />
-    <script src="/app.js" defer></script>
+    <script type="module" src="/app.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Aller au contenu</a>
@@ -15,23 +15,27 @@
         ><span class="swiss-mark" aria-hidden="true">✚</span
         ><span>Swiss IPTV <b>FR</b><small>CENTRE DE CONTRÔLE</small></span></a
       >
-      <span class="nav-label">VOTRE ESPACE TV</span>
+      <button
+        id="close-menu"
+        class="icon-button"
+        aria-label="Fermer le menu"
+        data-icon="x"
+      ></button
+      ><span class="nav-label">VOTRE ESPACE TV</span>
       <nav aria-label="Navigation principale">
         <a href="#dashboard" data-nav="dashboard"
-          ><span data-icon="grid"></span>Vue d’ensemble</a
+          ><span data-icon="grid"></span>Accueil</a
         >
-        <a href="#channels" data-nav="channels"
-          ><span data-icon="tv"></span>Catalogue<span
+
+        <a href="#playlist" data-nav="playlist"
+          ><span data-icon="list"></span>Mes chaînes<span
             class="nav-count"
             id="nav-count"
             >—</span
           ></a
         >
-        <a href="#playlist" data-nav="playlist"
-          ><span data-icon="list"></span>Ma playlist</a
-        >
         <a href="#searches" data-nav="searches"
-          ><span data-icon="search"></span>Recherches</a
+          ><span data-icon="search"></span>Découverte</a
         >
         <a href="#schedules" data-nav="schedules"
           ><span data-icon="calendar"></span>Planification</a
@@ -42,9 +46,6 @@
       </nav>
       <span class="nav-label nav-label-second">CONFIGURATION</span>
       <nav aria-label="Configuration">
-        <a href="#sources" data-nav="sources"
-          ><span data-icon="layers"></span>Sources de recherche</a
-        >
         <a href="#settings" data-nav="settings"
           ><span data-icon="settings"></span>Paramètres</a
         >
@@ -53,10 +54,11 @@
         <div class="local-indicator">
           <span class="status-dot"></span>Application locale
         </div>
-        <p>Vos données restent sur ce PC.</p>
-        <div class="sidebar-version">Swiss IPTV FR <span>v0.3.0</span></div>
+        <p>Gestion locale · Listes sur GitHub.</p>
+        <div class="sidebar-version">Swiss IPTV FR <span>v1.0.0</span></div>
       </div>
     </aside>
+    <button id="shade" hidden aria-label="Fermer la navigation"></button>
     <div class="workspace">
       <header class="topbar">
         <button

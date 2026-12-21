@@ -243,6 +243,8 @@ def decode(url, cfg, multicast=False, audio_url=None, video_index=0, audio_index
                'audio_decoded': bool(audio and any(float(n) > 0 for n in re.findall(r'audio:\s*([\d.]+)(?:KiB|kB)', stderr))),
                'ffmpeg_version': Path(executable).name}
     if result.returncode == 0 and frames >= 2 and elapsed >= cfg['sample_seconds'] * 800_000:
+        if not details['audio_decoded']:
+            raise CheckError('missing_audio', 'No audio samples were decoded')
         return details
     if re.search(r'(?:HTTP error|Server returned) 403\b', stderr):
         raise CheckError('http_forbidden', 'FFmpeg HTTP 403: cause undetermined')

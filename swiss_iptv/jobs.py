@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
-import runpy
+from contextlib import closing
 import signal
 import sqlite3
 import subprocess
@@ -96,7 +96,14 @@ def insert_job(db, action, parameters=None, origin='manual'):
     if action not in ACTIONS:
         raise ValueError('Type de tâche inconnu.')
     parameters = parameters or {}
-    if set(parameters) - {'source_ids', 'channel_id'}:
+    if not isinstance(parameters, dict) or len(parameters) > 1 or (parameters and action != 'verify'):
+        raise ValueError('Une seule cible de vérification est possible.')
+    if 'channel_ids' in parameters:
+        channels = parameters['channel_ids']
+        if not isinstance(channels, list) or not 1 <= len(channels) <= 100 or any(
+                not isinstance(c, str) or not 1 <= len(c) <= 200 for c in channels):
+            raise ValueError('Choisir 1 à 100 chaînes.')
+    if set(parameters) - {'source_ids', 'channel_id', 'channel_ids'}:
         raise ValueError('Paramètres de tâche inconnus.')
     ids = parameters.get('source_ids', [])
     if not isinstance(ids, list) or len(ids) > 100 or any(not isinstance(value, str) or not re.fullmatch('[a-f0-9]{24}', value) for value in ids):
@@ -114,7 +121,7 @@ def insert_job(db, action, parameters=None, origin='manual'):
 
 
 def enqueue(root, action, parameters=None, origin='manual', launch=True):
-    with state_db(root) as db:
+    with update_lock(Path(root) / 'data/restore.lock'), state_db(root) as db:
         job_id = insert_job(db, action, parameters, origin)
     event(root, 'job', ACTIONS[action] + ' demandée', {'job_id': job_id})
     if launch:
@@ -124,6 +131,7 @@ def enqueue(root, action, parameters=None, origin='manual', launch=True):
 
 def cancel_job(root, job_id):
     with state_db(root) as db:
+        db.execute('BEGIN IMMEDIATE')
         row = db.execute('SELECT * FROM jobs WHERE id=?', (job_id,)).fetchone()
         if not row:
             raise ValueError('Tâche introuvable.')
@@ -176,11 +184,22 @@ def worker(root):
     owns_lock = False
     try:
         with update_lock(root / 'data/ui-worker.lock'):
+            # The worker may have died while its child still owns the update lock.
+            with update_lock(root / 'data/update.lock'), state_db(root) as db:
+                db.execute('BEGIN IMMEDIATE')
+                for lost in db.execute("SELECT * FROM jobs WHERE status='running'").fetchall():
+                    db.execute("UPDATE jobs SET status='interrupted',finished_at=?,message='Traitement interrompu' WHERE id=?",
+                               (now(), lost['id']))
+                    if lost['cancel'] or not lost['origin'].startswith('schedule:'):
+                        continue
+                    schedule = db.execute('SELECT * FROM schedules WHERE last_job=?', (lost['id'],)).fetchone()
+                    if schedule and (schedule['enabled'] or json.loads(schedule['spec'])['kind'] == 'once'):
+                        retry = insert_job(db, schedule['action'], origin='recovery:' + schedule['id'])
+                        db.execute('UPDATE schedules SET last_job=? WHERE id=?', (retry, schedule['id']))
             owns_lock = True
-            with state_db(root) as db:
-                db.execute("UPDATE jobs SET status='interrupted',finished_at=?,message='Interrompue : le processus précédent s’est arrêté' WHERE status='running'", (now(),))
             while True:
                 with state_db(root) as db:
+                    db.execute('BEGIN IMMEDIATE')
                     row = db.execute("SELECT * FROM jobs WHERE status='queued' ORDER BY created_at LIMIT 1").fetchone()
                     if not row:
                         return
@@ -196,7 +215,7 @@ def worker(root):
                             env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUNBUFFERED': '1'},
                             creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), start_new_session=os.name != 'nt')
                         started = time.monotonic()
-                        cancelled = False
+                        cancelled = timed_out = False
                         while process.poll() is None:
                             with state_db(root) as db:
                                 cancelled = bool(db.execute('SELECT cancel FROM jobs WHERE id=?', (job['id'],)).fetchone()[0])
@@ -204,12 +223,15 @@ def worker(root):
                                 message = next((line.strip()[:240] for line in reversed(lines) if line.strip()), 'Traitement en cours')
                                 db.execute('UPDATE jobs SET heartbeat=?,pid=?,message=? WHERE id=?', (now(), process.pid, message, job['id']))
                             if cancelled or time.monotonic() - started > 7200:
+                                timed_out = not cancelled
                                 terminate_tree(process)
                                 break
                             time.sleep(0.5)
                         code = process.wait()
                     state = 'cancelled' if cancelled else ('succeeded' if code == 0 else 'failed')
                     message = 'Annulée' if cancelled else ('Terminée' if code == 0 else 'Échec : consulter le journal')
+                    if timed_out:
+                        state, message = 'failed', 'Limite de deux heures atteinte'
                 except Exception:
                     if process:
                         terminate_tree(process)
@@ -219,7 +241,14 @@ def worker(root):
                 with state_db(root) as db:
                     db.execute('UPDATE jobs SET status=?,finished_at=?,heartbeat=?,exit_code=?,message=? WHERE id=?',
                                (state, now(), now(), code, message, job['id']))
-                event(root, 'job', ACTIONS[job['action']] + ' : ' + message, {'job_id': job['id']})
+                event(root, 'job', ACTIONS[job['action']] + ' · ' + message, {'job_id': job['id']})
+                if (state == 'failed' and job['origin'] != 'manual' and
+                        read_json(root/'data/app-settings.json', {}).get('application', {}).get('notifications', True)):
+                    from .maintenance import notify
+                    try:
+                        notify(root, 'Échec de la tâche planifiée. Consultez l’historique de Swiss IPTV FR.')
+                    except OSError:
+                        pass
     except ValueError as error:
         if 'Another update' not in str(error):
             raise
@@ -242,7 +271,7 @@ def connection_context(root):
     return country, (yaml.safe_load((Path(root) / 'data/local-profile.yaml').read_text(encoding='utf-8')) or {}).get('isp', 'unknown') if (Path(root) / 'data/local-profile.yaml').exists() else 'unknown'
 
 
-def execute(root, job_id):
+def perform(root, job_id):
     root = Path(root).resolve()
     os.chdir(root)
     with state_db(root) as state:
@@ -251,18 +280,18 @@ def execute(root, job_id):
     action = job['action']
     print(ACTIONS[action], '—', now(), flush=True)
     if action == 'update':
-        runpy.run_path(str(root / 'tools/update.py'))['main']()
-        dirty(root, False)
+        from .update import update
+        update(root)
         return
-    from .autonomy import explore, candidate_rule, controller_proof, approve_playback
+    from .autonomy import explore
     from .epg import verify_guides
     from .intake import sync_inputs
-    from .publish import export_playlists, report
-    from .remote import publish_site
-    from .verify import verify
+    from .pipeline import finish, targets, verify_selection
     config = load_config(root / 'config.yaml')
-    with update_lock(root / 'data/update.lock'), connect(root / 'data/catalog.sqlite') as db:
+    with update_lock(root / 'data/update.lock'), closing(connect(root / 'data/catalog.sqlite')) as db:
         if action in {'scan', 'verify'}:
+            if action == 'verify':
+                sources = targets(db, config, root, parameters)
             country, isp = connection_context(root)
             if action == 'scan':
                 print('Import des sources publiques', flush=True)
@@ -276,37 +305,54 @@ def execute(root, job_id):
                 anchors = [dict(s) for s in db.execute('SELECT * FROM sources') if s['id'] in anchor_ids]
                 print(json.dumps(explore(db, config, anchors, country, isp), ensure_ascii=False), flush=True)
             else:
-                ids = parameters.get('source_ids', [])
-                if parameters.get('channel_id'):
-                    ids = [r[0] for r in db.execute("SELECT id FROM sources WHERE channel_id=? AND active=1 AND protocol IN ('hls','dash','http') ORDER BY official DESC,priority LIMIT 10", (parameters['channel_id'],))]
-                if not ids:
-                    ids = [c['source_id'] for c in read_json(root / 'output/public/status.json', {}).get('channels', [])][:100]
-                if not ids:
-                    raise ValueError('Aucun flux sélectionné. Lancer d’abord une mise à jour complète.')
-                for index, sid in enumerate(ids, 1):
-                    source = db.execute('SELECT * FROM sources WHERE id=?', (sid,)).fetchone()
-                    if not source:
-                        raise ValueError('Flux absent du catalogue : ' + sid)
-                    print(f'[{index}/{len(ids)}] {source["channel_id"]}', flush=True)
-                    verify(db, config['verification'], source_id=sid, limit=1, country=country, isp=isp)
-                    proof, reason = candidate_rule(db, source, config, [])
-                    if proof:
-                        try:
-                            proof = controller_proof(db, proof, config, 'data/evidence/autonomy')
-                            approve_playback(db, source, proof, config)
-                        except Exception as error:
-                            print('Provenance à réexaminer :', str(error), flush=True)
+                verify_selection(db, config, sources, country, isp)
         if action == 'epg':
             verify_guides(db, config)
-        report(db, 'output/audit')
-        export_playlists(db, config, 'output/domestic', 'domestic')
-        summary = export_playlists(db, config, 'output/public')
-        print('Playlists générées :', json.dumps(summary['playlists']), flush=True)
-        if action == 'publish':
-            remote = yaml.safe_load((root / 'data/github.local.yaml').read_text(encoding='utf-8'))
-            if not remote or not remote.get('enabled'):
-                raise ValueError('La publication GitHub n’est pas configurée. Voir les paramètres.')
-            receipt = publish_site('output/public', remote['repository'], 'data/pages.git')
-            write_json(root / 'data/publication-state.json', {'published_at': now(), 'generated_at': summary['generated_at'], **receipt})
-            print(json.dumps(receipt), flush=True)
-        dirty(root, False)
+        finish(root, db, config, action)
+
+def execute(root, job_id):
+    from .maintenance import notify, check_version, retention
+    from datetime import datetime, timezone
+    root = Path(root).resolve()
+    with state_db(root) as db:
+        action = db.execute('SELECT action FROM jobs WHERE id=?',(job_id,)).fetchone()[0]
+    started = now()
+    perform(root, job_id)
+    status = read_json(root/'output/public/status.json', {})
+    cfg = load_config(root/'config.yaml').get('application', {})
+    changes = status.get('changes', {})
+    with closing(connect(root/'data/catalog.sqlite')) as db:
+        checks = [dict(row) for row in db.execute('''SELECT c.name,s.channel_id,k.status FROM checks k
+            JOIN sources s ON s.id=k.source_id JOIN channels c ON c.id=s.channel_id WHERE k.id IN
+            (SELECT max(id) FROM checks WHERE checked_at>=? GROUP BY source_id)''', (started,))]
+        favorites = {r[0] for r in db.execute('SELECT channel_id FROM channel_preferences WHERE favorite=1')}
+        alerts = sorted(favorites & (set(changes.get('removed', [])) | set(changes.get('lower', []))))
+        if action == 'update':
+            try:
+                days = cfg.get('retention_days', 90)
+                retention(root, db, days, apply=cfg.get('cleanup', False))
+                check_version(root)
+            except (OSError, ValueError) as error:
+                print('Entretien différé', error)
+    receipt = read_json(root / 'data/publication-state.json', {})
+    issues = []
+    if receipt.get('generated_at') == status.get('generated_at') and not receipt.get('verified_at'):
+        issues.append('Envoi Git effectué, confirmation Pages en attente.')
+    if action in ('epg', 'update'):
+        for guide in read_json(root/'output/audit/epg.json', []):
+            if guide['status'] != 'available':
+                issues.append('Guide ' + guide['url'] + ' · ' + guide['status'])
+    if action in ('scan','update'):
+        for feed in read_json(root/'data/inputs/sync-report.json', []):
+            if feed['status'] in ('error','cache_corrupted'):
+                issues.append('Collection à vérifier · ' + feed['file'])
+    result = dict(at=now(), action=action, checks=checks, changes=changes, issues=issues, favorites=alerts,
+                  count=len(status.get('channels', [])), online=receipt.get('generated_at') == status.get('generated_at')
+                  and bool(receipt.get('verified_at')))
+    write_json(root/'data/history'/ (job_id + '.json'), result)
+    write_json(root/'data/last-run.json', result)
+    if alerts and cfg.get('notifications', True) and result['online']:
+        try:
+            notify(root, 'Qualité ou disponibilité en baisse pour vos favoris · ' + ', '.join(alerts))
+        except OSError:
+            pass

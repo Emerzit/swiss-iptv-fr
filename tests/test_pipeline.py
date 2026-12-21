@@ -39,7 +39,7 @@ class PipelineTests(unittest.TestCase):
 
     def playback(self, status='playable', country='CH'):
         self.db.execute('INSERT INTO checks (source_id,run_id,checked_at,country,network,attempt,status,details) VALUES (?,?,?,?,?,?,?,?)',
-                        (self.sid, now(), now(), country, 'internet', 1, status, json.dumps({'decode': {'frames': 125}})))
+                        (self.sid, now(), now(), country, 'internet', 1, status, json.dumps({'decode': {'frames': 125, 'audio_decoded': True}})))
         self.db.commit()
 
     def test_parser_quotes_bom_and_ignored_player_commands(self):
@@ -93,7 +93,7 @@ class PipelineTests(unittest.TestCase):
         self.playback()
         self.assertEqual(eligible(self.db, source, CONFIG['publication'], 'domestic')[1], 'operator_unconfirmed')
         for isp, expected in [('netplus', False), ('sunrise', True)]:
-            self.db.execute('UPDATE checks SET details=?', (json.dumps({'decode': {'frames': 125}, 'connection_isp': isp}),))
+            self.db.execute('UPDATE checks SET details=?', (json.dumps({'decode': {'frames': 125, 'audio_decoded': True}, 'connection_isp': isp}),))
             accepted, reason = eligible(self.db, source, CONFIG['publication'], 'domestic')
             self.assertEqual(bool(accepted), expected)
             if accepted:
@@ -102,7 +102,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(eligible(self.db, {**dict(source), 'protocol': 'rtp'}, CONFIG['publication'], 'domestic')[1], 'operator_mismatch')
 
     def test_cdn_session_urls_are_not_persisted_in_check_reports(self):
-        proof = {'decode': {'frames': 125}, 'manifests': [{'url': 'https://cdn.example.org/tok_private-session/live/master.m3u8?session=private-query&nimblesessionid=private-nimble', 'sha256': 'a' * 64}]}
+        proof = {'decode': {'frames': 125, 'audio_decoded': True}, 'manifests': [{'url': 'https://cdn.example.org/tok_private-session/live/master.m3u8?session=private-query&nimblesessionid=private-nimble', 'sha256': 'a' * 64}]}
         cfg = {**CONFIG['verification'], 'request_delay': 0}
         with patch('swiss_iptv.verify.check_once', return_value=proof):
             verify(self.db, cfg, source_id=self.sid, country='CH', isp='sunrise')

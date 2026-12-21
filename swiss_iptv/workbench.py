@@ -20,10 +20,12 @@ from .catalog import connect, import_playlist, now
 from .jobs import ACTIONS, dirty, event, state_db
 from .lineup import lineup_key
 from .locking import update_lock
-from .publish import eligible, source_quality
+from .publish import eligible, source_quality, channel_metadata
 from .scheduling import next_occurrence, validate_schedule
 from .settings import load_config, read_json, write_json
 from .verify import ffmpeg_path
+from .quality import reliability
+from .maintenance import snapshots
 
 
 def age_hours(stamp):
@@ -69,6 +71,7 @@ class Workbench:
         published = read_json(self.root / 'output/public/status.json', {})
         generated = {c['id']: c for c in published.get('channels', [])}
         with catalogue_db(self.root) as db:
+            stats = reliability(db)
             preferences = {r['channel_id']: dict(r) for r in db.execute('SELECT * FROM channel_preferences')}
             checks = {r['source_id']: dict(r) for r in db.execute('SELECT * FROM checks WHERE id IN (SELECT MAX(id) FROM checks GROUP BY source_id)')}
             sources = {}
@@ -78,11 +81,11 @@ class Workbench:
                 details = json.loads(check['details']) if check else {}
                 accepted, reason = eligible(db, row, config['publication'])
                 source.update(check=check, decode=details.get('decode', {}), eligible=bool(accepted), reason=reason,
-                              quality=source_quality(accepted) if accepted else (0, 0, 0, 0, 0))
+                              quality=source_quality(accepted, stats) if accepted else (0, 0, 0, 0, 0))
                 sources.setdefault(source['channel_id'], []).append(source)
             rows = []
             for raw in db.execute('SELECT * FROM channels'):
-                channel = dict(raw)
+                channel = channel_metadata(raw, config)
                 pref = preferences.get(channel['id'], {})
                 candidates = sources.get(channel['id'], [])
                 candidates.sort(key=lambda s: (s['eligible'], s['quality'],
@@ -92,6 +95,8 @@ class Workbench:
                 enabled = bool(pref.get('enabled', 1))
                 if not enabled:
                     status = 'hidden'
+                elif not candidates:
+                    status = 'no_source'
                 elif best.get('eligible'):
                     status = 'ready'
                 elif check.get('status') == 'playable':
@@ -100,7 +105,11 @@ class Workbench:
                     status = 'error'
                 else:
                     status = 'untested'
-                channel.update(enabled=enabled, favorite=bool(pref.get('favorite')), sort_order=pref.get('sort_order'),
+                item = generated.get(channel['id'], {})
+                channel.update(number=item.get('number'), guide_id=item.get('guide_id'),
+                    stability=stats.get(best.get('id'), {}), audio_status=item.get('audio_status'),
+                    testable=any(s['protocol'] in ('hls','dash') for s in candidates),
+                    enabled=enabled, favorite=bool(pref.get('favorite')), sort_order=pref.get('sort_order'),
                     status=status, generated=channel['id'] in generated, source_count=len(candidates),
                     source_id=best.get('id'), protocol=best.get('protocol'), reason=best.get('reason', 'no_source'),
                     checked_at=check.get('checked_at'), check_status=check.get('status'),
@@ -117,7 +126,11 @@ class Workbench:
             channel = db.execute('SELECT * FROM channels WHERE id=?', (channel_id,)).fetchone()
             if not channel:
                 raise ValueError('Chaîne introuvable.')
+            from .pipeline import permitted
+            chosen = next((r for r in read_json(self.root/'output/public/status.json', {}).get('channels', [])
+                           if r['id']==channel_id), {})
             sources = []
+            stats = reliability(db)
             for source in db.execute('SELECT * FROM sources WHERE channel_id=? ORDER BY official DESC,priority', (channel_id,)):
                 accepted, reason = eligible(db, source, config['publication'])
                 checks = [dict(r) for r in db.execute('SELECT * FROM checks WHERE source_id=? ORDER BY id DESC LIMIT 8', (source['id'],))]
@@ -125,12 +138,24 @@ class Workbench:
                     check['details'] = json.loads(check['details'])
                 review = db.execute('SELECT * FROM reviews WHERE source_id=?', (source['id'],)).fetchone()
                 origins = [dict(r) for r in db.execute('SELECT * FROM origins WHERE source_id=? ORDER BY observed_at DESC LIMIT 5', (source['id'],))]
-                sources.append({**dict(source), 'eligible': bool(accepted), 'reason': reason,
+                sources.append({**dict(source), 'selected': chosen.get('source_id') == source['id'],
+                    'guide_id': chosen.get('guide_id'), 'can_test': permitted(db,source,config),
+                    'exception': config.get('source_language_overrides',{}).get(source['id'],{}).get('reason'),
+                    'eligible': bool(accepted and source['active']), 'stability': stats.get(source['id'], {}),
+                    'audio_status': accepted.get('audio_status') if accepted else None, 'reason': reason,
                     'checks': checks, 'review': dict(review) if review else None, 'origins': origins})
-            return {'channel': dict(channel), 'sources': sources}
+            return {'channel': channel_metadata(channel, config), 'sources': sources}
 
     def dashboard(self):
-        rows = self.catalogue()
+        # Avoid rebuilding the entire catalogue on each heartbeat.
+        paths = [self.root/p for p in ('data/catalog.sqlite','data/catalog.sqlite-wal','config.yaml','output/public/status.json')]
+        key = tuple(p.stat().st_mtime_ns if p.exists() else 0 for p in paths)
+        cache = getattr(self, '_stats', None)
+        if cache and cache[0] == key and age_hours(cache[1]) < 1/60:
+            rows = cache[2]
+        else:
+            rows = self.catalogue()
+            self._stats = (key, now(), rows)
         published = read_json(self.root / 'output/public/status.json', {})
         with state_db(self.root) as db:
             jobs = [dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY created_at DESC LIMIT 30')]
@@ -151,8 +176,9 @@ class Workbench:
             source_count = db.execute('SELECT COUNT(*) FROM sources WHERE active=1').fetchone()[0]
             guide_url = published.get('epg', {}).get('swiss-fr-internet', {}).get('url', '')
             guide = db.execute('SELECT checked_at,status FROM epg_checks WHERE url=? ORDER BY id DESC LIMIT 1', (guide_url,)).fetchone()
-        return {'version': '0.3.0', 'now': now(), 'local_timezone': datetime.now().astimezone().tzname(),
-            'counts': {'catalogue': len(rows), 'sources': source_count, 'ready': sum(r['status'] == 'ready' for r in rows),
+        return {'version': '1.0.0', 'now': now(), 'local_timezone': datetime.now().astimezone().tzname(),
+            'counts': {'catalogue': len(rows), 'no_source': sum(r['status']=='no_source' for r in rows),
+                'hd': sum((c.get('height') or 0)>=720 for c in published.get('channels', [])), 'sources': source_count, 'ready': sum(r['status'] == 'ready' for r in rows),
                 'generated': len(published.get('channels', [])), 'favorites': sum(r['favorite'] for r in rows),
                 'pending': sum(r['status'] in {'pending', 'untested'} for r in rows),
                 'errors': sum(r['status'] == 'error' for r in rows)},
@@ -164,6 +190,11 @@ class Workbench:
             'repository': repository, 'publication_configured': bool((remote or {}).get('enabled')),
             'scheduler': read_json(self.root / 'data/scheduler-state.json', {}),
             'diagnostics': {'ffmpeg': ffmpeg, 'git': bool(shutil.which('git')), 'guide': dict(guide) if guide else None},
+            'online': {k:v for k,v in read_json(self.root/'data/online.json', {}).items()
+                       if k in ('verified_at','playlists','generated_at','changes')},
+            'hold': read_json(self.root/'data/delivery-hold.json', {}),
+            'last_run': read_json(self.root/'data/last-run.json', {}),
+            'upgrade': read_json(self.root/'data/version-check.json', {}),
             'publication': read_json(self.root / 'data/publication-state.json', {}),
             'auto_publish': self.config().get('application', {}).get('auto_publish', True), 'actions': ACTIONS}
 
@@ -194,6 +225,13 @@ class Workbench:
             for cid in ids:
                 if not db.execute('SELECT 1 FROM channels WHERE id=?', (cid,)).fetchone():
                     raise ValueError('Chaîne inconnue.')
+            old = [r[0] for r in db.execute('SELECT channel_id FROM channel_preferences WHERE sort_order IS NOT NULL ORDER BY sort_order')]
+            if ids:
+                incoming = iter(ids)
+                # Keep positions of temporarily absent or hidden channels.
+                present = set(ids)
+                ordered = [next(incoming) if cid in present else cid for cid in old]
+                ids = ordered + list(incoming)
             db.execute('UPDATE channel_preferences SET sort_order=NULL')
             for index, cid in enumerate(ids, 1):
                 db.execute('INSERT OR IGNORE INTO channel_preferences(channel_id) VALUES (?)', (cid,))
@@ -206,11 +244,19 @@ class Workbench:
         cfg = self.config()
         raw = read_json(self.root / 'data/app-settings.json', {})
         baseline = yaml.safe_load((self.root / 'config.yaml').read_text(encoding='utf-8'))
+        sync = read_json(self.root / 'data/inputs/sync-report.json', [])
+        with catalogue_db(self.root) as db:
+            for item in sync:
+                row = db.execute('''SELECT MAX(o.observed_at), COUNT(DISTINCT s.channel_id) FROM origins o
+                    JOIN sources s ON s.id=o.source_id WHERE o.url=? AND s.active=1''', (item['url'],)).fetchone()
+                item.update(observed=item.get('observed') or row[0], channels=row[1])
         return {'verification': cfg['verification'],
                 'discovery': {k: cfg['discovery'].get(k) for k in ('exploration_minutes', 'official_pages_per_run', 'retry_hours', 'refresh_hours')},
-                'application': {'auto_publish': cfg.get('application', {}).get('auto_publish', True)},
+                'application': {'auto_publish': True, 'notifications': True, 'cleanup': False, 'retention_days': 90, **cfg.get('application', {})},
+                'snapshots': snapshots(self.root),
+                'maintenance': read_json(self.root/'data/maintenance.json', {}),
                 'inputs': raw.get('inputs', [{**item, 'enabled': True} for item in baseline['discovery']['inputs']]),
-                'sync': read_json(self.root / 'data/inputs/sync-report.json', [])}
+                'sync': sync}
 
     def save_settings(self, value):
         allowed = {'verification': {'attempts': (2, 5), 'sample_seconds': (2, 15), 'http_timeout': (3, 60),
@@ -231,9 +277,12 @@ class Workbench:
             existing.setdefault(section, {}).update(supplied)
         if 'application' in value:
             application = value['application']
-            if set(application) != {'auto_publish'} or type(application['auto_publish']) is not bool:
+            if (not isinstance(application, dict) or set(application) - {'auto_publish','cleanup','notifications','retention_days'}
+                    or any(type(v) is not bool for k,v in application.items() if k!='retention_days')
+                    or type(application.get('retention_days',90)) is not int
+                    or not 30 <= application.get('retention_days',90) <= 3650):
                 raise ValueError('Paramètre de publication invalide.')
-            existing['application'] = application
+            existing.setdefault('application', {}).update(application)
         if 'inputs' in value:
             inputs = value['inputs']
             if not isinstance(inputs, list) or not 1 <= len(inputs) <= 40:
@@ -266,6 +315,9 @@ class Workbench:
                 return self.schedules(own)
         result = [dict(r) for r in db.execute('SELECT * FROM schedules ORDER BY next_run')]
         for item in result:
+            job = db.execute('SELECT status,finished_at FROM jobs WHERE id=?',(item['last_job'],)).fetchone()
+            item['last_status'] = job['status'] if job else None
+            item['collision'] = any(r['id'] != item['id'] and r['enabled'] and r['next_run']==item['next_run'] for r in result)
             item['spec'] = json.loads(item['spec'])
             item['enabled'] = bool(item['enabled'])
         return result
@@ -276,6 +328,7 @@ class Workbench:
         if not re.fullmatch('[a-f0-9]{32}', sid):
             raise ValueError('Identifiant de planification invalide.')
         with state_db(self.root) as db:
+            db.execute('BEGIN IMMEDIATE')
             if value.get('id') and not db.execute('SELECT 1 FROM schedules WHERE id=?', (sid,)).fetchone():
                 raise ValueError('Planification introuvable.')
             if not value.get('id') and db.execute('SELECT COUNT(*) FROM schedules').fetchone()[0] >= 30:

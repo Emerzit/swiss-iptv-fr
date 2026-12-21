@@ -18,14 +18,38 @@ import webbrowser
 from .jobs import cancel_job, enqueue, state_db, tail_log
 from .publish import eligible
 from .scheduling import install
-from .settings import write_json
+from .settings import write_json, read_json
+from .locking import update_lock
+from .maintenance import retention, snapshot, restore, check_version
 from .verify import ffmpeg_path, manifest
 from .workbench import Workbench, catalogue_db
 
 
-STATIC = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css'}
+STATIC = {'/views.js':'views.js', '/client.js':'client.js', '/dialogs.js':'dialogs.js', '/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css'}
 DOWNLOADS = {'swiss-fr.m3u', 'swiss-fr-internet.m3u', 'swiss-fr-multicast.m3u',
              'swiss-fr-regional.m3u', 'swiss-fr-news.m3u', 'status.json'}
+
+
+def history(db, query, checks):
+    offset = max(0, int(query.get('offset', 0)))
+    term = '%' + query.get('q', '').strip() + '%'
+    if checks:
+        sql = """SELECT k.id,k.checked_at,k.status,k.country,k.network,k.attempt,k.details,c.name
+                 FROM checks k JOIN sources s ON s.id=k.source_id JOIN channels c ON c.id=s.channel_id
+                 WHERE (c.name LIKE ? OR k.status LIKE ?)"""
+        stamp, order = 'k.checked_at', 'k.id'
+    else:
+        sql = 'SELECT * FROM jobs WHERE (action LIKE ? OR message LIKE ?)'
+        stamp = order = 'created_at'
+    params = [term,term]
+    if query.get('date'):
+        sql += f" AND date({stamp},'localtime')=?"
+        params.append(query['date'])
+    rows = [dict(r) for r in db.execute(sql+f' ORDER BY {order} DESC LIMIT 51 OFFSET ?', (*params, offset))]
+    for r in rows:
+        if checks:
+            r['decode'] = json.loads(r.pop('details')).get('decode', {})
+    return {'items': rows[:50], 'more': len(rows)>50}
 
 
 class AppServer(ThreadingHTTPServer):
@@ -36,12 +60,27 @@ class AppServer(ThreadingHTTPServer):
         self.app = Workbench(root)
         self.csrf = secrets.token_urlsafe(32)
         self.project_id = hashlib.sha256(str(self.app.root).encode()).hexdigest()[:16]
-        self.preview_slot = threading.BoundedSemaphore(1)
+        self.preview_lock = threading.Lock()
+        self.preview_session = None
+        self.preview_process = None
         super().__init__(('127.0.0.1', port), Handler)
 
 
+    def stop_preview(self, session=None):
+        with self.preview_lock:
+            if session is None or self.preview_session == session:
+                self.preview_session = None
+                if self.preview_process and self.preview_process.poll() is None:
+                    self.preview_process.kill()
+                self.preview_process = None
+
+    def server_close(self):
+        self.stop_preview()
+        super().server_close()
+
+
 class Handler(BaseHTTPRequestHandler):
-    server_version = 'SwissIPTV/0.3'
+    server_version = 'SwissIPTV/1.0'
 
     def log_message(self, *args):
         pass
@@ -125,7 +164,7 @@ class Handler(BaseHTTPRequestHandler):
         if path == '/favicon.ico':
             return self.send(b'', 'image/x-icon', 204)
         if path == '/api/health':
-            return self.send({'application': 'Swiss IPTV FR', 'version': '0.3.0', 'project_id': self.server.project_id})
+            return self.send({'application': 'Swiss IPTV FR', 'version': '1.0.0', 'project_id': self.server.project_id})
         if path == '/api/bootstrap':
             return self.send({'csrf': self.server.csrf, 'dashboard': app.dashboard()})
         if path == '/api/dashboard':
@@ -146,8 +185,10 @@ class Handler(BaseHTTPRequestHandler):
                 rows = [r for r in rows if r['favorite']]
             if query.get('generated') == '1':
                 rows = [r for r in rows if r['generated']]
-            if query.get('selection') == '1':
+            if query.get('selection') == '1' and query.get('status') != 'hidden':
                 rows = [r for r in rows if r['generated'] or r['status'] == 'ready']
+            if query.get('no_guide') == '1':
+                rows = [r for r in rows if r['generated'] and not r['guide_id']]
             offset = max(0, int(query.get('offset', 0)))
             limit = min(2000, max(1, int(query.get('limit', 50))))
             return self.send({'items': rows[offset:offset + limit], 'total': len(rows), 'countries': countries, 'categories': categories})
@@ -157,13 +198,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(app.settings())
         if path == '/api/checks':
             with catalogue_db(app.root) as db:
-                rows = [dict(r) for r in db.execute('''SELECT k.id,k.checked_at,k.status,k.country,k.network,k.attempt,k.details,c.name
-                    FROM checks k JOIN sources s ON s.id=k.source_id JOIN channels c ON c.id=s.channel_id ORDER BY k.id DESC LIMIT 100''')]
-                for row in rows:
-                    row['decode'] = json.loads(row.pop('details')).get('decode', {})
-                return self.send({'items': rows})
+                return self.send(history(db, query, True))
         if path == '/api/exploration':
-            from .settings import read_json
             return self.send(read_json(app.root / 'data/evidence/autonomy/exploration.json', {}))
         if path == '/api/jobs':
             with state_db(app.root) as db:
@@ -171,8 +207,9 @@ class Handler(BaseHTTPRequestHandler):
                     row = db.execute('SELECT * FROM jobs WHERE id=?', (query['id'],)).fetchone()
                     if not row:
                         raise ValueError('Tâche introuvable.')
-                    return self.send({'job': dict(row), 'log': tail_log(app.root, row['id'])})
-                return self.send({'items': [dict(r) for r in db.execute('SELECT * FROM jobs ORDER BY created_at DESC LIMIT 200')]})
+                    return self.send({'job': dict(row), 'log': tail_log(app.root, row['id']),
+                        'result': read_json(app.root/'data/history'/(row['id']+'.json'), {})})
+                return self.send(history(db, query, False))
         if path == '/api/download':
             name = query.get('name')
             if name == 'catalogue.csv':
@@ -190,11 +227,16 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError('Aucune playlist générée. Lancer une mise à jour.')
             return self.send(file.read_bytes(), 'application/json' if name.endswith('.json') else 'audio/x-mpegurl', filename=name)
         if path == '/api/preview':
-            return self.preview(query['id'])
+            return self.preview(query['id'], query.get('session', secrets.token_hex(16)))
         self.error('Ressource introuvable.', 404)
 
     def post(self, path, value):
         app = self.server.app
+        if path == '/api/preview/stop':
+            if not isinstance(value.get('session'), str):
+                raise ValueError('Session invalide.')
+            self.server.stop_preview(value['session'])
+            return self.send({'stopped': True})
         if path == '/api/jobs':
             return self.send({'id': enqueue(app.root, value['action'], value.get('parameters'))}, status=202)
         if path == '/api/jobs/cancel':
@@ -214,6 +256,24 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(install(app.root))
         if path == '/api/import':
             return self.send(app.import_m3u(value))
+        if path == '/api/maintenance':
+            with update_lock(app.root/'data/update.lock'), catalogue_db(app.root) as db:
+                return self.send(retention(app.root, db, value.get('days',90), value.get('apply') is True))
+        if path == '/api/snapshot':
+            with update_lock(app.root/'data/update.lock'):
+                return self.send({'name': snapshot(app)})
+        if path == '/api/restore':
+            with update_lock(app.root/'data/restore.lock'):
+                return self.send(restore(app, value['name']))
+        if path == '/api/version':
+            return self.send(check_version(app.root))
+        if path == '/api/confirm':
+            from .delivery import confirm
+            with update_lock(app.root/'data/update.lock'):
+                receipt = read_json(app.root/'data/publication-state.json', {})
+                if not receipt.get('hashes') or not confirm(app.root, receipt):
+                    raise ValueError('La dernière édition envoyée n’est pas encore confirmée sur Pages.')
+                return self.send({'verified': True})
         if path == '/api/shutdown':
             self.send({'stopping': True})
             threading.Thread(target=self.server.shutdown, daemon=True).start()
@@ -230,19 +290,24 @@ class Handler(BaseHTTPRequestHandler):
             accepted, reason = eligible(db, source, self.server.app.config()['publication'])
             if not accepted or source['protocol'] not in {'hls', 'dash'} or accepted['operator']:
                 raise ValueError('Aperçu indisponible : le flux doit être validé récemment sur Internet (' + reason + ').')
-            return dict(source)
+            details = json.loads(accepted['verification']['details'])
+            return dict(source), details.get('quality', {}).get('variant_rank', 0)
 
-    def preview(self, sid):
-        source = self.preview_source(sid)
-        if not self.server.preview_slot.acquire(blocking=False):
-            raise ValueError('Un aperçu est déjà actif. Fermer le lecteur précédent puis réessayer.')
+    def preview(self, sid, session):
+        if not re.fullmatch('[a-f0-9-]{32,36}', session):
+            raise ValueError('Session invalide.')
+        source, rank = self.preview_source(sid)
+        with self.server.preview_lock:
+            if self.server.preview_session:
+                raise ValueError('Un aperçu est déjà actif. Fermer le lecteur précédent puis réessayer.')
+            self.server.preview_session = session
         process = timer = None
         try:
             cfg = self.server.app.config()['verification']
-            cfg = {**cfg, '_deadline': time.monotonic() + 25, 'http_timeout': min(cfg['http_timeout'], 10)}
+            cfg = {**cfg, '_variant_rank': rank, '_deadline': time.monotonic() + 25, 'http_timeout': min(cfg['http_timeout'], 10)}
             selected, proofs = manifest(source['url'], source['protocol'], cfg)
             audio = next((p['audio_url'] for p in proofs if p.get('audio_url')), None)
-            options = ['-protocol_whitelist', 'http,https,tcp,tls', '-rw_timeout', '10000000', '-user_agent', 'Swiss-IPTV-FR/0.3']
+            options = ['-protocol_whitelist', 'http,https,tcp,tls', '-rw_timeout', '10000000', '-user_agent', 'Swiss-IPTV-FR/1.0']
             command = [ffmpeg_path(cfg['ffmpeg']), '-nostdin', '-hide_banner', '-loglevel', 'error'] + options + ['-i', selected]
             if audio:
                 command += options + ['-i', audio]
@@ -251,8 +316,12 @@ class Handler(BaseHTTPRequestHandler):
                 '-t', '180', '-vf', 'scale=960:540:force_original_aspect_ratio=decrease,fps=20',
                 '-c:v', 'libvpx', '-threads', '2', '-deadline', 'realtime', '-cpu-used', '8', '-b:v', '1000k',
                 '-c:a', 'libopus', '-b:a', '64k', '-ac', '2', '-f', 'webm', '-cluster_time_limit', '1000', 'pipe:1']
-            process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
-                                       creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+            with self.server.preview_lock:
+                if self.server.preview_session != session:
+                    return
+                process = subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL,
+                                           creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0))
+                self.server.preview_process = process
             timer = threading.Timer(210, process.kill)
             timer.daemon = True
             timer.start()
@@ -274,12 +343,10 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             if timer:
                 timer.cancel()
+            self.server.stop_preview(session)
             if process:
-                if process.poll() is None:
-                    process.kill()
                 process.wait(timeout=5)
                 process.stdout.close()
-            self.server.preview_slot.release()
 
 
 def serve(root, port=8765, open_browser=True):

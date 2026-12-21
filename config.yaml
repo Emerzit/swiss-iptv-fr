@@ -428,3 +428,18 @@ reference:
     GeneveRegionTelevision.fr: 'Site officiel en maintenance au contrôle ; aucun flux Internet linéaire vérifié.'
     ConseilNational.ch: 'Service événementiel selon les séances ; la présence du lecteur ne prouve pas une diffusion active.'
     ConseilEtats.ch: 'Débats en langues originales, événementiels ; ce service n’est pas exclusivement francophone.'
+
+# Métadonnées de secours pour les fiches sans catégorie en amont.
+category_fallbacks:
+  RTS1.ch: general
+  RTS2.ch: general
+  TF1Switzerland.ch: general
+  W9Switzerland.ch: entertainment
+  TFXSwitzerland.ch: entertainment
+  RMCDecouverte.fr: documentary
+  RMCStory.fr: entertainment
+  TV8MontBlanc.fr: regional
+  Canal9.ch: regional
+  TeleBielingue.ch: regional
+  TVM3.ch: music
+  BlueZoomF.ch: entertainment
