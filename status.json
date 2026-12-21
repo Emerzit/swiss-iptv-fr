@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-21T08:05:42.425658+00:00",
+  "generated_at": "2026-12-21T11:05:41.971684+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 86,
     "swiss-fr-internet": 86,
     "swiss-fr-multicast": 0,
-    "swiss-fr-regional": 11,
-    "swiss-fr-news": 15
+    "swiss-fr-regional": 10,
+    "swiss-fr-news": 16
   },
   "exclusions": {
-    "rights_pending": 1009,
-    "no_swiss_playback": 7,
+    "rights_pending": 1016,
+    "no_swiss_playback": 6,
     "check_expired": 47,
-    "unconfirmed_french_audio": 1,
+    "unconfirmed_french_audio": 2,
     "account_required": 2,
     "identity_unresolved": 1
   },
   "epg": {
     "swiss-fr": {
       "url": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
-      "matched_channels": 47
+      "matched_channels": 46
     },
     "swiss-fr-internet": {
       "url": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
-      "matched_channels": 47
+      "matched_channels": 46
     },
     "swiss-fr-multicast": {
       "url": null,
@@ -31,7 +31,7 @@
     },
     "swiss-fr-regional": {
       "url": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
-      "matched_channels": 8
+      "matched_channels": 7
     },
     "swiss-fr-news": {
       "url": "https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz",
@@ -44,6 +44,8 @@
       "name": "RTS 1",
       "source_id": "4d9eb61bd00f4d3f44838397",
       "url": "https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8",
+      "number": 1,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:53:46.077654+00:00",
       "width": 1920,
       "height": 1080,
@@ -59,13 +61,16 @@
         "variant_rank": 0,
         "bandwidth": 5653703,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "RTS.1.ch"
     },
     {
       "id": "RTS2.ch",
       "name": "RTS 2",
       "source_id": "0ee08bc1f5ddd22a952ec6b6",
       "url": "https://viamotionhsi.netplus.ch/live/eds/rts2hd/browser-HLS8/rts2hd.m3u8",
+      "number": 2,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:02.315393+00:00",
       "width": 1920,
       "height": 1080,
@@ -81,13 +86,16 @@
         "variant_rank": 0,
         "bandwidth": 5653703,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "RTS.2.ch"
     },
     {
       "id": "TF1Switzerland.ch",
       "name": "TF1 Suisse",
       "source_id": "22811cdd90e328bc40bd9a13",
       "url": "https://viamotionhsi.netplus.ch/live/eds/tf1hd/browser-HLS8/tf1hd.m3u8",
+      "number": 3,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:07.270832+00:00",
       "width": 1280,
       "height": 720,
@@ -103,13 +111,16 @@
         "variant_rank": 0,
         "bandwidth": 4583704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TF1.ch"
     },
     {
       "id": "France2.fr",
       "name": "France 2",
       "source_id": "ceef4b9da74aafda1fcd7a7c",
       "url": "https://viamotionhsi.netplus.ch/live/eds/france2hd/browser-HLS8/france2hd.m3u8",
+      "number": 4,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:12.195978+00:00",
       "width": 1280,
       "height": 720,
@@ -125,13 +136,16 @@
         "variant_rank": 0,
         "bandwidth": 4911703,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "France.2.ch"
     },
     {
       "id": "France3.fr",
       "name": "France 3",
       "source_id": "0ade8f85e65121d6419a94e5",
       "url": "https://viamotionhsi.netplus.ch/live/eds/france3hd/browser-HLS8/france3hd.m3u8",
+      "number": 5,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:19.145994+00:00",
       "width": 1280,
       "height": 720,
@@ -147,13 +161,16 @@
         "variant_rank": 0,
         "bandwidth": 4591280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "France.3.ch"
     },
     {
       "id": "France4.fr",
       "name": "France 4",
       "source_id": "ebdb4cbcb7a3dd2b73caa890",
       "url": "https://viamotionhsi.netplus.ch/live/eds/france4hd/browser-HLS8/france4hd.m3u8",
+      "number": 6,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:24.046055+00:00",
       "width": 1280,
       "height": 720,
@@ -169,13 +186,16 @@
         "variant_rank": 0,
         "bandwidth": 4911703,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "France.4.ch"
     },
     {
       "id": "France5.fr",
       "name": "France 5",
       "source_id": "ee34dcf391bdf5b67f2efed7",
       "url": "https://viamotionhsi.netplus.ch/live/eds/france5hd/browser-HLS8/france5hd.m3u8",
+      "number": 7,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:31.070149+00:00",
       "width": 1280,
       "height": 720,
@@ -191,13 +211,16 @@
         "variant_rank": 0,
         "bandwidth": 4911703,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "France.5.ch"
     },
     {
       "id": "M6.ch",
       "name": "M6 Suisse",
       "source_id": "93908f069b4b06b89f54d568",
       "url": "https://viamotionhsi.netplus.ch/live/eds/m6hd/browser-HLS8/m6hd.m3u8",
+      "number": 8,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:36.039753+00:00",
       "width": 1280,
       "height": 720,
@@ -213,13 +236,16 @@
         "variant_rank": 0,
         "bandwidth": 5441703,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "M6.ch"
     },
     {
       "id": "arte.fr",
       "name": "arte",
       "source_id": "b17e15a11f751ec393a961d0",
       "url": "https://viamotionhsi.netplus.ch/live/eds/artehd/browser-HLS8/artehd.m3u8",
+      "number": 9,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:40.954526+00:00",
       "width": 1280,
       "height": 720,
@@ -235,13 +261,16 @@
         "variant_rank": 0,
         "bandwidth": 4371704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Arte.Fran\u00e7ais.ch"
     },
     {
       "id": "W9Switzerland.ch",
       "name": "W9 Suisse",
       "source_id": "1d930c5dc1ed6c40e5180478",
       "url": "https://viamotionhsi.netplus.ch/live/eds/w9/browser-HLS8/w9.m3u8",
+      "number": 11,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:47.793196+00:00",
       "width": 1280,
       "height": 720,
@@ -257,13 +286,16 @@
         "variant_rank": 0,
         "bandwidth": 4909279,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "W9.ch"
     },
     {
       "id": "TMC.fr",
       "name": "TMC",
       "source_id": "d230a54f3e0ad6ac83e0d67c",
       "url": "https://viamotionhsi.netplus.ch/live/eds/tmc/browser-HLS8/tmc.m3u8",
+      "number": 12,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:52.788387+00:00",
       "width": 1280,
       "height": 720,
@@ -279,13 +311,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TMC.ch"
     },
     {
       "id": "TFXSwitzerland.ch",
       "name": "TFX Suisse",
       "source_id": "077f8b810459aa4bed74a826",
       "url": "https://viamotionhsi.netplus.ch/live/eds/nt1/browser-HLS8/nt1.m3u8",
+      "number": 13,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:17:57.719317+00:00",
       "width": 1280,
       "height": 720,
@@ -301,13 +336,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TFX.ch"
     },
     {
       "id": "6terSwitzerland.ch",
       "name": "6ter Suisse",
       "source_id": "f060fc89f8501746eeebb696",
       "url": "https://viamotionhsi.netplus.ch/live/eds/6ter/browser-HLS8/6ter.m3u8",
+      "number": 21,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:02.560036+00:00",
       "width": 1280,
       "height": 720,
@@ -323,13 +361,16 @@
         "variant_rank": 0,
         "bandwidth": 4583704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "6ter.ch"
     },
     {
       "id": "TV5MondeFranceBelgiumSwitzerlandMonaco.fr",
       "name": "TV5MONDE FBS",
       "source_id": "a63bb4a421430855a1adc40a",
       "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(fbs)/variant.m3u8",
+      "number": 30,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:16:23.845124+00:00",
       "width": 1920,
       "height": 1080,
@@ -345,13 +386,16 @@
         "variant_rank": 0,
         "bandwidth": 4705049,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TV5.Monde.FBS.ch"
     },
     {
       "id": "KTO.fr",
       "name": "KTO",
       "source_id": "f2466ab0cfbedc1ad594cb44",
       "url": "https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8",
+      "number": 32,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:16:43.052567+00:00",
       "width": 1920,
       "height": 1080,
@@ -367,13 +411,16 @@
         "variant_rank": 0,
         "bandwidth": 7031201,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "KTO.ch"
     },
     {
       "id": "TVMonaco.mc",
       "name": "TV Monaco",
       "source_id": "755edb10f7b4654cf89737b5",
       "url": "https://viamotionhsi.netplus.ch/live/eds/monacotv/browser-HLS8/monacotv.m3u8",
+      "number": 33,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:36.781218+00:00",
       "width": 1280,
       "height": 720,
@@ -389,13 +436,16 @@
         "variant_rank": 0,
         "bandwidth": 4379280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TV.Monaco.ch"
     },
     {
       "id": "T18.fr",
       "name": "T18",
       "source_id": "ed6a0dc3971ff5e82cbfa56d",
       "url": "https://viamotionhsi.netplus.ch/live/eds/t18/browser-HLS8/t18.m3u8",
+      "number": 34,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:19.507203+00:00",
       "width": 1280,
       "height": 720,
@@ -411,13 +461,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "NOVO19.fr",
       "name": "NOVO19",
       "source_id": "50b29937ba5df9dbfc50f2e9",
       "url": "https://viamotionhsi.netplus.ch/live/eds/novo19/browser-HLS8/novo19.m3u8",
+      "number": 35,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:24.518387+00:00",
       "width": 1280,
       "height": 720,
@@ -433,13 +486,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "TF1SeriesFilms.fr",
       "name": "TF1 Series Films",
       "source_id": "b45bc3c97dc0eaf452856440",
       "url": "https://viamotionhsi.netplus.ch/live/eds/hd1/browser-HLS8/hd1.m3u8",
+      "number": 36,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:07.545330+00:00",
       "width": 1280,
       "height": 720,
@@ -455,13 +511,16 @@
         "variant_rank": 0,
         "bandwidth": 4371704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TF1.S\u00e9ries.Films.ch"
     },
     {
       "id": "RMCLife.fr",
       "name": "RMC Life",
       "source_id": "65b501f7989d821f16e9355a",
       "url": "https://viamotionhsi.netplus.ch/live/eds/cherie25/browser-HLS8/cherie25.m3u8",
+      "number": 27,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:12.448543+00:00",
       "width": 1280,
       "height": 720,
@@ -477,13 +536,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "AB3.be",
       "name": "AB3",
       "source_id": "cd139b13d00fb110eb54db87",
       "url": "https://viamotionhsi.netplus.ch/live/eds/ab3/browser-HLS8/ab3.m3u8",
+      "number": 37,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:20:05.589045+00:00",
       "width": 1280,
       "height": 720,
@@ -499,13 +561,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "AB.3.ch"
     },
     {
       "id": "RMCDecouverte.fr",
       "name": "RMC Decouverte",
       "source_id": "1c2e93906f36f2bdd1da26ec",
       "url": "https://viamotionhsi.netplus.ch/live/eds/rmcdecouverte/browser-HLS8/rmcdecouverte.m3u8",
+      "number": 38,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:20.723428+00:00",
       "width": 1280,
       "height": 720,
@@ -521,13 +586,16 @@
         "variant_rank": 0,
         "bandwidth": 4371704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "RMC.D\u00e9couverte.ch"
     },
     {
       "id": "RMCStory.fr",
       "name": "RMC Story",
       "source_id": "62a6081a9ae6dbe0aa2525d0",
       "url": "https://viamotionhsi.netplus.ch/live/eds/numero23/browser-HLS8/numero23.m3u8",
+      "number": 39,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:29.777666+00:00",
       "width": 1280,
       "height": 720,
@@ -543,13 +611,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "RMC.Story.ch"
     },
     {
       "id": "RTSInfo.ch",
       "name": "RTS Info",
       "source_id": "e40eecb4573d947b6cdf67f9",
       "url": "https://rtsinfo-d.akamaized.net/out/v1/lsvs/rts-info/cmaf/hls-master.m3u8?dw=7201",
+      "number": 40,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:15:46.874339+00:00",
       "width": 1280,
       "height": 720,
@@ -565,13 +636,16 @@
         "variant_rank": 0,
         "bandwidth": 7290764,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "Franceinfo.fr",
       "name": "Franceinfo",
       "source_id": "832354b9cc6c467c013fb99d",
       "url": "https://viamotionhsi.netplus.ch/live/eds/franceinfo/browser-HLS8/franceinfo.m3u8",
+      "number": 16,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:34.781871+00:00",
       "width": 1280,
       "height": 720,
@@ -587,13 +661,16 @@
         "variant_rank": 0,
         "bandwidth": 4369280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "franceinfo.ch"
     },
     {
       "id": "BFMTV.fr",
       "name": "BFM TV",
       "source_id": "e946a5956c5de3b38a0120e1",
       "url": "https://viamotionhsi.netplus.ch/live/eds/bfmtv/browser-HLS8/bfmtv.m3u8",
+      "number": 17,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:39.699653+00:00",
       "width": 1280,
       "height": 720,
@@ -609,13 +686,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "BFM.TV.ch"
     },
     {
       "id": "BFMBusiness.fr",
       "name": "BFM Business",
       "source_id": "4d549754821b12b8dcc3d07b",
       "url": "https://viamotionhsi.netplus.ch/live/eds/bfmbusiness/browser-HLS8/bfmbusiness.m3u8",
+      "number": 41,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:03.454263+00:00",
       "width": 1280,
       "height": 720,
@@ -631,13 +711,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "CNews.fr",
       "name": "CNews",
       "source_id": "9669e293bb02aaf422d17eec",
       "url": "https://viamotionhsi.netplus.ch/live/eds/itele/browser-HLS8/itele.m3u8",
+      "number": 18,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:46.609697+00:00",
       "width": 1280,
       "height": 720,
@@ -653,13 +736,16 @@
         "variant_rank": 0,
         "bandwidth": 4899279,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "CNEWS.ch"
     },
     {
       "id": "LCI.fr",
       "name": "LCI",
       "source_id": "0f99c997998d290dfb551388",
       "url": "https://viamotionhsi.netplus.ch/live/eds/lci/browser-HLS8/lci.m3u8",
+      "number": 28,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:51.563402+00:00",
       "width": 1280,
       "height": 720,
@@ -675,13 +761,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "La.Chaine.Info.-.LCI.ch"
     },
     {
       "id": "LCP.fr",
       "name": "LCP",
       "source_id": "6cd09ab290e5c73df8409956",
       "url": "https://viamotionhsi.netplus.ch/live/eds/lcp/browser-HLS8/lcp.m3u8",
+      "number": 15,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:18:56.543966+00:00",
       "width": 1280,
       "height": 720,
@@ -697,13 +786,16 @@
         "variant_rank": 0,
         "bandwidth": 5429279,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "La.Cha\u00eene.parlementaire.ch"
     },
     {
       "id": "EuronewsFrench.fr",
       "name": "Euronews French",
       "source_id": "1f95d41ffa750e32cc417041",
       "url": "https://viamotionhsi.netplus.ch/live/eds/euronews/browser-HLS8/euronews.m3u8",
+      "number": 80,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:20:17.585385+00:00",
       "width": 1280,
       "height": 720,
@@ -719,13 +811,16 @@
         "variant_rank": 0,
         "bandwidth": 4371704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Euronews.F.ch"
     },
     {
       "id": "France24.fr",
       "name": "France 24",
       "source_id": "3f99462c1b079b61ff038ed5",
       "url": "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8",
+      "number": 63,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:53.372485+00:00",
       "width": 1920,
       "height": 1080,
@@ -741,13 +836,16 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "France.24.ch"
     },
     {
       "id": "TV5MondeInfo.fr",
       "name": "TV5MONDE Info",
       "source_id": "6b42c435fbed3a8e6b1d2be7",
       "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8",
+      "number": 81,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:16:07.153599+00:00",
       "width": 1920,
       "height": 1080,
@@ -763,13 +861,16 @@
         "variant_rank": 0,
         "bandwidth": 4714119,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "i24NEWSFrench.il",
       "name": "i24NEWS French",
       "source_id": "44e2e8a0f6417e3fd924673e",
       "url": "https://i24newsfrench-cdn.encoders.immergo.tv/master.m3u8",
+      "number": 67,
+      "audio_status": "documented",
       "checked_at": "2026-12-21T07:21:05.401599+00:00",
       "width": 1920,
       "height": 1080,
@@ -791,13 +892,16 @@
         "variant_rank": 0,
         "bandwidth": 5640800,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "i24.News.Fran\u00e7ais.ch"
     },
     {
       "id": "LemanBleu.ch",
       "name": "L\u00e9man Bleu",
       "source_id": "f143761543372297f59eade1",
       "url": "https://naxoo.vedge.infomaniak.com/livecast/ik:naxoo/manifest.m3u8",
+      "number": 76,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:15:21.800974+00:00",
       "width": 1920,
       "height": 1080,
@@ -813,13 +917,16 @@
         "variant_rank": 0,
         "bandwidth": 2001080,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "L\u00e9man.Bleu.T\u00e9l\u00e9vision.ch"
     },
     {
       "id": "TV8MontBlanc.fr",
       "name": "TV8 Mont-Blanc",
       "source_id": "96643867a2ba87d16a54834f",
       "url": "https://viamotionhsi.netplus.ch/live/eds/tv8montblanc/browser-HLS8/tv8montblanc.m3u8",
+      "number": 75,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:31.828959+00:00",
       "width": 1280,
       "height": 720,
@@ -835,35 +942,41 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TV8.Mont.Blanc.ch"
     },
     {
       "id": "Canal9.ch",
       "name": "Canal 9",
       "source_id": "03e456deb8e36117bd0e8af1",
       "url": "https://livehd.vedge.infomaniak.com/livecast/ik:livehd/playlist.m3u8",
-      "checked_at": "2026-12-20T08:31:23.927835+00:00",
+      "number": 74,
+      "audio_status": "untagged",
+      "checked_at": "2026-12-21T11:00:35.047696+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 125,
+      "frames": 124,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 3371366,
+        "bandwidth": 3372268,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Canal.9.ch"
     },
     {
       "id": "CanalAlphaJura.ch",
       "name": "Canal Alpha Jura",
       "source_id": "e5c9d4c1c2e76a698dfe12f2",
       "url": "https://canalalphaju.vedge.infomaniak.com/livecast/ik:canalalphaju/manifest.m3u8",
+      "number": 78,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:15:25.484551+00:00",
       "width": 1920,
       "height": 1080,
@@ -879,13 +992,16 @@
         "variant_rank": 0,
         "bandwidth": 3001080,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Canal.Alpha.JU.ch"
     },
     {
       "id": "CanalAlphaNeuchatel.ch",
       "name": "Canal Alpha Neuch\u00e2tel",
       "source_id": "6d3289f3f24ee85fdad3743b",
       "url": "https://canalalpha.vedge.infomaniak.com/livecast/ik:canalalpha/playlist.m3u8",
+      "number": 79,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:15:29.139320+00:00",
       "width": 1920,
       "height": 1080,
@@ -901,13 +1017,16 @@
         "variant_rank": 0,
         "bandwidth": 3001080,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Canal.Alpha.NE.ch"
     },
     {
       "id": "LaTele.ch",
       "name": "La T\u00e9l\u00e9",
       "source_id": "84fdc4997144941634086458",
       "url": "https://edge18.vedge.infomaniak.com/livecast/ik:latele2/manifest.m3u8?DVR",
+      "number": 73,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:23:15.929667+00:00",
       "width": 1920,
       "height": 1080,
@@ -923,35 +1042,16 @@
         "variant_rank": 0,
         "bandwidth": 3001080,
         "failed_higher_variants": []
-      }
-    },
-    {
-      "id": "TeleBielingue.ch",
-      "name": "TeleBielingue",
-      "source_id": "7992f8b8df3b3379f9c45703",
-      "url": "https://viamotionhsi.netplus.ch/live/eds/telebielingue/browser-HLS8/telebielingue.m3u8",
-      "checked_at": "2026-12-21T07:19:43.764623+00:00",
-      "width": 1920,
-      "height": 1080,
-      "fps": 50.0,
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_language": "deu",
-      "frames": 250,
-      "language_evidence": null,
-      "decoded_seconds": 5.0,
-      "quality": {
-        "mode": "best",
-        "variant_rank": 0,
-        "bandwidth": 6997559,
-        "failed_higher_variants": []
-      }
+      },
+      "guide_id": "La.T\u00e9l\u00e9.ch"
     },
     {
       "id": "CanalBFr.ch",
       "name": "Canal B fran\u00e7ais",
       "source_id": "c7e7b9dd2d7590a9c43ad9d3",
       "url": "https://viamotionhsi.netplus.ch/live/eds/canalbfr/browser-HLS8/canalbfr.m3u8",
+      "number": 82,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:20:22.960285+00:00",
       "width": 1920,
       "height": 1080,
@@ -967,13 +1067,16 @@
         "variant_rank": 0,
         "bandwidth": 7007559,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "MaxTV.ch",
       "name": "MaxTV / DieuTV",
       "source_id": "9fb7eb381dabdd17f4fcad3b",
       "url": "https://viamotionhsi.netplus.ch/live/eds/maxtv/browser-HLS8/maxtv.m3u8",
+      "number": 83,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:53.598498+00:00",
       "width": 1280,
       "height": 720,
@@ -989,13 +1092,16 @@
         "variant_rank": 0,
         "bandwidth": 4371704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Max.TV.ch"
     },
     {
       "id": "NRTV.ch",
       "name": "NRTV",
       "source_id": "4f1371a306e073603df05733",
       "url": "https://viamotionhsi.netplus.ch/live/eds/nrtv/browser-HLS8/nrtv.m3u8",
+      "number": 84,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:48.729022+00:00",
       "width": 1280,
       "height": 720,
@@ -1011,13 +1117,16 @@
         "variant_rank": 0,
         "bandwidth": 4371704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "NRTV.ch"
     },
     {
       "id": "ValTV.ch",
       "name": "Val TV",
       "source_id": "3d129dc707b4cd77f1e22300",
       "url": "https://viamotionhsi.netplus.ch/live/eds/valtv/browser-HLS8/valtv.m3u8",
+      "number": 85,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:10.600322+00:00",
       "width": 1280,
       "height": 720,
@@ -1033,13 +1142,16 @@
         "variant_rank": 0,
         "bandwidth": 4371704,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "Carac1.ch",
       "name": "Carac 1",
       "source_id": "753d7d71761e992c952b47db",
       "url": "https://rougetv.vedge.infomaniak.com/livecast/ik:rougetv/manifest.m3u8",
+      "number": 86,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:33.312868+00:00",
       "width": 1920,
       "height": 1080,
@@ -1055,13 +1167,16 @@
         "variant_rank": 0,
         "bandwidth": 3000000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "CARAC.1.ch"
     },
     {
       "id": "Carac2.ch",
       "name": "Carac 2",
       "source_id": "dd19350797cf5f9f4f113003",
       "url": "https://onefmmd.vedge.infomaniak.com/livecast/ik:onefmmd/playlist.m3u8",
+      "number": 87,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:42.614302+00:00",
       "width": 1920,
       "height": 1080,
@@ -1077,13 +1192,16 @@
         "variant_rank": 0,
         "bandwidth": 3000720,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "CARAC.2.ch"
     },
     {
       "id": "Carac3.ch",
       "name": "Carac 3",
       "source_id": "f1f9c692ec579c0728b3d192",
       "url": "https://lfmmd.vedge.infomaniak.com/livecast/ik:lfmmd/manifest.m3u8",
+      "number": 88,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:46.352871+00:00",
       "width": 1920,
       "height": 1080,
@@ -1099,13 +1217,16 @@
         "variant_rank": 0,
         "bandwidth": 3000000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "CARAC.3.ch"
     },
     {
       "id": "Carac4.ch",
       "name": "Carac 4",
       "source_id": "43b1c6c2811d7375324e78be",
       "url": "https://edge17.vedge.infomaniak.com/livecast/ik:compack_media_1/playlist.m3u8",
+      "number": 89,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:16:46.621089+00:00",
       "width": 1920,
       "height": 1080,
@@ -1121,13 +1242,16 @@
         "variant_rank": 0,
         "bandwidth": 3000000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "CARAC.4.ch"
     },
     {
       "id": "Carac5.ch",
       "name": "Carac 5",
       "source_id": "d9f267888e3f3fe8b34eeb93",
       "url": "https://carac5.vedge.infomaniak.com/livecast/ik:carac5/manifest.m3u8",
+      "number": 90,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:36.907498+00:00",
       "width": 1920,
       "height": 1080,
@@ -1143,13 +1267,16 @@
         "variant_rank": 0,
         "bandwidth": 3001080,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "CARAC.5.ch"
     },
     {
       "id": "RhoneTV.ch",
       "name": "Rh\u00f4ne TV",
       "source_id": "c80f48bc314b4b8cdba7b6b5",
       "url": "https://rhonetv.vedge.infomaniak.com/livecast/ik%3Arhonetv/manifest.m3u8",
+      "number": 91,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:16:50.308805+00:00",
       "width": 1920,
       "height": 1080,
@@ -1165,13 +1292,16 @@
         "variant_rank": 0,
         "bandwidth": 3001080,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Rh\u00f4ne.TV.ch"
     },
     {
       "id": "TVM3.ch",
       "name": "TVM3",
       "source_id": "88ede18d59093729cc740dfc",
       "url": "https://tvm3.vedge.infomaniak.com/livecast/ik:tvm3/manifest.m3u8",
+      "number": 92,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:16:29.401749+00:00",
       "width": 1920,
       "height": 1080,
@@ -1187,13 +1317,16 @@
         "variant_rank": 0,
         "bandwidth": 3267385,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "TVM3.ch"
     },
     {
       "id": "BlueZoomF.ch",
       "name": "Blue Zoom F",
       "source_id": "ebaf7ca5260efb589d0b81a9",
       "url": "https://viamotionhsi.netplus.ch/live/eds/bluezoomfr/browser-HLS8/bluezoomfr.m3u8",
+      "number": 93,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:20:00.610446+00:00",
       "width": 1280,
       "height": 720,
@@ -1209,13 +1342,16 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "blue.Zoom.F.ch"
     },
     {
       "id": "LEquipe.fr",
       "name": "L'\u00c9quipe",
       "source_id": "af9851922f007fd8fd17c2d3",
       "url": "https://viamotionhsi.netplus.ch/live/eds/lequipe21/browser-HLS8/lequipe21.m3u8",
+      "number": 23,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:08.452443+00:00",
       "width": 1280,
       "height": 720,
@@ -1231,13 +1367,16 @@
         "variant_rank": 0,
         "bandwidth": 4899279,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "L'Equipe.ch"
     },
     {
       "id": "Gulli.fr",
       "name": "Gulli",
       "source_id": "2d58d9a2ca982dde2df9ca30",
       "url": "https://viamotionhsi.netplus.ch/live/eds/gulli/browser-HLS8/gulli.m3u8",
+      "number": 20,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:19:14.431117+00:00",
       "width": 1280,
       "height": 720,
@@ -1253,13 +1392,41 @@
         "variant_rank": 0,
         "bandwidth": 4581280,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": "Gulli.ch"
+    },
+    {
+      "id": "AfrikInfoTV.gn",
+      "name": "Afrik Info TV",
+      "source_id": "8d9a0f6a716ec1efb1f1eae9",
+      "url": "https://kali.vdopanel.com:3119/hybrid/play.m3u8",
+      "number": 94,
+      "audio_status": "untagged",
+      "checked_at": "2026-12-21T11:00:38.147698+00:00",
+      "width": 854,
+      "height": 480,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 123,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 0,
+        "failed_higher_variants": []
+      },
+      "guide_id": null
     },
     {
       "id": "AmaniTV.sn",
       "name": "Amani TV",
       "source_id": "4bb8ca206a06f8c00aa22eff",
       "url": "https://play.video.primcast.com/aoblive/amanitv/playlist.m3u8",
+      "number": 95,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:23:24.945988+00:00",
       "width": 1280,
       "height": 720,
@@ -1275,13 +1442,16 @@
         "variant_rank": 0,
         "bandwidth": 1683916,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "BenieTV.ci",
       "name": "Benie TV",
       "source_id": "86fc50f6484d264685ca7654",
       "url": "https://tv.voozmedia.fun/benietv/index.m3u8",
+      "number": 96,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:45.543566+00:00",
       "width": 1280,
       "height": 720,
@@ -1297,13 +1467,16 @@
         "variant_rank": 0,
         "bandwidth": 2650000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "BFMTechCo.fr",
       "name": "BFM Tech & Co",
       "source_id": "abc95b6524f911e651f29311",
       "url": "https://live-cdn-technco-euw1.bfmb.bct.nextradiotv.com/master.m3u8",
+      "number": 97,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:50.135990+00:00",
       "width": 960,
       "height": 540,
@@ -1319,13 +1492,16 @@
         "variant_rank": 0,
         "bandwidth": 1700000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "CanalLocalGrosblie.fr",
       "name": "Canal Local Grosblie",
       "source_id": "dc1baae49398c67bc8ddd37a",
       "url": "https://live.creacast.com/canallocalgrosblie-ch1/smil:canallocalgrosblie-ch1.smil/playlist.m3u8",
+      "number": 98,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:07.069148+00:00",
       "width": 1920,
       "height": 1080,
@@ -1341,13 +1517,16 @@
         "variant_rank": 0,
         "bandwidth": 4128000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "CaviTV.gn",
       "name": "Cavi TV",
       "source_id": "8554197964063493ca51bdf5",
       "url": "https://broadlio.com/hls/tv/cavi-tv.m3u8",
+      "number": 99,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:21.975498+00:00",
       "width": 1280,
       "height": 720,
@@ -1363,13 +1542,16 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "ChampionTV.ci",
       "name": "Champion TV",
       "source_id": "8c4d092c4ae7a994f48d51e2",
       "url": "https://www.playtv4kos.site/live/championtv/index.m3u8",
+      "number": 100,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:23:32.426022+00:00",
       "width": 1280,
       "height": 720,
@@ -1385,13 +1567,16 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "ChandelTV.tg",
       "name": "Chandel TV",
       "source_id": "a8e01a91c7eaeb1c34706577",
       "url": "https://kali.vdopanel.com:3660/live/vj6jlam1rlive.m3u8",
+      "number": 101,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:23:47.483186+00:00",
       "width": 1280,
       "height": 720,
@@ -1407,13 +1592,16 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "ChosenTVFrench.ng",
       "name": "Chosen TV French",
       "source_id": "a13b98aa832198dce7e1c72d",
       "url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_024/Stream/playlist.m3u8",
+      "number": 102,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:30.437854+00:00",
       "width": 854,
       "height": 480,
@@ -1429,13 +1617,16 @@
         "variant_rank": 0,
         "bandwidth": 371705,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "CPACFrench.ca",
       "name": "CPAC (fran\u00e7ais / anglais)",
       "source_id": "3a0503425819093595d8c89b",
       "url": "https://cpac-ca-live.cdn.vustreams.com/groupa/live/f9809cea-1e07-47cd-a94d-2ddd3e1351db/live.isml/.m3u8",
+      "number": 103,
+      "audio_status": "confirmed",
       "checked_at": "2026-12-21T07:21:13.701577+00:00",
       "width": 1920,
       "height": 1080,
@@ -1451,13 +1642,16 @@
         "variant_rank": 0,
         "bandwidth": 5821000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "CTVAfrique.cm",
       "name": "CTV Afrique",
       "source_id": "258bbd016ac8f2f2b5ac1f89",
       "url": "https://stream.it-innov.com/ctv/index.m3u8",
+      "number": 104,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:23:19.869736+00:00",
       "width": 854,
       "height": 480,
@@ -1473,13 +1667,16 @@
         "variant_rank": 0,
         "bandwidth": 390000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "DigitalChannel.bj",
       "name": "Digital Channel",
       "source_id": "a1a3b941244a71d7426bb2da",
       "url": "https://stream.digitalchannel.bj/live/ds_64de185c18c9d786a760f01e0e592348.m3u8",
+      "number": 105,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:34.738437+00:00",
       "width": 1280,
       "height": 720,
@@ -1495,13 +1692,16 @@
         "variant_rank": 0,
         "bandwidth": 1,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "FilinfoTV.bf",
       "name": "Filinfo TV",
       "source_id": "58fe22ee7dac9f96c8676c0d",
       "url": "https://d3t1ss6x7vm1uz.cloudfront.net/hls/master.m3u8",
+      "number": 106,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:52.188283+00:00",
       "width": 1280,
       "height": 720,
@@ -1517,13 +1717,16 @@
         "variant_rank": 0,
         "bandwidth": 2050400,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "GMDTV.gn",
       "name": "GMD TV",
       "source_id": "2a5f362fb25dc5a00fccd66b",
       "url": "https://srv1964792.hstgr.cloud/tv/index.m3u8",
+      "number": 107,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:38.462796+00:00",
       "width": 1280,
       "height": 720,
@@ -1539,13 +1742,16 @@
         "variant_rank": 0,
         "bandwidth": 2596000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "Gong.fr",
       "name": "Gong",
       "source_id": "d0a85785339f3a5fbec65a80",
       "url": "https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8",
+      "number": 108,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:17.633603+00:00",
       "width": 1920,
       "height": 1080,
@@ -1561,13 +1767,16 @@
         "variant_rank": 0,
         "bandwidth": 4650800,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "GongMax.fr",
       "name": "Gong Max",
       "source_id": "b63caeed6c10652ce5ded4b5",
       "url": "https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8",
+      "number": 109,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:10.831012+00:00",
       "width": 1920,
       "height": 1080,
@@ -1583,13 +1792,16 @@
         "variant_rank": 0,
         "bandwidth": 4650800,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "HANDICAPTV.fr",
       "name": "HANDICAP TV",
       "source_id": "774ea5d319fd5d10212bf4ab",
       "url": "https://srv.webtvmanager.fr:3697/stream/play.m3u8",
+      "number": 110,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:32.458058+00:00",
       "width": 1920,
       "height": 1080,
@@ -1605,13 +1817,16 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "LintelligentTV.fr",
       "name": "L'intelligent TV",
       "source_id": "20696ebeb5e8788bcbb33e6b",
       "url": "https://video1.getstreamhosting.com:1936/8074/8074/playlist.m3u8",
+      "number": 111,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:18.913498+00:00",
       "width": 1280,
       "height": 720,
@@ -1627,13 +1842,16 @@
         "variant_rank": 0,
         "bandwidth": 1777579,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "LeNouveauManagerTV.bj",
       "name": "Le Nouveau Manager TV",
       "source_id": "028a3e37bd674614be6a821b",
       "url": "https://lnmlive.com/live/lnmtv.m3u8",
+      "number": 112,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:24:57.044562+00:00",
       "width": 1280,
       "height": 720,
@@ -1649,13 +1867,16 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "LougaTV.sn",
       "name": "Louga TV",
       "source_id": "c715f8f42cd3d16ad486da5f",
       "url": "https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8",
+      "number": 113,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:25:02.196740+00:00",
       "width": 854,
       "height": 480,
@@ -1671,13 +1892,16 @@
         "variant_rank": 0,
         "bandwidth": 698006,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "ManaEgliseOnline.pt",
       "name": "Mana Eglise Online",
       "source_id": "4ad8c23f970afe36cb5d467d",
       "url": "https://w2.manasat.com:443/eglise-online/smil:eglise-online.smil/playlist.m3u8",
+      "number": 114,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:00.720897+00:00",
       "width": 1920,
       "height": 1080,
@@ -1693,13 +1917,16 @@
         "variant_rank": 0,
         "bandwidth": 30048000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "Matele.be",
       "name": "Matele",
       "source_id": "3863bd957b88d31994849e3f",
       "url": "https://live.matele.be/hls/live.m3u8",
+      "number": 115,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:55.370840+00:00",
       "width": 1920,
       "height": 1080,
@@ -1715,13 +1942,16 @@
         "variant_rank": 0,
         "bandwidth": 1384251,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "MonacoInfo.mc",
       "name": "Monaco Info",
       "source_id": "80ae168269e8dd02ea264455",
       "url": "https://webtv.monacoinfo.com/live/master.m3u8",
+      "number": 116,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:01.219783+00:00",
       "width": 1920,
       "height": 1080,
@@ -1737,13 +1967,16 @@
         "variant_rank": 0,
         "bandwidth": 4600000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "Novocomedy.fr",
       "name": "Novocomedy",
       "source_id": "d203be7ad68877c3e17caf42",
       "url": "https://livecdn.premiumfree.tv/afxpstr/NovoPranks/index.m3u8",
+      "number": 117,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:48.661220+00:00",
       "width": 1920,
       "height": 1080,
@@ -1759,13 +1992,16 @@
         "variant_rank": 0,
         "bandwidth": 4310000,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "PressTVFrench.ir",
       "name": "Press TV French",
       "source_id": "15d9a95a92c4212f687faece",
       "url": "https://live4.presstv.ir/live/mp4:presstvfr/playlist.m3u8",
+      "number": 118,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:23:38.270955+00:00",
       "width": 1920,
       "height": 1080,
@@ -1781,13 +2017,16 @@
         "variant_rank": 0,
         "bandwidth": 1205149,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "RadioTeleEvangileSansLimite.ca",
       "name": "Radio Tele Evangile Sans Limite",
       "source_id": "90751c03772fe7ea13da74fd",
       "url": "https://5790d294af2dc.streamlock.net/8124/8124/chunklist.m3u8",
+      "number": 119,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:27.557649+00:00",
       "width": 1920,
       "height": 1080,
@@ -1803,13 +2042,16 @@
         "variant_rank": 0,
         "bandwidth": 4647360,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "RUMBATV.cd",
       "name": "RUMBA TV",
       "source_id": "709756ecedd4857d1da93646",
       "url": "https://fms.beandfirst.com/bazikk/a3b34c0871dc2fd51eec5559b68f709d.sdp/playlist.m3u8",
+      "number": 120,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:44.354502+00:00",
       "width": 1280,
       "height": 720,
@@ -1825,13 +2067,16 @@
         "variant_rank": 0,
         "bandwidth": 2962992,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "TebeoTV.fr",
       "name": "Tebeo TV",
       "source_id": "bce1dca0b5cee2acdb90123b",
       "url": "https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8",
+      "number": 121,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:39.757324+00:00",
       "width": 1920,
       "height": 1080,
@@ -1847,13 +2092,16 @@
         "variant_rank": 0,
         "bandwidth": 3658402,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "TeleZoukla.mq",
       "name": "Tele Zoukla",
       "source_id": "1f5d98fd29902380041539e4",
       "url": "https://vdo.pro-fhi.net/p/3228/stream/play.m3u8",
+      "number": 122,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:22:03.628726+00:00",
       "width": 1280,
       "height": 720,
@@ -1869,13 +2117,16 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "TVDecouverte.ch",
       "name": "TV Decouverte",
       "source_id": "361308eea549b8266555d858",
       "url": "https://tvdecouverte.vedge.infomaniak.com/livecast/ik:tvdecouverte/manifest.m3u8",
+      "number": 123,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:21:36.062893+00:00",
       "width": 1920,
       "height": 1080,
@@ -1891,13 +2142,16 @@
         "variant_rank": 0,
         "bandwidth": 3001080,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "TVFamille.mq",
       "name": "TV Famille",
       "source_id": "a67cf44953dba782fb31a4ef",
       "url": "https://streamer1.streamhost.org/salive/GMItvfh/playlist.m3u8",
+      "number": 124,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:23:44.269359+00:00",
       "width": 1280,
       "height": 720,
@@ -1913,13 +2167,16 @@
         "variant_rank": 0,
         "bandwidth": 2167013,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     },
     {
       "id": "ZitataTV.mq",
       "name": "Zitata TV",
       "source_id": "b662337c55347ec8d7a94bae",
       "url": "https://live.zitata.tv/direct-hls/playlist.m3u8",
+      "number": 125,
+      "audio_status": "untagged",
       "checked_at": "2026-12-21T07:20:29.659294+00:00",
       "width": 1920,
       "height": 1080,
@@ -1935,21 +2192,29 @@
         "variant_rank": 0,
         "bandwidth": 0,
         "failed_higher_variants": []
-      }
+      },
+      "guide_id": null
     }
   ],
   "changes": {
-    "added": [],
-    "removed": [],
-    "source_changed": []
+    "added": [
+      "AfrikInfoTV.gn"
+    ],
+    "removed": [
+      "TeleBielingue.ch"
+    ],
+    "source_changed": [],
+    "lower": [],
+    "higher": []
   },
   "reference": {
     "url": "https://github.com/iptv-ch/iptv-ch.github.io/blob/master/tvopenchfr.m3u",
     "sha256": "278d8b9cf76cddca7951384e43473954174539d7a3d6f04160d0e387ec3eca43",
     "reference_entries": 57,
-    "covered_entries": 50,
-    "missing_entries": 7,
+    "covered_entries": 49,
+    "missing_entries": 8,
     "additional_channels": [
+      "AfrikInfoTV.gn",
       "AmaniTV.sn",
       "BFMBusiness.fr",
       "BFMTechCo.fr",
@@ -2885,7 +3150,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-21T07:25:15.457648+00:00"
+            "checked_at": "2026-12-21T11:00:49.786049+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -2971,7 +3236,7 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-20T08:31:23.927835+00:00",
+        "published_checked_at": "2026-12-21T11:00:35.047696+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
@@ -2983,7 +3248,7 @@
           {
             "id": "03e456deb8e36117bd0e8af1",
             "status": "playable",
-            "checked_at": "2026-12-20T08:31:23.927835+00:00"
+            "checked_at": "2026-12-21T11:00:35.047696+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3075,12 +3340,12 @@
         "channel_id": "TeleBielingue.ch",
         "malformed_reference_row": false,
         "declared_quality": "HD",
-        "present": true,
-        "published_width": 1920,
-        "published_height": 1080,
-        "published_fps": 50.0,
-        "published_checked_at": "2026-12-21T07:19:43.764623+00:00",
-        "meets_declared_height_floor": true,
+        "present": false,
+        "published_width": null,
+        "published_height": null,
+        "published_fps": null,
+        "published_checked_at": null,
+        "meets_declared_height_floor": null,
         "reference_decode": null,
         "internet_checks": [
           {
