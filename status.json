@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T07:30:31.070868+00:00",
+  "generated_at": "2026-12-21T07:55:19.356849+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 86,
@@ -44,7 +44,7 @@
       "name": "RTS 1",
       "source_id": "4d9eb61bd00f4d3f44838397",
       "url": "https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8",
-      "checked_at": "2026-12-21T07:16:55.321000+00:00",
+      "checked_at": "2026-12-21T07:53:46.077654+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
@@ -1939,15 +1939,9 @@
     }
   ],
   "changes": {
-    "added": [
-      "LeNouveauManagerTV.bj"
-    ],
-    "removed": [
-      "AfrikInfoTV.gn"
-    ],
-    "source_changed": [
-      "Canal9.ch"
-    ]
+    "added": [],
+    "removed": [],
+    "source_changed": []
   },
   "reference": {
     "url": "https://github.com/iptv-ch/iptv-ch.github.io/blob/master/tvopenchfr.m3u",
@@ -2010,14 +2004,19 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-21T07:16:55.321000+00:00",
+        "published_checked_at": "2026-12-21T07:53:46.077654+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
+            "id": "9a2acd95ff80201d6c765ef0",
+            "status": "network_error",
+            "checked_at": "2026-12-21T07:54:35.350971+00:00"
+          },
+          {
             "id": "4d9eb61bd00f4d3f44838397",
             "status": "playable",
-            "checked_at": "2026-12-21T07:16:55.321000+00:00"
+            "checked_at": "2026-12-21T07:53:46.077654+00:00"
           },
           {
             "id": "218289ee890e1d06fcf16b5e",
