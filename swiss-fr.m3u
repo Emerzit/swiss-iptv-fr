@@ -1,5 +1,5 @@
 #EXTM3U url-tvg="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz" x-tvg-url="https://epgshare01.online/epgshare01/epg_ripper_CH1.xml.gz"
-# Generated 2026-12-24T11:15:03.061413+00:00; audience=public; sample playback only
+# Generated 2026-12-25T11:17:57.082806+00:00; audience=public; sample playback only
 #EXTINF:-1 tvg-id="RTS.1.ch" tvg-name="RTS 1" tvg-logo="https://i.imgur.com/OP5lHv9.png" group-title="general" tvg-language="fra" tvg-country="CH" tvg-chno="1",RTS 1
 https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8
 #EXTINF:-1 tvg-id="RTS.2.ch" tvg-name="RTS 2" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/RTS_2_logo_2019.svg/960px-RTS_2_logo_2019.svg.png" group-title="general" tvg-language="fra" tvg-country="CH" tvg-chno="2",RTS 2
@@ -144,29 +144,27 @@ https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8
 https://srv.webtvmanager.fr:3697/stream/play.m3u8
 #EXTINF:-1 tvg-id="LintelligentTV.fr" tvg-name="L'intelligent TV" tvg-logo="https://i.imgur.com/BPStxYQ.png" group-title="general" tvg-language="fra" tvg-country="FR" tvg-chno="111",L'intelligent TV
 https://video1.getstreamhosting.com:1936/8074/8074/playlist.m3u8
-#EXTINF:-1 tvg-id="LeNouveauManagerTV.bj@SD" tvg-name="Le Nouveau Manager TV" tvg-logo="https://i.imgur.com/pEoOtEf.jpeg" group-title="business" tvg-language="fra" tvg-country="BJ" tvg-chno="112",Le Nouveau Manager TV
-https://lnmlive.com/live/lnmtv.m3u8
-#EXTINF:-1 tvg-id="LougaTV.sn@SD" tvg-name="Louga TV" tvg-logo="https://i.ibb.co/xXZ5kFy/unnamed.jpg" group-title="general" tvg-language="fra" tvg-country="SN" tvg-chno="113",Louga TV
+#EXTINF:-1 tvg-id="LougaTV.sn@SD" tvg-name="Louga TV" tvg-logo="https://i.ibb.co/xXZ5kFy/unnamed.jpg" group-title="general" tvg-language="fra" tvg-country="SN" tvg-chno="112",Louga TV
 https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8
-#EXTINF:-1 tvg-id="ManaEgliseOnline.pt" tvg-name="Mana Eglise Online" tvg-logo="https://i.imgur.com/xQYly8O.png" group-title="religious" tvg-language="fra" tvg-country="PT" tvg-chno="114",Mana Eglise Online
+#EXTINF:-1 tvg-id="ManaEgliseOnline.pt" tvg-name="Mana Eglise Online" tvg-logo="https://i.imgur.com/xQYly8O.png" group-title="religious" tvg-language="fra" tvg-country="PT" tvg-chno="113",Mana Eglise Online
 https://w2.manasat.com:443/eglise-online/smil:eglise-online.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="Matele.be@SD" tvg-name="Matele" tvg-logo="https://i.imgur.com/rw72POr.png" group-title="general" tvg-language="fra" tvg-country="BE" tvg-chno="115",Matele
+#EXTINF:-1 tvg-id="Matele.be@SD" tvg-name="Matele" tvg-logo="https://i.imgur.com/rw72POr.png" group-title="general" tvg-language="fra" tvg-country="BE" tvg-chno="114",Matele
 https://live.matele.be/hls/live.m3u8
-#EXTINF:-1 tvg-id="MonacoInfo.mc" tvg-name="Monaco Info" tvg-logo="https://i.imgur.com/dIrKYH7.png" group-title="news" tvg-language="fra" tvg-country="MC" tvg-chno="116",Monaco Info
+#EXTINF:-1 tvg-id="MonacoInfo.mc" tvg-name="Monaco Info" tvg-logo="https://i.imgur.com/dIrKYH7.png" group-title="news" tvg-language="fra" tvg-country="MC" tvg-chno="115",Monaco Info
 https://webtv.monacoinfo.com/live/master.m3u8
-#EXTINF:-1 tvg-id="Novocomedy.fr" tvg-name="Novocomedy" tvg-logo="https://novocomedy.com/wp-content/uploads/LogoNovocomedy.png" group-title="comedy" tvg-language="fra" tvg-country="FR" tvg-chno="117",Novocomedy
+#EXTINF:-1 tvg-id="Novocomedy.fr" tvg-name="Novocomedy" tvg-logo="https://novocomedy.com/wp-content/uploads/LogoNovocomedy.png" group-title="comedy" tvg-language="fra" tvg-country="FR" tvg-chno="116",Novocomedy
 https://livecdn.premiumfree.tv/afxpstr/NovoPranks/index.m3u8
-#EXTINF:-1 tvg-id="PressTVFrench.ir" tvg-name="Press TV French" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Press_TV_logo.svg/960px-Press_TV_logo.svg.png" group-title="news" tvg-language="fra" tvg-country="IR" tvg-chno="118",Press TV French
+#EXTINF:-1 tvg-id="PressTVFrench.ir" tvg-name="Press TV French" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Press_TV_logo.svg/960px-Press_TV_logo.svg.png" group-title="news" tvg-language="fra" tvg-country="IR" tvg-chno="117",Press TV French
 https://live4.presstv.ir/live/mp4:presstvfr/playlist.m3u8
-#EXTINF:-1 tvg-id="RUMBATV.cd" tvg-name="RUMBA TV" tvg-logo="https://i.imgur.com/SiBDqi3.png" group-title="music" tvg-language="fra" tvg-country="CD" tvg-chno="119",RUMBA TV
+#EXTINF:-1 tvg-id="RUMBATV.cd" tvg-name="RUMBA TV" tvg-logo="https://i.imgur.com/SiBDqi3.png" group-title="music" tvg-language="fra" tvg-country="CD" tvg-chno="118",RUMBA TV
 https://fms.beandfirst.com/bazikk/a3b34c0871dc2fd51eec5559b68f709d.sdp/playlist.m3u8
-#EXTINF:-1 tvg-id="TebeoTV.fr@SD" tvg-name="Tebeo TV" tvg-logo="https://i.imgur.com/WdZWBEd.png" group-title="general" tvg-language="fra" tvg-country="FR" tvg-chno="120",Tebeo TV
+#EXTINF:-1 tvg-id="TebeoTV.fr@SD" tvg-name="Tebeo TV" tvg-logo="https://i.imgur.com/WdZWBEd.png" group-title="general" tvg-language="fra" tvg-country="FR" tvg-chno="119",Tebeo TV
 https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8
-#EXTINF:-1 tvg-id="TeleZoukla.mq" tvg-name="Tele Zoukla" tvg-logo="https://i.imgur.com/lWYKgPC.png" group-title="music" tvg-language="fra" tvg-country="MQ" tvg-chno="121",Tele Zoukla
+#EXTINF:-1 tvg-id="TeleZoukla.mq" tvg-name="Tele Zoukla" tvg-logo="https://i.imgur.com/lWYKgPC.png" group-title="music" tvg-language="fra" tvg-country="MQ" tvg-chno="120",Tele Zoukla
 https://vdo.pro-fhi.net/p/3228/stream/play.m3u8
-#EXTINF:-1 tvg-id="tvdecouverte.ch" tvg-name="TV Decouverte" tvg-logo="https://i.imgur.com/RuOUbwc.png" group-title="culture" tvg-language="fra" tvg-country="CH" tvg-chno="122",TV Decouverte
+#EXTINF:-1 tvg-id="tvdecouverte.ch" tvg-name="TV Decouverte" tvg-logo="https://i.imgur.com/RuOUbwc.png" group-title="culture" tvg-language="fra" tvg-country="CH" tvg-chno="121",TV Decouverte
 https://tvdecouverte.vedge.infomaniak.com/livecast/ik:tvdecouverte/manifest.m3u8
-#EXTINF:-1 tvg-id="TVFamille.mq@SD" tvg-name="TV Famille" tvg-logo="https://i.imgur.com/Kbfihk5.png" group-title="family,religious" tvg-language="fra" tvg-country="MQ" tvg-chno="123",TV Famille
+#EXTINF:-1 tvg-id="TVFamille.mq@SD" tvg-name="TV Famille" tvg-logo="https://i.imgur.com/Kbfihk5.png" group-title="family,religious" tvg-language="fra" tvg-country="MQ" tvg-chno="122",TV Famille
 https://streamer1.streamhost.org/salive/GMItvfh/playlist.m3u8
-#EXTINF:-1 tvg-id="ZitataTV.mq@SD" tvg-name="Zitata TV" tvg-logo="https://i.imgur.com/KJmefse.png" group-title="general" tvg-language="fra" tvg-country="MQ" tvg-chno="124",Zitata TV
+#EXTINF:-1 tvg-id="ZitataTV.mq@SD" tvg-name="Zitata TV" tvg-logo="https://i.imgur.com/KJmefse.png" group-title="general" tvg-language="fra" tvg-country="MQ" tvg-chno="123",Zitata TV
 https://live.zitata.tv/direct-hls/playlist.m3u8
