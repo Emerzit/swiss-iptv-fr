@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:17:57.243963+00:00",
+  "generated_at": "2026-12-26T12:32:38.863991+00:00",
   "audience": "public",
   "playlists": {
     "swiss-fr": 84,
@@ -9,10 +9,11 @@
     "swiss-fr-news": 16
   },
   "exclusions": {
-    "rights_pending": 1032,
+    "rights_pending": 1036,
     "no_swiss_playback": 8,
-    "check_expired": 48,
+    "check_expired": 47,
     "unconfirmed_french_audio": 2,
+    "non_french_audio": 1,
     "account_required": 2,
     "identity_unresolved": 1
   },
@@ -46,7 +47,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/rts1hd/browser-HLS8/rts1hd.m3u8",
       "number": 1,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:10:38.007448+00:00",
+      "checked_at": "2026-12-26T12:26:14.759700+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
@@ -71,7 +72,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/rts2hd/browser-HLS8/rts2hd.m3u8",
       "number": 2,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:03.626257+00:00",
+      "checked_at": "2026-12-26T12:17:56.068380+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
@@ -96,7 +97,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/tf1hd/browser-HLS8/tf1hd.m3u8",
       "number": 3,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:08.728571+00:00",
+      "checked_at": "2026-12-26T12:18:03.106625+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -121,7 +122,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/france2hd/browser-HLS8/france2hd.m3u8",
       "number": 4,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:13.710187+00:00",
+      "checked_at": "2026-12-26T12:18:08.109044+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -146,7 +147,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/france3hd/browser-HLS8/france3hd.m3u8",
       "number": 5,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:19.746220+00:00",
+      "checked_at": "2026-12-26T12:18:13.083547+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -171,7 +172,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/france4hd/browser-HLS8/france4hd.m3u8",
       "number": 6,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:24.689848+00:00",
+      "checked_at": "2026-12-26T12:18:19.916289+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -196,7 +197,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/france5hd/browser-HLS8/france5hd.m3u8",
       "number": 7,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:29.734660+00:00",
+      "checked_at": "2026-12-26T12:18:24.915542+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -221,7 +222,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/m6hd/browser-HLS8/m6hd.m3u8",
       "number": 8,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:35.760893+00:00",
+      "checked_at": "2026-12-26T12:18:31.901891+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -246,7 +247,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/artehd/browser-HLS8/artehd.m3u8",
       "number": 9,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:40.788184+00:00",
+      "checked_at": "2026-12-26T12:18:36.894864+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -271,7 +272,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/w9/browser-HLS8/w9.m3u8",
       "number": 11,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:45.748596+00:00",
+      "checked_at": "2026-12-26T12:18:41.718590+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -296,7 +297,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/tmc/browser-HLS8/tmc.m3u8",
       "number": 12,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:51.823054+00:00",
+      "checked_at": "2026-12-26T12:18:48.754041+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -321,7 +322,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/nt1/browser-HLS8/nt1.m3u8",
       "number": 13,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:02:56.896722+00:00",
+      "checked_at": "2026-12-26T12:18:53.692698+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -346,7 +347,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/6ter/browser-HLS8/6ter.m3u8",
       "number": 21,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:02.849792+00:00",
+      "checked_at": "2026-12-26T12:18:58.631357+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -371,7 +372,7 @@
       "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(fbs)/variant.m3u8",
       "number": 30,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:01:32.350886+00:00",
+      "checked_at": "2026-12-26T12:17:19.311067+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -396,7 +397,7 @@
       "url": "https://livekto.akamaized.net/hls/live/20000018/ktotv/master.m3u8",
       "number": 32,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:01:49.248776+00:00",
+      "checked_at": "2026-12-26T12:17:41.786498+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
@@ -421,7 +422,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/monacotv/browser-HLS8/monacotv.m3u8",
       "number": 33,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:28.744138+00:00",
+      "checked_at": "2026-12-26T12:20:28.642192+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -446,7 +447,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/t18/browser-HLS8/t18.m3u8",
       "number": 34,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:13.286024+00:00",
+      "checked_at": "2026-12-26T12:20:13.143291+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -471,7 +472,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/novo19/browser-HLS8/novo19.m3u8",
       "number": 35,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:18.310051+00:00",
+      "checked_at": "2026-12-26T12:20:18.194454+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -496,7 +497,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/hd1/browser-HLS8/hd1.m3u8",
       "number": 36,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:07.919697+00:00",
+      "checked_at": "2026-12-26T12:19:05.562496+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -521,7 +522,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/cherie25/browser-HLS8/cherie25.m3u8",
       "number": 27,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:13.034368+00:00",
+      "checked_at": "2026-12-26T12:19:10.509032+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -546,7 +547,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/ab3/browser-HLS8/ab3.m3u8",
       "number": 37,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:54.844422+00:00",
+      "checked_at": "2026-12-26T12:20:59.611562+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -571,7 +572,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/rmcdecouverte/browser-HLS8/rmcdecouverte.m3u8",
       "number": 38,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:19.008409+00:00",
+      "checked_at": "2026-12-26T12:19:17.369132+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -596,7 +597,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/numero23/browser-HLS8/numero23.m3u8",
       "number": 39,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:24.199968+00:00",
+      "checked_at": "2026-12-26T12:19:22.300953+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -621,7 +622,7 @@
       "url": "https://rtsinfo-d.akamaized.net/out/v1/lsvs/rts-info/cmaf/hls-master.m3u8?dw=7201",
       "number": 40,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:01:01.840590+00:00",
+      "checked_at": "2026-12-26T12:16:53.874730+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -646,7 +647,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/franceinfo/browser-HLS8/franceinfo.m3u8",
       "number": 16,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:29.258223+00:00",
+      "checked_at": "2026-12-26T12:19:27.302838+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -671,7 +672,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/bfmtv/browser-HLS8/bfmtv.m3u8",
       "number": 17,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:35.309038+00:00",
+      "checked_at": "2026-12-26T12:19:34.316588+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -696,7 +697,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/bfmbusiness/browser-HLS8/bfmbusiness.m3u8",
       "number": 41,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:58.312320+00:00",
+      "checked_at": "2026-12-26T12:19:56.287324+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -721,7 +722,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/itele/browser-HLS8/itele.m3u8",
       "number": 18,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:42.151430+00:00",
+      "checked_at": "2026-12-26T12:19:39.290873+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -746,7 +747,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/lci/browser-HLS8/lci.m3u8",
       "number": 28,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:48.184425+00:00",
+      "checked_at": "2026-12-26T12:19:44.233814+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -771,7 +772,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/lcp/browser-HLS8/lcp.m3u8",
       "number": 15,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:03:53.267200+00:00",
+      "checked_at": "2026-12-26T12:19:51.251037+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -796,7 +797,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/euronews/browser-HLS8/euronews.m3u8",
       "number": 80,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:05:04.777190+00:00",
+      "checked_at": "2026-12-26T12:21:09.511283+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -821,7 +822,7 @@
       "url": "https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8",
       "number": 63,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:07:08.302058+00:00",
+      "checked_at": "2026-12-26T12:22:49.688550+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -846,7 +847,7 @@
       "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8",
       "number": 81,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:01:16.179194+00:00",
+      "checked_at": "2026-12-26T12:17:11.809331+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 29.97,
@@ -855,7 +856,7 @@
       "audio_language": "fra",
       "frames": 150,
       "language_evidence": null,
-      "decoded_seconds": 5.005,
+      "decoded_seconds": 5.0,
       "quality": {
         "mode": "best",
         "variant_rank": 0,
@@ -871,7 +872,7 @@
       "url": "https://i24newsfrench-cdn.encoders.immergo.tv/master.m3u8",
       "number": 67,
       "audio_status": "documented",
-      "checked_at": "2026-12-25T11:05:50.554218+00:00",
+      "checked_at": "2026-12-26T12:21:59.954667+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 30.0,
@@ -902,7 +903,7 @@
       "url": "https://naxoo.vedge.infomaniak.com/livecast/ik:naxoo/manifest.m3u8",
       "number": 76,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:00:37.177080+00:00",
+      "checked_at": "2026-12-26T12:16:27.900567+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -927,7 +928,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/tv8montblanc/browser-HLS8/tv8montblanc.m3u8",
       "number": 75,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:23.711461+00:00",
+      "checked_at": "2026-12-26T12:20:23.633723+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -952,7 +953,7 @@
       "url": "https://livehd.vedge.infomaniak.com/livecast/ik:livehd/playlist.m3u8",
       "number": 74,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:10:41.624696+00:00",
+      "checked_at": "2026-12-26T12:26:18.411880+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -965,7 +966,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 3402950,
+        "bandwidth": 3365651,
         "failed_higher_variants": []
       },
       "guide_id": "Canal.9.ch"
@@ -977,7 +978,7 @@
       "url": "https://canalalphaju.vedge.infomaniak.com/livecast/ik:canalalphaju/manifest.m3u8",
       "number": 78,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:00:40.911893+00:00",
+      "checked_at": "2026-12-26T12:16:33.614119+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
@@ -1002,14 +1003,14 @@
       "url": "https://canalalpha.vedge.infomaniak.com/livecast/ik:canalalpha/playlist.m3u8",
       "number": 79,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:00:45.731230+00:00",
+      "checked_at": "2026-12-26T12:16:37.432719+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 246,
+      "frames": 249,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1052,7 +1053,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/canalbfr/browser-HLS8/canalbfr.m3u8",
       "number": 82,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:05:10.256624+00:00",
+      "checked_at": "2026-12-26T12:21:16.965077+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 50.0,
@@ -1077,7 +1078,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/maxtv/browser-HLS8/maxtv.m3u8",
       "number": 83,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:44.798447+00:00",
+      "checked_at": "2026-12-26T12:20:47.666897+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -1102,7 +1103,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/nrtv/browser-HLS8/nrtv.m3u8",
       "number": 84,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:39.862573+00:00",
+      "checked_at": "2026-12-26T12:20:40.618176+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -1127,7 +1128,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/valtv/browser-HLS8/valtv.m3u8",
       "number": 85,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:04:59.844685+00:00",
+      "checked_at": "2026-12-26T12:21:04.581945+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -1152,7 +1153,7 @@
       "url": "https://rougetv.vedge.infomaniak.com/livecast/ik:rougetv/manifest.m3u8",
       "number": 86,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:19.995756+00:00",
+      "checked_at": "2026-12-26T12:21:27.714387+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -1177,14 +1178,14 @@
       "url": "https://onefmmd.vedge.infomaniak.com/livecast/ik:onefmmd/playlist.m3u8",
       "number": 87,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:27.507424+00:00",
+      "checked_at": "2026-12-26T12:21:35.051992+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 124,
+      "frames": 125,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1202,14 +1203,14 @@
       "url": "https://lfmmd.vedge.infomaniak.com/livecast/ik:lfmmd/manifest.m3u8",
       "number": 88,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:32.261448+00:00",
+      "checked_at": "2026-12-26T12:21:38.820164+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 125,
+      "frames": 124,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1227,14 +1228,14 @@
       "url": "https://edge17.vedge.infomaniak.com/livecast/ik:compack_media_1/playlist.m3u8",
       "number": 89,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:01:53.902036+00:00",
+      "checked_at": "2026-12-26T12:17:47.383945+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 124,
+      "frames": 125,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1252,14 +1253,14 @@
       "url": "https://carac5.vedge.infomaniak.com/livecast/ik:carac5/manifest.m3u8",
       "number": 90,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:23.740839+00:00",
+      "checked_at": "2026-12-26T12:21:31.384515+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 125,
+      "frames": 124,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1277,14 +1278,14 @@
       "url": "https://rhonetv.vedge.infomaniak.com/livecast/ik%3Arhonetv/manifest.m3u8",
       "number": 91,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:01:57.480834+00:00",
+      "checked_at": "2026-12-26T12:17:51.053080+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 60.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 298,
+      "frames": 299,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1302,20 +1303,20 @@
       "url": "https://tvm3.vedge.infomaniak.com/livecast/ik:tvm3/manifest.m3u8",
       "number": 92,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:01:36.108818+00:00",
+      "checked_at": "2026-12-26T12:17:22.921900+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 125,
+      "frames": 124,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 3214756,
+        "bandwidth": 3160280,
         "failed_higher_variants": []
       },
       "guide_id": "TVM3.ch"
@@ -1327,7 +1328,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/bluezoomfr/browser-HLS8/bluezoomfr.m3u8",
       "number": 93,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:49.820133+00:00",
+      "checked_at": "2026-12-26T12:20:52.652884+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -1352,7 +1353,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/lequipe21/browser-HLS8/lequipe21.m3u8",
       "number": 23,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:03.294868+00:00",
+      "checked_at": "2026-12-26T12:20:03.261665+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -1377,7 +1378,7 @@
       "url": "https://viamotionhsi.netplus.ch/live/eds/gulli/browser-HLS8/gulli.m3u8",
       "number": 20,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:04:08.285067+00:00",
+      "checked_at": "2026-12-26T12:20:08.180005+00:00",
       "width": 1280,
       "height": 720,
       "fps": 50.0,
@@ -1402,7 +1403,7 @@
       "url": "https://kali.vdopanel.com:3119/hybrid/play.m3u8",
       "number": 94,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:10:45.709698+00:00",
+      "checked_at": "2026-12-26T12:26:21.421848+00:00",
       "width": 854,
       "height": 480,
       "fps": 25.0,
@@ -1421,38 +1422,13 @@
       "guide_id": null
     },
     {
-      "id": "AmaniTV.sn",
-      "name": "Amani TV",
-      "source_id": "4bb8ca206a06f8c00aa22eff",
-      "url": "https://play.video.primcast.com/aoblive/amanitv/playlist.m3u8",
-      "number": 95,
-      "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:08:26.366460+00:00",
-      "width": 1280,
-      "height": 720,
-      "fps": 25.0,
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_language": null,
-      "frames": 125,
-      "language_evidence": null,
-      "decoded_seconds": 5.0,
-      "quality": {
-        "mode": "best",
-        "variant_rank": 0,
-        "bandwidth": 1734613,
-        "failed_higher_variants": []
-      },
-      "guide_id": null
-    },
-    {
       "id": "BenieTV.ci",
       "name": "Benie TV",
       "source_id": "86fc50f6484d264685ca7654",
       "url": "https://tv.voozmedia.fun/benietv/index.m3u8",
-      "number": 96,
+      "number": 95,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:00.397915+00:00",
+      "checked_at": "2026-12-26T12:22:39.655687+00:00",
       "width": 1280,
       "height": 720,
       "fps": 25.0,
@@ -1465,7 +1441,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 2680000,
+        "bandwidth": 2650000,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -1475,9 +1451,9 @@
       "name": "BFM Tech & Co",
       "source_id": "abc95b6524f911e651f29311",
       "url": "https://live-cdn-technco-euw1.bfmb.bct.nextradiotv.com/master.m3u8",
-      "number": 97,
+      "number": 96,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:36.141909+00:00",
+      "checked_at": "2026-12-26T12:21:44.594257+00:00",
       "width": 960,
       "height": 540,
       "fps": 25.0,
@@ -1500,16 +1476,16 @@
       "name": "Canal Local Grosblie",
       "source_id": "dc1baae49398c67bc8ddd37a",
       "url": "https://live.creacast.com/canallocalgrosblie-ch1/smil:canallocalgrosblie-ch1.smil/playlist.m3u8",
-      "number": 98,
+      "number": 97,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:21.093618+00:00",
+      "checked_at": "2026-12-26T12:23:03.447839+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 124,
+      "frames": 125,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1525,9 +1501,9 @@
       "name": "Cavi TV",
       "source_id": "8554197964063493ca51bdf5",
       "url": "https://broadlio.com/hls/tv/cavi-tv.m3u8",
-      "number": 99,
+      "number": 98,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:34.179327+00:00",
+      "checked_at": "2026-12-26T12:23:15.548493+00:00",
       "width": 1280,
       "height": 720,
       "fps": 25.0,
@@ -1535,31 +1511,6 @@
       "audio_codec": "aac",
       "audio_language": null,
       "frames": 123,
-      "language_evidence": null,
-      "decoded_seconds": 5.0,
-      "quality": {
-        "mode": "best",
-        "variant_rank": 0,
-        "bandwidth": 0,
-        "failed_higher_variants": []
-      },
-      "guide_id": null
-    },
-    {
-      "id": "ChampionTV.ci",
-      "name": "Champion TV",
-      "source_id": "8c4d092c4ae7a994f48d51e2",
-      "url": "https://www.playtv4kos.site/live/championtv/index.m3u8",
-      "number": 100,
-      "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:08:32.935046+00:00",
-      "width": 1280,
-      "height": 720,
-      "fps": 25.0,
-      "video_codec": "h264",
-      "audio_codec": "aac",
-      "audio_language": "fra",
-      "frames": 125,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1575,16 +1526,16 @@
       "name": "Chandel TV",
       "source_id": "a8e01a91c7eaeb1c34706577",
       "url": "https://kali.vdopanel.com:3660/live/vj6jlam1rlive.m3u8",
-      "number": 101,
+      "number": 99,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:08:48.001292+00:00",
+      "checked_at": "2026-12-26T12:24:23.614105+00:00",
       "width": 1280,
       "height": 720,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 123,
+      "frames": 122,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1600,9 +1551,9 @@
       "name": "Chosen TV French",
       "source_id": "a13b98aa832198dce7e1c72d",
       "url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_024/Stream/playlist.m3u8",
-      "number": 102,
+      "number": 100,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:40.754790+00:00",
+      "checked_at": "2026-12-26T12:23:21.954822+00:00",
       "width": 854,
       "height": 480,
       "fps": 25.0,
@@ -1615,7 +1566,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 370467,
+        "bandwidth": 344242,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -1625,9 +1576,9 @@
       "name": "CPAC (fran\u00e7ais / anglais)",
       "source_id": "3a0503425819093595d8c89b",
       "url": "https://cpac-ca-live.cdn.vustreams.com/groupa/live/f9809cea-1e07-47cd-a94d-2ddd3e1351db/live.isml/.m3u8",
-      "number": 103,
+      "number": 101,
       "audio_status": "confirmed",
-      "checked_at": "2026-12-25T11:05:57.661207+00:00",
+      "checked_at": "2026-12-26T12:22:07.754799+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 30.0,
@@ -1650,22 +1601,22 @@
       "name": "CTV Afrique",
       "source_id": "258bbd016ac8f2f2b5ac1f89",
       "url": "https://stream.it-innov.com/ctv/index.m3u8",
-      "number": 104,
+      "number": 102,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:08:21.011857+00:00",
+      "checked_at": "2026-12-26T12:23:53.132450+00:00",
       "width": 854,
       "height": 480,
       "fps": 29.97,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 11,
+      "frames": 150,
       "language_evidence": null,
-      "decoded_seconds": 4.004,
+      "decoded_seconds": 5.002,
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 1600000,
+        "bandwidth": 680000,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -1675,16 +1626,16 @@
       "name": "Digital Channel",
       "source_id": "a1a3b941244a71d7426bb2da",
       "url": "https://stream.digitalchannel.bj/live/ds_64de185c18c9d786a760f01e0e592348.m3u8",
-      "number": 105,
+      "number": 103,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:45.224206+00:00",
+      "checked_at": "2026-12-26T12:23:26.271904+00:00",
       "width": 1280,
       "height": 720,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 68,
+      "frames": 60,
       "language_evidence": null,
       "decoded_seconds": 4.96,
       "quality": {
@@ -1700,16 +1651,16 @@
       "name": "Filinfo TV",
       "source_id": "58fe22ee7dac9f96c8676c0d",
       "url": "https://d3t1ss6x7vm1uz.cloudfront.net/hls/master.m3u8",
-      "number": 106,
+      "number": 104,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:08:08.901982+00:00",
+      "checked_at": "2026-12-26T12:23:49.136733+00:00",
       "width": 1280,
       "height": 720,
       "fps": 30.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 149,
+      "frames": 148,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1725,9 +1676,9 @@
       "name": "GMD TV",
       "source_id": "2a5f362fb25dc5a00fccd66b",
       "url": "https://srv1964792.hstgr.cloud/tv/index.m3u8",
-      "number": 107,
+      "number": 105,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:50.204611+00:00",
+      "checked_at": "2026-12-26T12:23:32.172644+00:00",
       "width": 1280,
       "height": 720,
       "fps": 25.0,
@@ -1750,9 +1701,9 @@
       "name": "Gong",
       "source_id": "d0a85785339f3a5fbec65a80",
       "url": "https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8",
-      "number": 108,
+      "number": 106,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:06:02.377223+00:00",
+      "checked_at": "2026-12-26T12:22:13.424833+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -1775,9 +1726,9 @@
       "name": "Gong Max",
       "source_id": "b63caeed6c10652ce5ded4b5",
       "url": "https://amg01596-gongnetworks-gong-ono-vh5f2.amagi.tv/playlist.m3u8",
-      "number": 109,
+      "number": 107,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:24.698738+00:00",
+      "checked_at": "2026-12-26T12:23:07.006984+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -1800,9 +1751,9 @@
       "name": "HANDICAP TV",
       "source_id": "774ea5d319fd5d10212bf4ab",
       "url": "https://srv.webtvmanager.fr:3697/stream/play.m3u8",
-      "number": 110,
+      "number": 108,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:06:49.037902+00:00",
+      "checked_at": "2026-12-26T12:22:28.345430+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -1825,9 +1776,9 @@
       "name": "L'intelligent TV",
       "source_id": "20696ebeb5e8788bcbb33e6b",
       "url": "https://video1.getstreamhosting.com:1936/8074/8074/playlist.m3u8",
-      "number": 111,
+      "number": 109,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:30.519946+00:00",
+      "checked_at": "2026-12-26T12:23:13.075127+00:00",
       "width": 1280,
       "height": 720,
       "fps": 29.97,
@@ -1836,11 +1787,11 @@
       "audio_language": null,
       "frames": 150,
       "language_evidence": null,
-      "decoded_seconds": 5.000021,
+      "decoded_seconds": 5.002354,
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 1570385,
+        "bandwidth": 1778635,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -1850,11 +1801,11 @@
       "name": "Louga TV",
       "source_id": "c715f8f42cd3d16ad486da5f",
       "url": "https://stream.sen-gt.com/Mbacke/myStream/playlist.m3u8",
-      "number": 112,
+      "number": 110,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:10:33.022933+00:00",
-      "width": 854,
-      "height": 480,
+      "checked_at": "2026-12-26T12:26:08.683650+00:00",
+      "width": 1280,
+      "height": 720,
       "fps": 30.0,
       "video_codec": "h264",
       "audio_codec": "aac",
@@ -1865,7 +1816,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 1151913,
+        "bandwidth": 1140182,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -1875,16 +1826,16 @@
       "name": "Mana Eglise Online",
       "source_id": "4ad8c23f970afe36cb5d467d",
       "url": "https://w2.manasat.com:443/eglise-online/smil:eglise-online.smil/playlist.m3u8",
-      "number": 113,
+      "number": 111,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:13.646504+00:00",
+      "checked_at": "2026-12-26T12:22:54.951110+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 125,
+      "frames": 124,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -1900,9 +1851,9 @@
       "name": "Matele",
       "source_id": "3863bd957b88d31994849e3f",
       "url": "https://live.matele.be/hls/live.m3u8",
-      "number": 114,
+      "number": 112,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:41.423228+00:00",
+      "checked_at": "2026-12-26T12:21:49.866682+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -1915,7 +1866,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 1435685,
+        "bandwidth": 1374804,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -1925,9 +1876,9 @@
       "name": "Monaco Info",
       "source_id": "80ae168269e8dd02ea264455",
       "url": "https://webtv.monacoinfo.com/live/master.m3u8",
-      "number": 115,
+      "number": 113,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:45.233433+00:00",
+      "checked_at": "2026-12-26T12:21:53.746014+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 30.0,
@@ -1950,9 +1901,9 @@
       "name": "Novocomedy",
       "source_id": "d203be7ad68877c3e17caf42",
       "url": "https://livecdn.premiumfree.tv/afxpstr/NovoPranks/index.m3u8",
-      "number": 116,
+      "number": 114,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:08:04.275134+00:00",
+      "checked_at": "2026-12-26T12:23:45.572803+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -1965,7 +1916,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 4180000,
+        "bandwidth": 4210000,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -1975,9 +1926,9 @@
       "name": "Press TV French",
       "source_id": "15d9a95a92c4212f687faece",
       "url": "https://live4.presstv.ir/live/mp4:presstvfr/playlist.m3u8",
-      "number": 117,
+      "number": 115,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:08:40.670703+00:00",
+      "checked_at": "2026-12-26T12:24:16.489907+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 60.0,
@@ -1990,7 +1941,32 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 1211214,
+        "bandwidth": 1273670,
+        "failed_higher_variants": []
+      },
+      "guide_id": null
+    },
+    {
+      "id": "RadioTeleEvangileSansLimite.ca",
+      "name": "Radio Tele Evangile Sans Limite",
+      "source_id": "90751c03772fe7ea13da74fd",
+      "url": "https://5790d294af2dc.streamlock.net/8124/8124/chunklist.m3u8",
+      "number": 116,
+      "audio_status": "untagged",
+      "checked_at": "2026-12-26T12:22:23.457900+00:00",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": null,
+      "frames": 150,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 4524032,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -2000,22 +1976,22 @@
       "name": "RUMBA TV",
       "source_id": "709756ecedd4857d1da93646",
       "url": "https://fms.beandfirst.com/bazikk/a3b34c0871dc2fd51eec5559b68f709d.sdp/playlist.m3u8",
-      "number": 118,
+      "number": 117,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:54.096090+00:00",
+      "checked_at": "2026-12-26T12:23:36.052009+00:00",
       "width": 1280,
       "height": 720,
       "fps": 60.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 300,
+      "frames": 298,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 6752029,
+        "bandwidth": 4094641,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -2025,9 +2001,9 @@
       "name": "Tebeo TV",
       "source_id": "bce1dca0b5cee2acdb90123b",
       "url": "https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8",
-      "number": 119,
+      "number": 118,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:06:56.494073+00:00",
+      "checked_at": "2026-12-26T12:22:35.788411+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -2040,7 +2016,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 4136612,
+        "bandwidth": 3909850,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -2050,9 +2026,9 @@
       "name": "Tele Zoukla",
       "source_id": "1f5d98fd29902380041539e4",
       "url": "https://vdo.pro-fhi.net/p/3228/stream/play.m3u8",
-      "number": 120,
+      "number": 119,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:07:16.558084+00:00",
+      "checked_at": "2026-12-26T12:22:59.835242+00:00",
       "width": 1280,
       "height": 720,
       "fps": 30.0,
@@ -2071,20 +2047,45 @@
       "guide_id": null
     },
     {
+      "id": "TL7.fr",
+      "name": "TL7",
+      "source_id": "5654d43b5297bd528bd1545f",
+      "url": "https://www.tl7.fr/flux-direct/tl7/index.m3u8",
+      "number": 120,
+      "audio_status": "untagged",
+      "checked_at": "2026-12-26T12:31:12.075145+00:00",
+      "width": 1280,
+      "height": 720,
+      "fps": 25.0,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "audio_language": "und",
+      "frames": 125,
+      "language_evidence": null,
+      "decoded_seconds": 5.0,
+      "quality": {
+        "mode": "best",
+        "variant_rank": 0,
+        "bandwidth": 4085633,
+        "failed_higher_variants": []
+      },
+      "guide_id": null
+    },
+    {
       "id": "TVDecouverte.ch",
       "name": "TV Decouverte",
       "source_id": "361308eea549b8266555d858",
       "url": "https://tvdecouverte.vedge.infomaniak.com/livecast/ik:tvdecouverte/manifest.m3u8",
       "number": 121,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:06:52.764014+00:00",
+      "checked_at": "2026-12-26T12:22:32.080006+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
       "video_codec": "h264",
       "audio_codec": "aac",
       "audio_language": null,
-      "frames": 124,
+      "frames": 125,
       "language_evidence": null,
       "decoded_seconds": 5.0,
       "quality": {
@@ -2102,7 +2103,7 @@
       "url": "https://streamer1.streamhost.org/salive/GMItvfh/playlist.m3u8",
       "number": 122,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:08:44.691128+00:00",
+      "checked_at": "2026-12-26T12:24:20.391732+00:00",
       "width": 1280,
       "height": 720,
       "fps": 25.0,
@@ -2115,7 +2116,7 @@
       "quality": {
         "mode": "best",
         "variant_rank": 0,
-        "bandwidth": 2024760,
+        "bandwidth": 2003766,
         "failed_higher_variants": []
       },
       "guide_id": null
@@ -2127,7 +2128,7 @@
       "url": "https://live.zitata.tv/direct-hls/playlist.m3u8",
       "number": 123,
       "audio_status": "untagged",
-      "checked_at": "2026-12-25T11:05:15.145500+00:00",
+      "checked_at": "2026-12-26T12:21:22.029628+00:00",
       "width": 1920,
       "height": 1080,
       "fps": 25.0,
@@ -2147,25 +2148,28 @@
     }
   ],
   "changes": {
-    "added": [],
+    "added": [
+      "RadioTeleEvangileSansLimite.ca",
+      "TL7.fr"
+    ],
     "removed": [
-      "LeNouveauManagerTV.bj"
+      "AmaniTV.sn",
+      "ChampionTV.ci"
     ],
     "source_changed": [],
-    "lower": [
-      "LaTele.ch"
-    ],
-    "higher": []
+    "lower": [],
+    "higher": [
+      "LougaTV.sn"
+    ]
   },
   "reference": {
     "url": "https://github.com/iptv-ch/iptv-ch.github.io/blob/master/tvopenchfr.m3u",
-    "sha256": "278d8b9cf76cddca7951384e43473954174539d7a3d6f04160d0e387ec3eca43",
-    "reference_entries": 57,
-    "covered_entries": 49,
-    "missing_entries": 8,
+    "sha256": "6c85f1311100ae4f1a710d55731082c1ff36480a4cbe7c39bce2785267e45f37",
+    "reference_entries": 52,
+    "covered_entries": 45,
+    "missing_entries": 7,
     "additional_channels": [
       "AfrikInfoTV.gn",
-      "AmaniTV.sn",
       "BFMBusiness.fr",
       "BFMTechCo.fr",
       "BenieTV.ci",
@@ -2173,7 +2177,6 @@
       "CTVAfrique.cm",
       "CanalLocalGrosblie.fr",
       "CaviTV.gn",
-      "ChampionTV.ci",
       "ChandelTV.tg",
       "ChosenTVFrench.ng",
       "DigitalChannel.bj",
@@ -2182,6 +2185,8 @@
       "Gong.fr",
       "GongMax.fr",
       "HANDICAPTV.fr",
+      "KTO.fr",
+      "LCP.fr",
       "LintelligentTV.fr",
       "LougaTV.sn",
       "ManaEgliseOnline.pt",
@@ -2192,20 +2197,23 @@
       "PressTVFrench.ir",
       "RTSInfo.ch",
       "RUMBATV.cd",
+      "RadioTeleEvangileSansLimite.ca",
+      "T18.fr",
+      "TL7.fr",
       "TV5MondeInfo.fr",
       "TVDecouverte.ch",
       "TVFamille.mq",
       "TebeoTV.fr",
       "TeleZoukla.mq",
       "ValTV.ch",
-      "ZitataTV.mq"
+      "ZitataTV.mq",
+      "i24NEWSFrench.il"
     ],
     "identity_coverage_complete": false,
     "quality_parity": "not_established",
     "reference_streams_measured": 0,
     "warnings": [
-      "malformed_header",
-      "malformed_rows_retained_for_audit_only"
+      "malformed_header"
     ],
     "channels": [
       {
@@ -2217,7 +2225,7 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:10:38.007448+00:00",
+        "published_checked_at": "2026-12-26T12:26:14.759700+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
@@ -2229,7 +2237,7 @@
           {
             "id": "4d9eb61bd00f4d3f44838397",
             "status": "playable",
-            "checked_at": "2026-12-25T11:10:38.007448+00:00"
+            "checked_at": "2026-12-26T12:26:14.759700+00:00"
           },
           {
             "id": "218289ee890e1d06fcf16b5e",
@@ -2249,14 +2257,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:03.626257+00:00",
+        "published_checked_at": "2026-12-26T12:17:56.068380+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "0ee08bc1f5ddd22a952ec6b6",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:03.626257+00:00"
+            "checked_at": "2026-12-26T12:17:56.068380+00:00"
           },
           {
             "id": "68a77099a93bdd620f6fe76e",
@@ -2276,14 +2284,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:08.728571+00:00",
+        "published_checked_at": "2026-12-26T12:18:03.106625+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "22811cdd90e328bc40bd9a13",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:08.728571+00:00"
+            "checked_at": "2026-12-26T12:18:03.106625+00:00"
           },
           {
             "id": "62554a9e47a86bea027536f0",
@@ -2303,14 +2311,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:13.710187+00:00",
+        "published_checked_at": "2026-12-26T12:18:08.109044+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "ceef4b9da74aafda1fcd7a7c",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:13.710187+00:00"
+            "checked_at": "2026-12-26T12:18:08.109044+00:00"
           },
           {
             "id": "b055d639896831c9efe3f076",
@@ -2330,14 +2338,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:19.746220+00:00",
+        "published_checked_at": "2026-12-26T12:18:13.083547+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "0ade8f85e65121d6419a94e5",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:19.746220+00:00"
+            "checked_at": "2026-12-26T12:18:13.083547+00:00"
           },
           {
             "id": "9d93c855ceb2e7d25275aa7a",
@@ -2357,14 +2365,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:24.689848+00:00",
+        "published_checked_at": "2026-12-26T12:18:19.916289+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "ebdb4cbcb7a3dd2b73caa890",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:24.689848+00:00"
+            "checked_at": "2026-12-26T12:18:19.916289+00:00"
           },
           {
             "id": "a57e729b00946a2489052a51",
@@ -2384,14 +2392,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:29.734660+00:00",
+        "published_checked_at": "2026-12-26T12:18:24.915542+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "ee34dcf391bdf5b67f2efed7",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:29.734660+00:00"
+            "checked_at": "2026-12-26T12:18:24.915542+00:00"
           },
           {
             "id": "f981375cfcf822545f5b5d6a",
@@ -2411,14 +2419,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:35.760893+00:00",
+        "published_checked_at": "2026-12-26T12:18:31.901891+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "93908f069b4b06b89f54d568",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:35.760893+00:00"
+            "checked_at": "2026-12-26T12:18:31.901891+00:00"
           },
           {
             "id": "25f73cfe7e35a78cf25ddf32",
@@ -2438,14 +2446,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:40.788184+00:00",
+        "published_checked_at": "2026-12-26T12:18:36.894864+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "b17e15a11f751ec393a961d0",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:40.788184+00:00"
+            "checked_at": "2026-12-26T12:18:36.894864+00:00"
           },
           {
             "id": "f145d9045150fdde1da1e32d",
@@ -2465,14 +2473,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:45.748596+00:00",
+        "published_checked_at": "2026-12-26T12:18:41.718590+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "1d930c5dc1ed6c40e5180478",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:45.748596+00:00"
+            "checked_at": "2026-12-26T12:18:41.718590+00:00"
           },
           {
             "id": "a3b7a8dc3791589b101235fe",
@@ -2492,14 +2500,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:51.823054+00:00",
+        "published_checked_at": "2026-12-26T12:18:48.754041+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "d230a54f3e0ad6ac83e0d67c",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:51.823054+00:00"
+            "checked_at": "2026-12-26T12:18:48.754041+00:00"
           },
           {
             "id": "0a052de8b4d576b1468a2b21",
@@ -2519,14 +2527,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:02:56.896722+00:00",
+        "published_checked_at": "2026-12-26T12:18:53.692698+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "077f8b810459aa4bed74a826",
             "status": "playable",
-            "checked_at": "2026-12-25T11:02:56.896722+00:00"
+            "checked_at": "2026-12-26T12:18:53.692698+00:00"
           },
           {
             "id": "e1e04727e50566b4125c2f90",
@@ -2546,14 +2554,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:02.849792+00:00",
+        "published_checked_at": "2026-12-26T12:18:58.631357+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "f060fc89f8501746eeebb696",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:02.849792+00:00"
+            "checked_at": "2026-12-26T12:18:58.631357+00:00"
           },
           {
             "id": "3e4c547bc83ae802695a586c",
@@ -2573,14 +2581,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:01:32.350886+00:00",
+        "published_checked_at": "2026-12-26T12:17:19.311067+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "a63bb4a421430855a1adc40a",
             "status": "playable",
-            "checked_at": "2026-12-25T11:01:32.350886+00:00"
+            "checked_at": "2026-12-26T12:17:19.311067+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -2614,50 +2622,6 @@
         "note": "Refus HTTP 403 constat\u00e9 depuis CH. La variante Europe ne doit pas \u00eatre remplac\u00e9e silencieusement par FBS."
       },
       {
-        "name": "KtO",
-        "channel_id": "KTO.fr",
-        "malformed_reference_row": false,
-        "declared_quality": null,
-        "present": true,
-        "published_width": 1920,
-        "published_height": 1080,
-        "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:01:49.248776+00:00",
-        "meets_declared_height_floor": null,
-        "reference_decode": null,
-        "internet_checks": [
-          {
-            "id": "f2466ab0cfbedc1ad594cb44",
-            "status": "playable",
-            "checked_at": "2026-12-25T11:01:49.248776+00:00"
-          }
-        ],
-        "quality_comparison": "reference_not_measured",
-        "note": null
-      },
-      {
-        "name": "ortb",
-        "channel_id": "ORTBTV.bj",
-        "malformed_reference_row": false,
-        "declared_quality": null,
-        "present": false,
-        "published_width": null,
-        "published_height": null,
-        "published_fps": null,
-        "published_checked_at": null,
-        "meets_declared_height_floor": null,
-        "reference_decode": null,
-        "internet_checks": [
-          {
-            "id": "be1c2c58b4bf99662bbcfacd",
-            "status": "http_forbidden",
-            "checked_at": "2026-12-25T11:15:26.595267+00:00"
-          }
-        ],
-        "quality_comparison": "reference_not_measured",
-        "note": "Ancien nom ORTB ; le lecteur actuel B\u00e9nin TV est identifi\u00e9, mais r\u00e9pond HTTP 403 lors du contr\u00f4le CH."
-      },
-      {
         "name": "TV MONACO HD",
         "channel_id": "TVMonaco.mc",
         "malformed_reference_row": false,
@@ -2666,46 +2630,19 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:28.744138+00:00",
+        "published_checked_at": "2026-12-26T12:20:28.642192+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "755edb10f7b4654cf89737b5",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:28.744138+00:00"
+            "checked_at": "2026-12-26T12:20:28.642192+00:00"
           },
           {
             "id": "f318658ac8992b57dcf98033",
             "status": "playable",
             "checked_at": "2026-11-15T16:10:24.201541+00:00"
-          }
-        ],
-        "quality_comparison": "reference_not_measured",
-        "note": null
-      },
-      {
-        "name": "T18 HD",
-        "channel_id": "T18.fr",
-        "malformed_reference_row": false,
-        "declared_quality": "HD",
-        "present": true,
-        "published_width": 1280,
-        "published_height": 720,
-        "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:13.286024+00:00",
-        "meets_declared_height_floor": true,
-        "reference_decode": null,
-        "internet_checks": [
-          {
-            "id": "ed6a0dc3971ff5e82cbfa56d",
-            "status": "playable",
-            "checked_at": "2026-12-25T11:04:13.286024+00:00"
-          },
-          {
-            "id": "3ec1362e65a47eeeb3a36895",
-            "status": "playable",
-            "checked_at": "2026-11-15T16:09:54.323312+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -2720,14 +2657,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:07.919697+00:00",
+        "published_checked_at": "2026-12-26T12:19:05.562496+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "b45bc3c97dc0eaf452856440",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:07.919697+00:00"
+            "checked_at": "2026-12-26T12:19:05.562496+00:00"
           },
           {
             "id": "8b7d5f69a5b57ad29d214618",
@@ -2747,14 +2684,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:13.034368+00:00",
+        "published_checked_at": "2026-12-26T12:19:10.509032+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "65b501f7989d821f16e9355a",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:13.034368+00:00"
+            "checked_at": "2026-12-26T12:19:10.509032+00:00"
           },
           {
             "id": "fe5cea52dd508d788fc52053",
@@ -2774,14 +2711,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:54.844422+00:00",
+        "published_checked_at": "2026-12-26T12:20:59.611562+00:00",
         "meets_declared_height_floor": null,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "cd139b13d00fb110eb54db87",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:54.844422+00:00"
+            "checked_at": "2026-12-26T12:20:59.611562+00:00"
           },
           {
             "id": "c1e71311a44296838f6b0648",
@@ -2801,14 +2738,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:19.008409+00:00",
+        "published_checked_at": "2026-12-26T12:19:17.369132+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "1c2e93906f36f2bdd1da26ec",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:19.008409+00:00"
+            "checked_at": "2026-12-26T12:19:17.369132+00:00"
           },
           {
             "id": "fe00971781020e9d77ec7363",
@@ -2828,14 +2765,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:24.199968+00:00",
+        "published_checked_at": "2026-12-26T12:19:22.300953+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "62a6081a9ae6dbe0aa2525d0",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:24.199968+00:00"
+            "checked_at": "2026-12-26T12:19:22.300953+00:00"
           },
           {
             "id": "7a3a6412a80acbcf52160d88",
@@ -2855,14 +2792,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:29.258223+00:00",
+        "published_checked_at": "2026-12-26T12:19:27.302838+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "832354b9cc6c467c013fb99d",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:29.258223+00:00"
+            "checked_at": "2026-12-26T12:19:27.302838+00:00"
           },
           {
             "id": "ef8a89ad4b9406af8aa11a80",
@@ -2882,14 +2819,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:35.309038+00:00",
+        "published_checked_at": "2026-12-26T12:19:34.316588+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "e946a5956c5de3b38a0120e1",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:35.309038+00:00"
+            "checked_at": "2026-12-26T12:19:34.316588+00:00"
           },
           {
             "id": "436182546629ec2e96623500",
@@ -2909,14 +2846,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:42.151430+00:00",
+        "published_checked_at": "2026-12-26T12:19:39.290873+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "9669e293bb02aaf422d17eec",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:42.151430+00:00"
+            "checked_at": "2026-12-26T12:19:39.290873+00:00"
           },
           {
             "id": "f9aa7f290a2f1563c300242d",
@@ -2936,14 +2873,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:48.184425+00:00",
+        "published_checked_at": "2026-12-26T12:19:44.233814+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "0f99c997998d290dfb551388",
             "status": "playable",
-            "checked_at": "2026-12-25T11:03:48.184425+00:00"
+            "checked_at": "2026-12-26T12:19:44.233814+00:00"
           },
           {
             "id": "9e2282710970e6bc22436cff",
@@ -2955,33 +2892,6 @@
         "note": null
       },
       {
-        "name": "LCP Public S\u00e9nat HD",
-        "channel_id": "LCP.fr",
-        "malformed_reference_row": false,
-        "declared_quality": "HD",
-        "present": true,
-        "published_width": 1280,
-        "published_height": 720,
-        "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:03:53.267200+00:00",
-        "meets_declared_height_floor": true,
-        "reference_decode": null,
-        "internet_checks": [
-          {
-            "id": "6cd09ab290e5c73df8409956",
-            "status": "playable",
-            "checked_at": "2026-12-25T11:03:53.267200+00:00"
-          },
-          {
-            "id": "d15681990aa4543640bb7bfc",
-            "status": "playable",
-            "checked_at": "2026-11-15T16:09:15.185328+00:00"
-          }
-        ],
-        "quality_comparison": "reference_not_measured",
-        "note": "La r\u00e9f\u00e9rence nomme le multiplex LCP/Public S\u00e9nat ; l\u2019identit\u00e9 pr\u00e9cise du service partag\u00e9 reste \u00e0 distinguer des cha\u00eenes parlementaires 24h/24."
-      },
-      {
         "name": "euronews. F HD",
         "channel_id": "EuronewsFrench.fr",
         "malformed_reference_row": false,
@@ -2990,14 +2900,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:05:04.777190+00:00",
+        "published_checked_at": "2026-12-26T12:21:09.511283+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "1f95d41ffa750e32cc417041",
             "status": "playable",
-            "checked_at": "2026-12-25T11:05:04.777190+00:00"
+            "checked_at": "2026-12-26T12:21:09.511283+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3012,7 +2922,7 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:07:08.302058+00:00",
+        "published_checked_at": "2026-12-26T12:22:49.688550+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
@@ -3049,34 +2959,12 @@
           {
             "id": "3f99462c1b079b61ff038ed5",
             "status": "playable",
-            "checked_at": "2026-12-25T11:07:08.302058+00:00"
+            "checked_at": "2026-12-26T12:22:49.688550+00:00"
           },
           {
             "id": "4746cc06e17672aee0b0fa62",
             "status": "playable",
             "checked_at": "2026-11-15T16:11:28.543710+00:00"
-          }
-        ],
-        "quality_comparison": "reference_not_measured",
-        "note": null
-      },
-      {
-        "name": "i24 NEWS F HD",
-        "channel_id": "i24NEWSFrench.il",
-        "malformed_reference_row": false,
-        "declared_quality": "HD",
-        "present": true,
-        "published_width": 1920,
-        "published_height": 1080,
-        "published_fps": 30.0,
-        "published_checked_at": "2026-12-25T11:05:50.554218+00:00",
-        "meets_declared_height_floor": true,
-        "reference_decode": null,
-        "internet_checks": [
-          {
-            "id": "44e2e8a0f6417e3fd924673e",
-            "status": "playable",
-            "checked_at": "2026-12-25T11:05:50.554218+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3098,7 +2986,7 @@
           {
             "id": "0fdef5594c66e65d9dc5b637",
             "status": "unavailable",
-            "checked_at": "2026-12-25T11:11:01.339193+00:00"
+            "checked_at": "2026-12-26T12:26:38.688367+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3135,14 +3023,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:00:37.177080+00:00",
+        "published_checked_at": "2026-12-26T12:16:27.900567+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "f143761543372297f59eade1",
             "status": "playable",
-            "checked_at": "2026-12-25T11:00:37.177080+00:00"
+            "checked_at": "2026-12-26T12:16:27.900567+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3157,14 +3045,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:23.711461+00:00",
+        "published_checked_at": "2026-12-26T12:20:23.633723+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "96643867a2ba87d16a54834f",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:23.711461+00:00"
+            "checked_at": "2026-12-26T12:20:23.633723+00:00"
           },
           {
             "id": "4b03f67e7c9ba2c40bf9c883",
@@ -3184,7 +3072,7 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:10:41.624696+00:00",
+        "published_checked_at": "2026-12-26T12:26:18.411880+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
@@ -3196,7 +3084,7 @@
           {
             "id": "03e456deb8e36117bd0e8af1",
             "status": "playable",
-            "checked_at": "2026-12-25T11:10:41.624696+00:00"
+            "checked_at": "2026-12-26T12:26:18.411880+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3211,14 +3099,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:00:40.911893+00:00",
+        "published_checked_at": "2026-12-26T12:16:33.614119+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "e5c9d4c1c2e76a698dfe12f2",
             "status": "playable",
-            "checked_at": "2026-12-25T11:00:40.911893+00:00"
+            "checked_at": "2026-12-26T12:16:33.614119+00:00"
           },
           {
             "id": "2dc60f1fde3534cfb328bf14",
@@ -3238,14 +3126,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:00:45.731230+00:00",
+        "published_checked_at": "2026-12-26T12:16:37.432719+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "6d3289f3f24ee85fdad3743b",
             "status": "playable",
-            "checked_at": "2026-12-25T11:00:45.731230+00:00"
+            "checked_at": "2026-12-26T12:16:37.432719+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3277,7 +3165,7 @@
           {
             "id": "d7c5f990686f0bade7c0c73e",
             "status": "playable",
-            "checked_at": "2026-12-09T07:16:05.738636+00:00"
+            "checked_at": "2026-12-26T12:16:24.044699+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3299,7 +3187,7 @@
           {
             "id": "7992f8b8df3b3379f9c45703",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:34.889355+00:00"
+            "checked_at": "2026-12-26T12:20:35.663825+00:00"
           },
           {
             "id": "25b3a1af8de6a70380986fdc",
@@ -3335,7 +3223,7 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:44.798447+00:00",
+        "published_checked_at": "2026-12-26T12:20:47.666897+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
@@ -3347,7 +3235,7 @@
           {
             "id": "9fb7eb381dabdd17f4fcad3b",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:44.798447+00:00"
+            "checked_at": "2026-12-26T12:20:47.666897+00:00"
           },
           {
             "id": "b104b9dde25d7c114f7fdab6",
@@ -3367,14 +3255,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:39.862573+00:00",
+        "published_checked_at": "2026-12-26T12:20:40.618176+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "4f1371a306e073603df05733",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:39.862573+00:00"
+            "checked_at": "2026-12-26T12:20:40.618176+00:00"
           },
           {
             "id": "b6f77e020488b75cc398d473",
@@ -3426,14 +3314,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:05:19.995756+00:00",
+        "published_checked_at": "2026-12-26T12:21:27.714387+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "753d7d71761e992c952b47db",
             "status": "playable",
-            "checked_at": "2026-12-25T11:05:19.995756+00:00"
+            "checked_at": "2026-12-26T12:21:27.714387+00:00"
           },
           {
             "id": "5562de0193398a4b8d51d011",
@@ -3453,7 +3341,7 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:05:27.507424+00:00",
+        "published_checked_at": "2026-12-26T12:21:35.051992+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
@@ -3465,7 +3353,7 @@
           {
             "id": "dd19350797cf5f9f4f113003",
             "status": "playable",
-            "checked_at": "2026-12-25T11:05:27.507424+00:00"
+            "checked_at": "2026-12-26T12:21:35.051992+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3480,14 +3368,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:05:32.261448+00:00",
+        "published_checked_at": "2026-12-26T12:21:38.820164+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "f1f9c692ec579c0728b3d192",
             "status": "playable",
-            "checked_at": "2026-12-25T11:05:32.261448+00:00"
+            "checked_at": "2026-12-26T12:21:38.820164+00:00"
           },
           {
             "id": "1337221547b8f1d7d759b0b1",
@@ -3507,7 +3395,7 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:01:53.902036+00:00",
+        "published_checked_at": "2026-12-26T12:17:47.383945+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
@@ -3524,7 +3412,7 @@
           {
             "id": "43b1c6c2811d7375324e78be",
             "status": "playable",
-            "checked_at": "2026-12-25T11:01:53.902036+00:00"
+            "checked_at": "2026-12-26T12:17:47.383945+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3539,14 +3427,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:05:23.740839+00:00",
+        "published_checked_at": "2026-12-26T12:21:31.384515+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "d9f267888e3f3fe8b34eeb93",
             "status": "playable",
-            "checked_at": "2026-12-25T11:05:23.740839+00:00"
+            "checked_at": "2026-12-26T12:21:31.384515+00:00"
           },
           {
             "id": "3a4c94ee15153d59e0e130e4",
@@ -3558,22 +3446,22 @@
         "note": null
       },
       {
-        "name": "Rhone TV HD",
+        "name": "Rh\u00f4ne TV HD",
         "channel_id": "RhoneTV.ch",
-        "malformed_reference_row": true,
+        "malformed_reference_row": false,
         "declared_quality": "HD",
         "present": true,
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 60.0,
-        "published_checked_at": "2026-12-25T11:01:57.480834+00:00",
+        "published_checked_at": "2026-12-26T12:17:51.053080+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "c80f48bc314b4b8cdba7b6b5",
             "status": "playable",
-            "checked_at": "2026-12-25T11:01:57.480834+00:00"
+            "checked_at": "2026-12-26T12:17:51.053080+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3588,14 +3476,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 25.0,
-        "published_checked_at": "2026-12-25T11:01:36.108818+00:00",
+        "published_checked_at": "2026-12-26T12:17:22.921900+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "88ede18d59093729cc740dfc",
             "status": "playable",
-            "checked_at": "2026-12-25T11:01:36.108818+00:00"
+            "checked_at": "2026-12-26T12:17:22.921900+00:00"
           },
           {
             "id": "c12516f72f85ee70e5423c9c",
@@ -3615,14 +3503,14 @@
         "published_width": 1920,
         "published_height": 1080,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:05:10.256624+00:00",
+        "published_checked_at": "2026-12-26T12:21:16.965077+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "c7e7b9dd2d7590a9c43ad9d3",
             "status": "playable",
-            "checked_at": "2026-12-25T11:05:10.256624+00:00"
+            "checked_at": "2026-12-26T12:21:16.965077+00:00"
           }
         ],
         "quality_comparison": "reference_not_measured",
@@ -3637,14 +3525,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:49.820133+00:00",
+        "published_checked_at": "2026-12-26T12:20:52.652884+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "ebaf7ca5260efb589d0b81a9",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:49.820133+00:00"
+            "checked_at": "2026-12-26T12:20:52.652884+00:00"
           },
           {
             "id": "c4853eee8f9375ae65715f3d",
@@ -3664,14 +3552,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:03.294868+00:00",
+        "published_checked_at": "2026-12-26T12:20:03.261665+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "af9851922f007fd8fd17c2d3",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:03.294868+00:00"
+            "checked_at": "2026-12-26T12:20:03.261665+00:00"
           },
           {
             "id": "072ad4c1fed0dd50498e20e3",
@@ -3691,14 +3579,14 @@
         "published_width": 1280,
         "published_height": 720,
         "published_fps": 50.0,
-        "published_checked_at": "2026-12-25T11:04:08.285067+00:00",
+        "published_checked_at": "2026-12-26T12:20:08.180005+00:00",
         "meets_declared_height_floor": true,
         "reference_decode": null,
         "internet_checks": [
           {
             "id": "2d58d9a2ca982dde2df9ca30",
             "status": "playable",
-            "checked_at": "2026-12-25T11:04:08.285067+00:00"
+            "checked_at": "2026-12-26T12:20:08.180005+00:00"
           },
           {
             "id": "1033979356e89b4c36612efd",
